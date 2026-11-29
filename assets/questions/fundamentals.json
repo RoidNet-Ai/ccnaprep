@@ -955,6 +955,331 @@
    "answer": 2,
    "explanation": "Ping sends ICMP echo requests and reports replies, confirming reachability and measuring round-trip time.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-071",
+   "q": "Which cable type connects a PC directly to a router's Ethernet port without a switch?",
+   "choices": [
+    "A crossover cable, because both devices transmit on the same pin pairs by convention",
+    "A straight-through cable, because the router port performs automatic MDI-X detection",
+    "A rollover console cable with an RJ-45 to DB-9 adapter on the PC end of the run",
+    "A coaxial cable with BNC terminators at both ends of the 10BASE2 segment"
+   ],
+   "answer": 0,
+   "explanation": "PCs and routers are both MDI devices, so a direct run uses a crossover cable unless auto-MDIX intervenes.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-072",
+   "q": "What is the purpose of the CSMA/CD mechanism on legacy half-duplex Ethernet?",
+   "choices": [
+    "It detects collisions and governs retransmission timing when two stations transmit at the same moment",
+    "It encrypts frames between the switch and the host so eavesdroppers cannot read the segment traffic between any two attached stations",
+    "It assigns each station a time slot so transmissions on the shared medium never overlap at all",
+    "It negotiates the fastest common speed between the hub and each attached network interface card"
+   ],
+   "answer": 0,
+   "explanation": "Carrier sense multiple access with collision detection arbitrates the shared half-duplex medium.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-073",
+   "q": "Which field in an IPv4 header prevents packets from looping indefinitely?",
+   "choices": [
+    "The Time to Live field, decremented by each router until the packet is discarded at zero",
+    "The Header Checksum, which routers verify and drop the packet when corruption is found",
+    "The Fragment Offset, which tells the destination how to reassemble fragmented datagrams in the correct original order",
+    "The Type of Service field, which marks packets for preferential forwarding treatment"
+   ],
+   "answer": 0,
+   "explanation": "TTL bounds a packet's lifetime in hops; each router decrements it and discards the packet at zero.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-074",
+   "q": "A switch receives a frame with an unknown destination MAC. What does it do by default?",
+   "choices": [
+    "It floods the frame out all ports in the VLAN except the port the frame arrived on",
+    "It drops the frame and sends an ICMP destination unreachable message back to the sender",
+    "It buffers the frame until the destination host sends traffic and reveals its port location",
+    "It forwards the frame to the default gateway because routing is required for unknown hosts"
+   ],
+   "answer": 0,
+   "explanation": "Unknown unicast frames are flooded within the VLAN so the destination can receive them anywhere.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-075",
+   "q": "Which IPv6 address type is used to reach the nearest node among several sharing one address?",
+   "choices": [
+    "Anycast",
+    "Multicast",
+    "Unicast",
+    "Broadcast"
+   ],
+   "answer": 0,
+   "explanation": "Anycast addresses are assigned to multiple nodes; routing delivers packets to the nearest one.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-076",
+   "q": "What is the link-local IPv6 address prefix that every interface auto-generates?",
+   "choices": [
+    "FE80::/10",
+    "FC00::/7",
+    "2000::/3",
+    "FF02::/16"
+   ],
+   "answer": 0,
+   "explanation": "Link-local addresses live in FE80::/10 and are valid only on the local link segment.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-077",
+   "q": "Which protocol does a host use to discover the MAC address for a known IPv4 neighbor?",
+   "choices": [
+    "ARP (Address Resolution Protocol)",
+    "DNS (Domain Name System)",
+    "DHCP (Dynamic Host Configuration Protocol)",
+    "ICMP (Internet Control Message Protocol)"
+   ],
+   "answer": 0,
+   "explanation": "ARP maps IPv4 addresses to MAC addresses on the local segment via broadcast request and reply.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-078",
+   "q": "What does NAT overload (PAT) allow?",
+   "choices": [
+    "Many inside hosts share one public address by translating the source port of each flow",
+    "One inside host receives a permanent dedicated public address for inbound connections",
+    "Internal hosts communicate without any router by broadcasting translated frames locally",
+    "Public servers appear to be inside the network so firewall rules can be simplified greatly"
+   ],
+   "answer": 0,
+   "explanation": "PAT multiplexes many private hosts onto a single public address using port numbers to distinguish flows.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-079",
+   "q": "Which device operates primarily at OSI Layer 2?",
+   "choices": [
+    "A switch, forwarding frames based on MAC addresses learned per port",
+    "A router, forwarding packets based on destination IP prefixes",
+    "A firewall, filtering sessions based on stateful connection tracking",
+    "A load balancer, distributing requests based on application content"
+   ],
+   "answer": 0,
+   "explanation": "Switches forward Layer 2 frames using MAC address tables; the others work at Layer 3 or above.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-080",
+   "q": "What is the default administrative distance of an OSPF-learned route on Cisco routers?",
+   "choices": [
+    "110",
+    "90",
+    "120",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": "OSPF routes carry administrative distance 110; EIGRP internal is 90, RIP is 120, static is 1.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-081",
+   "q": "Which command enters interface configuration mode for the first GigabitEthernet interface?",
+   "choices": [
+    "interface gigabitethernet0/0",
+    "configure terminal interface gi0/0 first",
+    "interface gi 0/0/0 enable",
+    "set interface gigabit0/0"
+   ],
+   "answer": 0,
+   "explanation": "From global configuration mode, 'interface gigabitethernet0/0' enters that interface's configuration.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-082",
+   "q": "What does the 'copy running-config startup-config' command accomplish?",
+   "choices": [
+    "It saves the active configuration to NVRAM so it survives the next device reload",
+    "It backs up the running configuration to a TFTP server on the management network",
+    "It merges the startup configuration into the running configuration without a reload",
+    "It archives the configuration with a timestamp into the device's flash file system"
+   ],
+   "answer": 0,
+   "explanation": "Running config is volatile RAM; copying it to startup-config in NVRAM persists it across reboots.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-083",
+   "q": "Which wireless encryption should be chosen for a new enterprise WLAN deployment today?",
+   "choices": [
+    "WPA2 or WPA3 with AES-CCMP, never WEP or TKIP which are both cryptographically broken",
+    "WEP with a 128-bit key, since longer keys compensate for the protocol's known weaknesses",
+    "WPA with TKIP, because its per-packet key mixing fixes every weakness found in WEP",
+    "An open SSID with a captive portal, since the portal login provides equivalent protection"
+   ],
+   "answer": 0,
+   "explanation": "Only WPA2/WPA3 with AES provide sound confidentiality; WEP and TKIP have practical attacks.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-084",
+   "q": "What is the function of a default gateway on an end host?",
+   "choices": [
+    "It is the local router address where the host sends packets destined outside its own subnet",
+    "It is the DNS server address the host queries to resolve names into IP addresses for connections",
+    "It is the DHCP server address that issued the host's lease and renews it when required",
+    "It is the broadcast address of the local subnet, used for announcements to all local devices"
+   ],
+   "answer": 0,
+   "explanation": "Off-subnet traffic goes to the default gateway, the Layer 3 device that forwards it onward.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-085",
+   "q": "Which protocol automatically assigns IP address, mask, gateway, and DNS settings to hosts?",
+   "choices": [
+    "DHCP",
+    "ARP",
+    "SNMP",
+    "NTP"
+   ],
+   "answer": 0,
+   "explanation": "DHCP leases the full IP configuration to hosts automatically; the others serve unrelated functions.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-086",
+   "q": "How many usable host addresses does a /26 subnet provide?",
+   "choices": [
+    "62",
+    "64",
+    "126",
+    "30"
+   ],
+   "answer": 0,
+   "explanation": "/26 leaves 6 host bits: 2^6 - 2 = 62 usable addresses after removing network and broadcast.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-087",
+   "q": "What does the 'show ip interface brief' command display?",
+   "choices": [
+    "A summary of each interface's IP address and line/protocol status in a compact table",
+    "The detailed IPv4 configuration including helper addresses and access lists per interface",
+    "The routing protocol neighbors currently established on each of the active IP interfaces",
+    "Interface error counters, bandwidth utilization, and duplex settings for every physical port"
+   ],
+   "answer": 0,
+   "explanation": "ip interface brief is the compact per-interface address and status overview.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-088",
+   "q": "Which encapsulation does a router add when forwarding a packet out an Ethernet interface?",
+   "choices": [
+    "A new Layer 2 header with its own MAC as source and the next hop's MAC as destination",
+    "The original sender's MAC header preserved end to end so the destination sees the true source",
+    "A GRE tunnel header encapsulating the original packet for transport across the Ethernet link",
+    "An 802.1Q tag marking the packet with the management VLAN regardless of its origin subnet"
+   ],
+   "answer": 0,
+   "explanation": "Routers rewrite Layer 2 headers hop by hop; the Layer 3 addresses stay unchanged.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-089",
+   "q": "What is the purpose of Spanning Tree Protocol in a switched network?",
+   "choices": [
+    "It blocks redundant paths to prevent Layer 2 loops while keeping them available for failover",
+    "It load-balances traffic across all redundant links so bandwidth is never left idle anywhere",
+    "It prevents routing loops by exchanging topology information between the switches periodically",
+    "It detects unidirectional link failures and err-disables the affected ports until manual recovery"
+   ],
+   "answer": 0,
+   "explanation": "STP builds a loop-free tree by blocking redundant links and unblocks them when the active path fails.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-090",
+   "q": "Which 802.1Q field identifies the VLAN a frame belongs to on a trunk link?",
+   "choices": [
+    "The 12-bit VLAN ID inside the four-byte tag inserted between source MAC and EtherType",
+    "The 3-bit priority code point that switches also use for quality of service classification",
+    "The EtherType value 0x8100 itself, which directly encodes the VLAN number in binary form",
+    "The destination MAC address prefix, which is assigned per VLAN by the switch manufacturer"
+   ],
+   "answer": 0,
+   "explanation": "The 802.1Q tag carries a 12-bit VLAN ID, allowing 4094 usable VLANs per trunk.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-091",
+   "q": "What does CDP (Cisco Discovery Protocol) allow a device to learn?",
+   "choices": [
+    "The platform, IP address, and port of directly connected Cisco neighbors on the link",
+    "The full Layer 3 topology of the network including devices several hops away from the router",
+    "The MAC addresses of all end hosts in each VLAN so port security can be preconfigured",
+    "The spanning-tree root bridge election results for every VLAN configured in the campus"
+   ],
+   "answer": 0,
+   "explanation": "CDP advertises identity, platform and addressing to directly attached Cisco neighbors only.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-092",
+   "q": "Which statement about TCP is correct?",
+   "choices": [
+    "It numbers bytes, acknowledges receipt, and retransmits lost segments to deliver a reliable stream",
+    "It sends datagrams without connection setup, trading reliability for lower latency than UDP offers",
+    "It guarantees delivery within a bounded time, which is why voice traffic prefers it over UDP",
+    "It encrypts the payload by default, which protects application data from capture on the network"
+   ],
+   "answer": 0,
+   "explanation": "TCP provides ordered reliable byte-stream delivery via sequence numbers, ACKs and retransmission.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-093",
+   "q": "A host has IP 10.1.5.40/28. What is its subnet's broadcast address?",
+   "choices": [
+    "10.1.5.47",
+    "10.1.5.63",
+    "10.1.5.32",
+    "10.1.5.255"
+   ],
+   "answer": 0,
+   "explanation": "/28 blocks of 16: the subnet is 10.1.5.32-10.1.5.47, so broadcast is 10.1.5.47.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-094",
+   "q": "Which command saves a backup of the running configuration to a TFTP server?",
+   "choices": [
+    "copy running-config tftp:",
+    "backup running-config tftp",
+    "write memory tftp server",
+    "archive config tftp://server"
+   ],
+   "answer": 0,
+   "explanation": "The copy command with a tftp: destination URL uploads the configuration to the server.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-095",
+   "q": "What is the main advantage of hierarchical network design with core, distribution, and access layers?",
+   "choices": [
+    "Each layer has a clear role, so the design scales and faults stay contained within a layer",
+    "It eliminates the need for redundancy because each layer independently provides its own backup",
+    "It reduces equipment cost because access layer switches can be the cheapest unmanaged models",
+    "It guarantees low latency by forcing all traffic through the high-speed core at every hop"
+   ],
+   "answer": 0,
+   "explanation": "Hierarchical roles make networks scalable, predictable, and fault-contained as they grow.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
   }
  ]
 }

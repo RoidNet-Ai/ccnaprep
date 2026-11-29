@@ -942,6 +942,331 @@
    "answer": 0,
    "explanation": "'login local' checks the local username database; without it, the line password alone is used.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-070",
+   "q": "Which port-security violation mode drops offending frames and increments the violation counter without shutting the port?",
+   "choices": [
+    "Protect mode, which silently discards traffic from unknown MAC addresses",
+    "Restrict mode, which discards the traffic and also logs SNMP trap notifications",
+    "Shutdown mode, which err-disables the port until an administrator recovers it manually",
+    "Dynamic mode, which relearns the allowed MAC addresses after each violation occurs"
+   ],
+   "answer": 0,
+   "explanation": "Protect drops silently; restrict drops and alerts; shutdown disables the port.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-071",
+   "q": "What does AAA authorization control?",
+   "choices": [
+    "Which commands and resources an authenticated user is permitted to access on the device",
+    "Whether the user's claimed identity is verified against a stored credential database before the session is permitted to begin",
+    "Which actions are recorded in the accounting log for later billing and audit review",
+    "Whether the management session is encrypted before any credentials cross the network"
+   ],
+   "answer": 0,
+   "explanation": "Authorization defines permitted actions; authentication proves identity; accounting records activity.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-072",
+   "q": "Which protocol provides centralized AAA services with full-packet encryption and Cisco device support?",
+   "choices": [
+    "TACACS+ over TCP 49",
+    "RADIUS over UDP 1812",
+    "LDAP over TCP 389",
+    "Kerberos over UDP 88"
+   ],
+   "answer": 0,
+   "explanation": "TACACS+ encrypts the entire payload and separates authentication, authorization and accounting; RADIUS encrypts only the password.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-073",
+   "q": "What is the purpose of DHCP snooping on a switch?",
+   "choices": [
+    "It validates DHCP messages and blocks rogue servers by trusting only designated uplink ports",
+    "It encrypts DHCP exchanges between clients and the legitimate server on the local segment",
+    "It reserves addresses for known MAC addresses so clients always receive the same lease",
+    "It rate-limits DHCP discovery broadcasts so they cannot overwhelm the switch CPU under load on access ports facing the end-user devices"
+   ],
+   "answer": 0,
+   "explanation": "DHCP snooping trusts only authorized ports for server responses, blocking rogue DHCP servers.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-074",
+   "q": "Dynamic ARP inspection relies on which data to validate ARP replies?",
+   "choices": [
+    "The DHCP snooping binding table that maps IP addresses to MAC addresses and switch ports",
+    "The static ARP entries configured manually on every host attached to the inspected VLAN",
+    "The CAM table contents learned from frames passing through the switch during normal traffic",
+    "The DNS resolver cache maintained by the default gateway for the local network segment"
+   ],
+   "answer": 0,
+   "explanation": "DAI checks ARP packets against DHCP snooping bindings, dropping forged replies.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-075",
+   "q": "What does an extended numbered ACL filter on that a standard ACL cannot?",
+   "choices": [
+    "Source and destination addresses plus protocol and port numbers for granular matching",
+    "Only the source address, but with the ability to match multiple non-contiguous subnets",
+    "The time of day and day of week when the traffic is permitted to pass the interface",
+    "The identity of the user who originated the traffic, verified through 802.1X credentials"
+   ],
+   "answer": 0,
+   "explanation": "Extended ACLs match source, destination, protocol, and ports; standard ACLs match source only.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-076",
+   "q": "Where should a standard IP ACL ideally be placed?",
+   "choices": [
+    "Close to the destination, so it does not block the source's traffic to other permitted networks",
+    "Close to the source, so unwanted traffic is discarded before consuming any transit bandwidth inside the internal campus network segments",
+    "On the distribution layer switch, so one ACL protects every access switch connected below it",
+    "On the internet edge router inbound, so internal hosts are shielded from external scanning"
+   ],
+   "answer": 0,
+   "explanation": "Standard ACLs can only match source addresses, so they must sit near the destination to avoid overblocking.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-077",
+   "q": "Which command applies ACL 101 inbound on interface gi0/1?",
+   "choices": [
+    "ip access-group 101 in",
+    "access-list 101 in",
+    "ip access-class 101 in",
+    "access-group 101 inbound"
+   ],
+   "answer": 0,
+   "explanation": "ACLs attach to interfaces with 'ip access-group <number> in|out' under the interface.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-078",
+   "q": "What is the effect of the implicit deny at the end of every ACL?",
+   "choices": [
+    "Any packet matching no explicit statement is discarded, so at least one permit is required for traffic to pass",
+    "Any packet matching no explicit statement is forwarded, since filtering only applies to matched entries and only matched entries are affected at all",
+    "The last permit statement is duplicated with logging enabled so unmatched traffic is recorded for audit",
+    "The ACL refuses to activate until the administrator adds a final 'deny any log' statement manually"
+   ],
+   "answer": 0,
+   "explanation": "ACLs end with an invisible deny any; a list without permits blocks everything it evaluates.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-079",
+   "q": "Which wireless authentication mode uses a RADIUS server to authenticate each user individually?",
+   "choices": [
+    "WPA2-Enterprise with 802.1X",
+    "WPA2-Personal with a pre-shared key",
+    "WPA3-SAE transition mode",
+    "Open authentication with MAC filtering"
+   ],
+   "answer": 0,
+   "explanation": "Enterprise mode delegates per-user authentication to RADIUS via 802.1X; personal modes share one passphrase.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-080",
+   "q": "What is the main purpose of 802.1X on a wired access port?",
+   "choices": [
+    "It authenticates the attached device or user before the switch grants network access on the port",
+    "It tags frames with the correct VLAN based on the department of the user plugging into the port",
+    "It limits the bandwidth available to the attached device according to its assigned service class",
+    "It encrypts all traffic between the attached device and the switch using per-session keys"
+   ],
+   "answer": 0,
+   "explanation": "802.1X keeps the port blocked (except EAP) until authentication succeeds against the RADIUS server.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-081",
+   "q": "A switch port learns three MAC addresses when port-security allows one. What causes this on a hub-connected port?",
+   "choices": [
+    "Multiple devices behind the hub share the port, so each of their source MACs counts against the limit",
+    "The switch misidentifies broadcast frames as new source addresses and counts them toward the maximum and triggers the configured violation action",
+    "Port-security counts the switch's own management MAC whenever the VLAN interface is also enabled",
+    "MAC address aging has been disabled, so every historical address remains in the secure table forever"
+   ],
+   "answer": 0,
+   "explanation": "A hub or unmanaged switch downstream presents many source MACs on one port, tripping the limit.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-082",
+   "q": "Which attack does BPDU guard primarily prevent?",
+   "choices": [
+    "A rogue switch or host sending superior BPDUs to manipulate the spanning-tree topology from an access port",
+    "An attacker exhausting the DHCP pool by requesting leases with thousands of randomized MAC addresses",
+    "A malicious device flooding the switch with frames to overflow the MAC table and force hub-like behavior and floods the segment with unknown unicasts",
+    "A forged ARP reply that redirects the default gateway's traffic through the attacker's machine"
+   ],
+   "answer": 0,
+   "explanation": "BPDU guard err-disables access ports receiving BPDUs, blocking spanning-tree manipulation from the edge.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-083",
+   "q": "What is the purpose of the 'enable secret' command?",
+   "choices": [
+    "It sets the privileged EXEC password stored as an irreversible MD5 or stronger hash in the configuration",
+    "It encrypts every password in the configuration file with a reversible type-7 cipher automatically and syncs it to any redundant supervisor too",
+    "It enables the HTTPS server and requires certificate-based login for all management sessions",
+    "It hides the running configuration from users who have privilege level below fifteen on the device"
+   ],
+   "answer": 0,
+   "explanation": "enable secret hashes the privileged password; 'service password-encryption' applies weak type-7 to others.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-084",
+   "q": "Which syslog severity level is the most critical?",
+   "choices": [
+    "Level 0 (emergencies), indicating the system is unusable",
+    "Level 3 (errors), indicating a failure needing attention",
+    "Level 6 (informational), recording normal significant events",
+    "Level 7 (debugging), the most detailed operational output"
+   ],
+   "answer": 0,
+   "explanation": "Severity 0 is emergency; numbers rise as severity falls, with 7 the least critical.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-085",
+   "q": "What does SNMPv3 add over SNMPv2c?",
+   "choices": [
+    "Authentication and optional encryption of management traffic, replacing community strings in cleartext",
+    "The ability to write configuration changes to devices, which earlier versions could not perform or make bulk queries of interface statistics",
+    "Trap messages that acknowledge receipt, so the agent knows the manager recorded the alert",
+    "Support for IPv6 transport, which was impossible under the SNMPv2c message format definition"
+   ],
+   "answer": 0,
+   "explanation": "SNMPv3's contribution is security: per-user authentication and privacy; v2c sends communities in cleartext.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-086",
+   "q": "Which feature allows a network device to be managed through a single virtual IP shared by a stack?",
+   "choices": [
+    "Switch stacking with a stack master presenting one management point for all member switches",
+    "Hot Standby Router Protocol sharing a virtual gateway address between two independent routers",
+    "Link aggregation combining physical ports into one logical channel for management traffic only",
+    "A loopback interface configured identically on every switch so any unit can answer queries"
+   ],
+   "answer": 0,
+   "explanation": "Stacks act as one device with unified management; HSRP shares a gateway IP but not a management plane.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-087",
+   "q": "What is the purpose of a management VLAN best practice?",
+   "choices": [
+    "Separating device management traffic from user data VLANs so attacks and congestion stay contained",
+    "Guaranteeing the management traffic receives the highest QoS priority across every trunk link",
+    "Allowing devices without IP addresses to be discovered and configured by the controller automatically",
+    "Consolidating all VLANs into one administrative domain so the switch configuration remains simpler"
+   ],
+   "answer": 0,
+   "explanation": "A dedicated management VLAN isolates control-plane access from ordinary user traffic.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-088",
+   "q": "Which automation protocol uses YANG data models and runs over SSH with XML-encoded messages?",
+   "choices": [
+    "NETCONF",
+    "RESTCONF",
+    "SNMPv3",
+    "gRPC"
+   ],
+   "answer": 0,
+   "explanation": "NETCONF carries XML-encoded YANG-modeled data over SSH; RESTCONF uses HTTP with JSON or XML.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-090",
+   "q": "What is the main benefit of DNA Center or a similar SDN controller?",
+   "choices": [
+    "Centralized policy, automation, and assurance across the campus from one management platform",
+    "Elimination of the physical underlay network, since the controller forwards all user traffic itself",
+    "Automatic negotiation of internet peering agreements so transit costs fall without engineering effort",
+    "Replacement of routing protocols, since the controller computes and installs every path centrally in all designs"
+   ],
+   "answer": 0,
+   "explanation": "Controllers centralize intent, automation and telemetry; the underlay and routing still exist.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-091",
+   "q": "What does Ansible use to connect to network devices by default?",
+   "choices": [
+    "SSH with no agent required on the managed device",
+    "A proprietary agent installed on each managed node",
+    "NETCONF over TLS with client certificates",
+    "The device's REST API with token-based sessions"
+   ],
+   "answer": 0,
+   "explanation": "Ansible is agentless and drives devices over SSH (or API connection plugins where configured).",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-092",
+   "q": "Which data format do most REST APIs return, chosen for easy parsing?",
+   "choices": [
+    "JSON",
+    "YAML",
+    "XML only",
+    "CSV"
+   ],
+   "answer": 0,
+   "explanation": "Most modern REST APIs return JSON, which maps directly to language data structures.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-093",
+   "q": "What is an API rate limit designed to prevent?",
+   "choices": [
+    "Clients overwhelming the service with requests, protecting availability for all consumers",
+    "Clients caching responses too long, which would serve stale data to their users",
+    "Servers responding before the request is fully validated, which would leak unverified data",
+    "Developers using the wrong API version, which would return incompatible payload schemas"
+   ],
+   "answer": 0,
+   "explanation": "Rate limits cap request volume per client to protect the service and share capacity fairly.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-094",
+   "q": "Which Python library is most commonly used to send HTTP requests to REST APIs in network automation scripts?",
+   "choices": [
+    "requests",
+    "urllib3-core",
+    "socketio",
+    "telnetlib3"
+   ],
+   "answer": 0,
+   "explanation": "The requests library is the standard high-level HTTP client used in automation scripts.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-a-095",
+   "q": "What is the purpose of intent-based networking compared with traditional device-by-device configuration?",
+   "choices": [
+    "The administrator declares the desired outcome, and the system translates it into device configurations and verifies compliance continuously",
+    "The administrator writes device configurations in a higher-level language that compilers convert to CLI for each platform with no manual translation step in between",
+    "Each device infers its own configuration from observed traffic, removing the need for any central coordination",
+    "The network equipment negotiates policies peer to peer, so no single point of control exists anywhere"
+   ],
+   "answer": 0,
+   "explanation": "Intent-based systems take the declared business intent, render it to device state, and keep checking the network still matches.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco DNA documentation"
   }
  ]
 }

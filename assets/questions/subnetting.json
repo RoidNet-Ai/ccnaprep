@@ -1056,6 +1056,331 @@
    "answer": 3,
    "explanation": "Summaries hide internal detail, shrinking tables and containing topology changes within a region.",
    "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-078",
+   "q": "What is the network address of 192.168.10.77/27?",
+   "choices": [
+    "192.168.10.64",
+    "192.168.10.32",
+    "192.168.10.72",
+    "192.168.10.0"
+   ],
+   "answer": 0,
+   "explanation": "/27 blocks of 32: 64 is the largest multiple of 32 below 77, so the network is 192.168.10.64.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-079",
+   "q": "How many subnets does borrowing 3 bits from a Class C network create, and with what mask?",
+   "choices": [
+    "8 subnets using a /27 mask (255.255.255.224)",
+    "6 subnets using a /27 mask (255.255.255.224)",
+    "8 subnets using a /26 mask (255.255.255.192)",
+    "16 subnets using a /28 mask (255.255.255.240)"
+   ],
+   "answer": 0,
+   "explanation": "Three borrowed bits give 2^3 = 8 subnets; /27 is mask 255.255.255.224.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-080",
+   "q": "Which mask provides at least 500 host addresses per subnet?",
+   "choices": [
+    "/23 (255.255.254.0), which provides 510 usable hosts",
+    "/24 (255.255.255.0), which provides 254 usable hosts",
+    "/22 (255.255.252.0), which provides 1022 usable hosts",
+    "/25 (255.255.255.128), which provides 126 usable hosts"
+   ],
+   "answer": 0,
+   "explanation": "500 hosts need 9 host bits (2^9-2=510), so /23 is the smallest fitting mask.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-081",
+   "q": "What is the broadcast address of 172.20.96.0/19?",
+   "choices": [
+    "172.20.127.255",
+    "172.20.95.255",
+    "172.20.111.255",
+    "172.20.255.255"
+   ],
+   "answer": 0,
+   "explanation": "/19 blocks of 32 in the third octet: 96+32-1 = 127, so broadcast is 172.20.127.255.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-082",
+   "q": "A /30 point-to-point link contains 10.0.0.4/30. What is the usable address of the other end?",
+   "choices": [
+    "10.0.0.6",
+    "10.0.0.5",
+    "10.0.0.7",
+    "10.0.0.8"
+   ],
+   "answer": 1,
+   "explanation": "The /30 block is 10.0.0.4-10.0.0.7; usable are .5 and .6, so the peer is 10.0.0.6.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-083",
+   "q": "Which address is a valid host in 10.10.8.0/21?",
+   "choices": [
+    "10.10.15.254",
+    "10.10.16.100",
+    "10.10.7.255",
+    "10.10.8.0"
+   ],
+   "answer": 0,
+   "explanation": "/21 spans 10.10.8.0 to 10.10.15.255; 10.10.15.254 is inside, the others are outside or the network address.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-084",
+   "q": "What is the first usable host address of 192.168.50.32/28?",
+   "choices": [
+    "192.168.50.33",
+    "192.168.50.32",
+    "192.168.50.40",
+    "192.168.50.47"
+   ],
+   "answer": 0,
+   "explanation": "Network 192.168.50.32, first usable is one higher: 192.168.50.33.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-085",
+   "q": "How many usable host bits remain in a /29 mask?",
+   "choices": [
+    "3 bits, yielding 6 usable host addresses",
+    "4 bits, yielding 14 usable host addresses",
+    "2 bits, yielding 2 usable host addresses",
+    "5 bits, yielding 30 usable host addresses"
+   ],
+   "answer": 0,
+   "explanation": "/29 leaves 3 host bits: 2^3 - 2 = 6 usable addresses.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-086",
+   "q": "Convert the mask 255.255.240.0 to prefix notation.",
+   "choices": [
+    "/20",
+    "/19",
+    "/21",
+    "/22"
+   ],
+   "answer": 0,
+   "explanation": "255.255.240.0 has 8+8+4 = 20 bits set, so the prefix is /20.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-087",
+   "q": "Which summary route covers 192.168.0.0/24 through 192.168.3.0/24?",
+   "choices": [
+    "192.168.0.0/22",
+    "192.168.0.0/21",
+    "192.168.0.0/23",
+    "192.168.0.0/24"
+   ],
+   "answer": 0,
+   "explanation": "Four contiguous /24s sharing 22 bits summarize to 192.168.0.0/22.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-088",
+   "q": "A network needs 14 subnets of at least 25 hosts each from 172.16.0.0/16. Which mask fits?",
+   "choices": [
+    "/27, providing up to 2048 subnets of 30 hosts each",
+    "/26, providing up to 1024 subnets of 62 hosts each",
+    "/28, providing up to 4096 subnets of 14 hosts each",
+    "/25, providing up to 512 subnets of 126 hosts each"
+   ],
+   "answer": 0,
+   "explanation": "25 hosts need 5 host bits (/27, 30 usable), and 11 subnet bits allow far more than 14 subnets.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-089",
+   "q": "What is the last usable host address of 10.1.16.0/20?",
+   "choices": [
+    "10.1.31.254",
+    "10.1.31.255",
+    "10.1.16.254",
+    "10.1.47.254"
+   ],
+   "answer": 0,
+   "explanation": "/20 spans 10.1.16.0 to 10.1.31.255; the last usable is 10.1.31.254.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-090",
+   "q": "Which two addresses are in the same /26 subnet?",
+   "choices": [
+    "192.168.1.66 and 192.168.1.120",
+    "192.168.1.60 and 192.168.1.70",
+    "192.168.1.130 and 192.168.1.200",
+    "192.168.1.10 and 192.168.1.100"
+   ],
+   "answer": 0,
+   "explanation": "/26 blocks of 64: 66 and 120 both fall in the 64-127 block; the other pairs straddle boundaries.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-091",
+   "q": "How many addresses does a /32 prefix contain, and what is it used for?",
+   "choices": [
+    "Exactly one address, used to identify a single host such as a loopback interface",
+    "Two addresses, used exclusively for point-to-point serial links between routers",
+    "Four addresses, providing the smallest practical block for a stub network segment",
+    "Zero usable addresses, making it invalid for any interface configuration purpose"
+   ],
+   "answer": 0,
+   "explanation": "A /32 names one host address, typical for loopbacks and host routes.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-092",
+   "q": "Subnet 172.18.0.0/16 into blocks that each support 2000 hosts. How many host bits are needed?",
+   "choices": [
+    "11 bits, giving 2046 usable addresses with a /21 mask",
+    "10 bits, giving 1022 usable addresses with a /22 mask",
+    "12 bits, giving 4094 usable addresses with a /20 mask",
+    "9 bits, giving 510 usable addresses with a /23 mask"
+   ],
+   "answer": 0,
+   "explanation": "2000 hosts need 2^11-2 = 2046, so /21; each /16 then splits into 32 such subnets.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-093",
+   "q": "What is the wildcard mask corresponding to /27?",
+   "choices": [
+    "0.0.0.31",
+    "0.0.0.27",
+    "0.0.0.32",
+    "255.255.255.224"
+   ],
+   "answer": 0,
+   "explanation": "Wildcard is the inverse: 255.255.255.224 becomes 0.0.0.31.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-094",
+   "q": "A host is configured as 192.168.4.130/25 with gateway 192.168.4.190. Is the gateway valid?",
+   "choices": [
+    "Yes, because 192.168.4.190 falls inside the same 192.168.4.128-255 range as the host's /25 subnet",
+    "No, because the gateway address must always be the very first usable address of the subnet by convention",
+    "Yes, and the host can also use 192.168.4.255 as an alternate gateway for redundancy purposes",
+    "No, because a /25 network cannot contain more than 126 hosts and 130 exceeds the interface limit"
+   ],
+   "answer": 0,
+   "explanation": "Both 130 and 190 fall inside 192.168.4.128-255, so the gateway is reachable on the local subnet.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-095",
+   "q": "Which prefix length allows exactly 62 usable host addresses?",
+   "choices": [
+    "/26",
+    "/25",
+    "/27",
+    "/24"
+   ],
+   "answer": 0,
+   "explanation": "62 usable means 6 host bits (64 minus network and broadcast), so /26.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-096",
+   "q": "What is the subnet address for host 10.50.35.200/22?",
+   "choices": [
+    "10.50.32.0",
+    "10.50.35.0",
+    "10.50.34.0",
+    "10.50.36.0"
+   ],
+   "answer": 0,
+   "explanation": "/22 blocks of 4 in the third octet: 35 falls in the 32-35 block, network 10.50.32.0.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-097",
+   "q": "VLSM: after assigning 192.168.1.0/25 from 192.168.1.0/24, which block remains for further use?",
+   "choices": [
+    "192.168.1.128/25, the upper half of the original /24 range",
+    "192.168.1.64/26 only, because the middle blocks are reserved by convention",
+    "192.168.1.192/26 only, because the first /25 consumes three quarters of the space",
+    "Nothing remains, since a /25 allocation always exhausts an entire /24 parent block"
+   ],
+   "answer": 0,
+   "explanation": "The first /25 covers 0-127, leaving 128-255 as one free /25 for further allocation.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-098",
+   "q": "How many total IPv4 addresses (including network and broadcast) are in a /21 block?",
+   "choices": [
+    "2048",
+    "1024",
+    "4096",
+    "512"
+   ],
+   "answer": 0,
+   "explanation": "A /21 has 11 host bits, so 2^11 = 2048 total addresses.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-099",
+   "q": "Which of these is the correct expanded form of the IPv6 address 2001:db8::1?",
+   "choices": [
+    "2001:0db8:0000:0000:0000:0000:0000:0001",
+    "2001:db8:0000:0000:0000:0000:0000:1000",
+    "2001:0db8:0000:0000:0000:0000:0001:0000",
+    "2001:db8:0001:0000:0000:0000:0000:0000"
+   ],
+   "answer": 0,
+   "explanation": "The :: compresses consecutive zero groups between db8 and the final 1.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-100",
+   "q": "In IPv6, how many bits does each hextet (group between colons) represent?",
+   "choices": [
+    "16 bits",
+    "8 bits",
+    "32 bits",
+    "4 bits"
+   ],
+   "answer": 0,
+   "explanation": "Eight groups of 16 bits make the 128-bit IPv6 address.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-101",
+   "q": "A site receives 2001:db8:acad::/48. How many /64 subnets can it create?",
+   "choices": [
+    "65536",
+    "256",
+    "1024",
+    "16384"
+   ],
+   "answer": 0,
+   "explanation": "64 - 48 = 16 subnet bits, so 2^16 = 65536 subnets of /64.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-s-102",
+   "q": "Which IPv6 address is the subnet-router anycast address for 2001:db8:5::/64?",
+   "choices": [
+    "2001:db8:5:: (the subnet prefix with an all-zero interface identifier)",
+    "2001:db8:5::1 (the first address, reserved for the default gateway role)",
+    "2001:db8:5::ffff (the highest address, reserved for broadcast delivery)",
+    "ff02::1 (the all-nodes multicast address for the local link scope)"
+   ],
+   "answer": 0,
+   "explanation": "The all-zeros interface identifier within a subnet is the subnet-router anycast address.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
   }
  ]
 }

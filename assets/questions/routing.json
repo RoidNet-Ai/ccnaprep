@@ -1147,6 +1147,331 @@
    "answer": 0,
    "explanation": "This is a floating static route: its AD 150 is worse than OSPF's 110, so it stays out of the table until the OSPF route is lost.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 3.2"
+  },
+  {
+   "id": "cc-r-085",
+   "q": "Which OSPF packet type establishes and maintains neighbor adjacencies?",
+   "choices": [
+    "Hello packets, sent periodically on each OSPF-enabled interface to discover and keep neighbors",
+    "Link-state advertisements, which describe the router's directly connected networks to all peers",
+    "Database description packets, which summarize the link-state database during the exchange phase",
+    "Link-state update packets, which flood topology changes across the area whenever links flap"
+   ],
+   "answer": 0,
+   "explanation": "Hellos discover neighbors and keep adjacencies alive; the other packets build and sync the database.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-086",
+   "q": "What must match for two OSPF routers to form a full adjacency?",
+   "choices": [
+    "Area ID, hello and dead intervals, and the network type must agree on the shared link",
+    "Router IDs must be identical so the routers recognize each other as members of the same area",
+    "Process IDs must match on both routers, since OSPF uses them to select shared topology data",
+    "Interface priorities must both be nonzero so neither router is excluded from DR election"
+   ],
+   "answer": 0,
+   "explanation": "Neighbors require matching area, timers, and network type; router IDs must differ, process IDs are local.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-087",
+   "q": "Which algorithm does OSPF use to compute the shortest path to each destination?",
+   "choices": [
+    "Dijkstra's shortest path first algorithm run over the synchronized link-state database",
+    "The Bellman-Ford distance vector algorithm exchanging full tables with all direct neighbors",
+    "DUAL, the diffusing update algorithm, computing loop-free successors and feasible successors",
+    "A spanning-tree algorithm that prunes redundant links from the topology before path selection"
+   ],
+   "answer": 0,
+   "explanation": "OSPF runs Dijkstra (SPF) on the link-state database; DUAL belongs to EIGRP.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-088",
+   "q": "What is the OSPF router ID based on by default if not manually configured?",
+   "choices": [
+    "The highest IPv4 address on any loopback interface, or on any active interface if no loopback exists",
+    "The lowest MAC address among the router's interfaces, converted into a dotted decimal format",
+    "The process ID configured on the router, padded to four octets for the 32-bit identifier field for the entire life of the router",
+    "The highest interface bandwidth value, which helps the SPF algorithm weight the router's links"
+   ],
+   "answer": 0,
+   "explanation": "Without manual configuration the router ID comes from the highest loopback address, else highest active interface address.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-089",
+   "q": "Why does OSPF require all non-backbone areas to connect to Area 0?",
+   "choices": [
+    "So inter-area routes pass through the backbone, keeping the topology loop-free between areas",
+    "So the backbone router can translate between the different routing protocols used in each area",
+    "Because the SPF algorithm only computes routes within the backbone and ignores all other areas",
+    "Because Area 0 automatically summarizes routes, reducing the size of every other area's database"
+   ],
+   "answer": 0,
+   "explanation": "The backbone is the transit for inter-area routing, which keeps OSPF's hierarchy free of loops.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-090",
+   "q": "A static route is configured with a next-hop that later becomes unreachable. What happens?",
+   "choices": [
+    "The router removes the route from the routing table until the next hop becomes reachable again",
+    "The router keeps the route and continues forwarding packets, which are then dropped downstream",
+    "The router converts the static route into a floating static route with higher distance automatically",
+    "The router advertises the dead route into OSPF so neighbors can help find an alternative path"
+   ],
+   "answer": 0,
+   "explanation": "Static routes with directly determined next-hops are withdrawn when the outgoing interface or next hop fails.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-091",
+   "q": "What is the purpose of a floating static route?",
+   "choices": [
+    "It provides a backup path with higher administrative distance that activates when the primary route disappears",
+    "It redistributes static prefixes into a dynamic protocol so remote sites can learn them automatically without touching the dynamic routing table",
+    "It balances traffic across two equal-cost links by alternating the next hop per destination flow",
+    "It anchors a summary address so the router advertises the aggregate without checking component routes"
+   ],
+   "answer": 0,
+   "explanation": "A floating static sits dormant at a worse administrative distance until the preferred route fails.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-092",
+   "q": "Which route source has the lowest administrative distance on a Cisco router?",
+   "choices": [
+    "A connected interface route, with distance 0, preferred over every other source",
+    "A static route with distance 1, preferred over all dynamically learned routing entries",
+    "An EIGRP internal route at distance 90, which beats OSPF and RIP for identical prefixes",
+    "A default route, which always wins because it matches every destination the router sees"
+   ],
+   "answer": 0,
+   "explanation": "Connected routes at distance 0 beat static (1) and all dynamic protocols for the same prefix.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-093",
+   "q": "How does a router choose between two routes to the same prefix learned from OSPF and EIGRP?",
+   "choices": [
+    "It compares administrative distance, so the EIGRP route at 90 wins over the OSPF route at 110",
+    "It compares the metric, so the route with the lower cost enters the table regardless of source",
+    "It installs both routes and load-balances traffic between them on a per-destination basis",
+    "It prefers OSPF because link-state information is considered more reliable than distance vectors"
+   ],
+   "answer": 0,
+   "explanation": "Different sources for the same prefix are resolved by administrative distance before metrics are considered.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-094",
+   "q": "What does the 'network 10.0.0.0 0.255.255.255 area 0' statement do under router OSPF?",
+   "choices": [
+    "It enables OSPF on interfaces whose addresses fall in 10.0.0.0/8 and assigns them to Area 0",
+    "It advertises a summary route for 10.0.0.0/8 into Area 0 even if no interface uses that range",
+    "It redistributes all static routes within 10.0.0.0/8 into the OSPF process for Area 0 only",
+    "It filters incoming OSPF updates, accepting only prefixes inside 10.0.0.0/8 from Area 0 peers"
+   ],
+   "answer": 0,
+   "explanation": "The network statement with wildcard mask selects the participating interfaces and their area.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-095",
+   "q": "Which OSPF state indicates that two neighbors have fully synchronized their databases?",
+   "choices": [
+    "Full",
+    "Exchange",
+    "Loading",
+    "Two-way"
+   ],
+   "answer": 0,
+   "explanation": "Full means the link-state databases are synchronized; two-way only means mutual discovery.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-096",
+   "q": "What triggers OSPF to recalculate the shortest path tree?",
+   "choices": [
+    "A change in the link-state database, such as a new or withdrawn LSA from any router in the area",
+    "The expiry of the dead interval on any interface, regardless of whether a neighbor was present during the initial adjacency formation too",
+    "A periodic timer that forces SPF recomputation every thirty minutes to keep routes fresh",
+    "The receipt of a hello packet with a different router priority than the stored neighbor entry"
+   ],
+   "answer": 0,
+   "explanation": "SPF runs when the topology database changes; it is event-driven, not periodic.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-097",
+   "q": "Which command shows the OSPF neighbor adjacency states on a router?",
+   "choices": [
+    "show ip ospf neighbor",
+    "show ip ospf database",
+    "show ip route ospf",
+    "show ip protocols"
+   ],
+   "answer": 0,
+   "explanation": "show ip ospf neighbor lists each neighbor with its state, ID, and interface.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-098",
+   "q": "What is the role of the designated router (DR) on a multi-access OSPF network?",
+   "choices": [
+    "It forms full adjacencies with all routers on the segment so database exchanges avoid a full mesh",
+    "It assigns router IDs to new routers joining the segment so duplicates cannot occur on the LAN across all VLANs carried on the segment",
+    "It originates the default route for the segment so all attached routers share one exit point",
+    "It authenticates hello packets from other routers using the area's configured shared password"
+   ],
+   "answer": 0,
+   "explanation": "The DR (and BDR) centralize adjacency formation and flooding on broadcast segments.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-099",
+   "q": "A router has routes to 172.16.0.0/24 and 172.16.0.0/16. A packet to 172.16.0.9 matches both. Which wins?",
+   "choices": [
+    "The /24 route, because the longest matching prefix always wins regardless of route source",
+    "The /16 route, because the less specific route aggregates more destinations for efficiency",
+    "Whichever route has the lower metric, since prefix length plays no role in the selection",
+    "Whichever route was learned first, since the routing table preserves insertion order strictly"
+   ],
+   "answer": 0,
+   "explanation": "Longest prefix match decides first; administrative distance and metric only compare equal prefixes.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-100",
+   "q": "What does a default route of 0.0.0.0/0 accomplish?",
+   "choices": [
+    "It matches every destination that has no more specific entry, forwarding toward the configured next hop",
+    "It prevents the router from forwarding any packet until an explicit route is configured for it",
+    "It summarizes all local interface networks into one advertisement for the routing protocol peers toward the internet edge in most designs",
+    "It blocks inbound traffic from the internet by matching only the private address ranges defined"
+   ],
+   "answer": 0,
+   "explanation": "The quad-zero route is the catch-all used when no longer prefix matches the destination.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-101",
+   "q": "Which feature lets OSPF routers exchange routing information securely within an area?",
+   "choices": [
+    "OSPF authentication configured per interface or area, using MD5 or SHA hashing of the messages",
+    "IPsec tunnels built between every pair of OSPF neighbors across the entire area topology",
+    "The TTL security check, which discards packets that arrive with a hop count other than 255 and prevents any remote peering attempts",
+    "Passive interfaces, which encrypt routing updates before sending them out of the LAN ports"
+   ],
+   "answer": 0,
+   "explanation": "OSPF supports built-in neighbor authentication; passive interfaces suppress updates entirely rather than secure them.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-102",
+   "q": "What happens when an interface is configured as passive under OSPF?",
+   "choices": [
+    "The router stops sending hellos there but still advertises the interface's subnet into OSPF",
+    "The interface leaves the OSPF domain entirely and its subnet disappears from all advertisements",
+    "Hellos continue at a slower rate, conserving bandwidth on links with only one attached router",
+    "The interface accepts OSPF packets but never originates them, acting as a silent listener only"
+   ],
+   "answer": 0,
+   "explanation": "Passive-interface suppresses neighbor formation on the link while the prefix remains advertised.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-103",
+   "q": "Which metric does OSPF use by default on Cisco routers?",
+   "choices": [
+    "Cost derived from interface bandwidth relative to a reference bandwidth of 100 Mbps",
+    "Hop count incremented by one for every router the update has traversed so far",
+    "A composite of bandwidth, delay, reliability, and load computed for each candidate path",
+    "The path's round-trip delay measured continuously by probes sent to each destination prefix"
+   ],
+   "answer": 0,
+   "explanation": "OSPF cost = reference bandwidth / interface bandwidth; the composite metric belongs to EIGRP.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-104",
+   "q": "Two routers run OSPF in different process IDs on the same link. Can they form an adjacency?",
+   "choices": [
+    "Yes, because the process ID is locally significant and is not carried in OSPF hello packets",
+    "No, because the process ID is exchanged in hellos and must match before neighbors synchronize",
+    "Yes, but only if both routers belong to the same area and share one authentication key",
+    "No, unless one router redistributes the other's process into its own with matching metrics"
+   ],
+   "answer": 0,
+   "explanation": "Process IDs are local to each router; area, timers and network type are what must match.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-105",
+   "q": "What is the effect of 'ip route 0.0.0.0 0.0.0.0 192.168.1.1'?",
+   "choices": [
+    "It creates a static default route that forwards otherwise unmatched traffic to 192.168.1.1",
+    "It defines a summary route aggregating every network behind the 192.168.1.1 next hop address",
+    "It blocks all traffic destined to unknown networks by pointing them at a null next hop",
+    "It sets 192.168.1.1 as the source address for packets the router itself originates locally"
+   ],
+   "answer": 0,
+   "explanation": "The quad-zero static points unmatched destinations at the specified next-hop gateway.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-106",
+   "q": "Which table does a router consult to forward an IP packet?",
+   "choices": [
+    "The routing table (RIB), which holds the best route selected for each known destination prefix",
+    "The ARP table, which maps every known destination prefix to its outgoing interface directly learned from all available routing sources",
+    "The topology table, which stores every feasible route each routing protocol has advertised",
+    "The MAC address table, which associates each destination IP with a Layer 2 forwarding port"
+   ],
+   "answer": 0,
+   "explanation": "Forwarding decisions come from the RIB's best routes; other tables feed or support that decision.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-107",
+   "q": "Why might an OSPF router be stuck in the two-way state with a neighbor on a LAN segment?",
+   "choices": [
+    "Both are DROTHERs on that segment, and two-way is the normal steady state between non-DR routers",
+    "Their MTU values differ, so database description packets are dropped during the exchange phase",
+    "One router lacks an Area 0 connection, so the adjacency cannot progress past neighbor discovery until the area border status is resolved",
+    "The hello timers match but the dead timers differ, which halts the state machine at two-way"
+   ],
+   "answer": 0,
+   "explanation": "DROTHER-to-DROTHER pairs stop at two-way by design; only DR and BDR form full adjacencies with everyone.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-108",
+   "q": "Which route would be removed first if the router must free memory: an OSPF route with metric 20, or an OSPF route with metric 50?",
+   "choices": [
+    "Neither, because the routing table does not purge valid routes under memory pressure in normal operation",
+    "The metric 50 route, because higher-cost OSPF routes are always purged before cheaper ones when the router comes under memory pressure",
+    "The metric 20 route, because frequently used routes are refreshed and others age out first",
+    "Both routes, because OSPF entries expire after the LSA maximum age of one hour elapses"
+   ],
+   "answer": 0,
+   "explanation": "Metrics rank routes to the same prefix; the table does not evict valid routes based on metric.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-109",
+   "q": "What does the variance of administrative distances across protocols let an administrator control?",
+   "choices": [
+    "Which protocol's route is preferred when several protocols learn the same destination prefix",
+    "How much bandwidth each routing protocol may consume for its periodic update messages",
+    "The maximum number of hops a route advertisement may traverse before it is discarded",
+    "The proportion of traffic each protocol's routes carry during equal-cost load balancing during periods of stable network operation"
+   ],
+   "answer": 0,
+   "explanation": "Administrative distance ranks the trustworthiness of route sources competing for the same prefix.",
+   "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
   }
  ]
 }
