@@ -1617,6 +1617,356 @@
    "explanation": "Anything addressed to the router itself (SSH, SNMP, BGP, malformed floods) lands on the route processor. Control plane policing caps each class so a flood cannot crash routing and management.",
    "source": "Cisco CCNA 200-301 exam topics (5.5 control plane protection)",
    "sh": "ok"
+  },
+  {
+   "id": "cc-a-121",
+   "q": "What does a time-based ACL use to decide when entries are active?",
+   "choices": [
+    "CPU load",
+    "Time ranges, so rules apply only during defined hours or days",
+    "User age",
+    "Link speed"
+   ],
+   "answer": 1,
+   "explanation": "Time-based ACLs reference a time-range object; entries become active/inactive on schedule (e.g., permit web only 9-17).",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6 ACLs",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-122",
+   "q": "Why add 'remark' lines inside an ACL?",
+   "choices": [
+    "They filter traffic",
+    "They document the purpose of entries for the next engineer",
+    "They speed matching",
+    "They enable logging"
+   ],
+   "answer": 1,
+   "explanation": "Remarks are in-config documentation, invaluable when ACLs grow to dozens of entries.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6 ACLs",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-123",
+   "q": "Why do ACL entries carry sequence numbers?",
+   "choices": [
+    "For encryption",
+    "So individual entries can be deleted or inserted without rewriting the whole ACL",
+    "For NAT",
+    "For QoS"
+   ],
+   "answer": 1,
+   "explanation": "Sequence numbers let you edit one line (no 15 / insert 15) instead of recreating the list.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6 ACLs",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-124",
+   "q": "In an extended ACL, what does the 'established' keyword permit?",
+   "choices": [
+    "All TCP",
+    "Only TCP segments with ACK or RST set, i.e., replies to sessions started from inside",
+    "All UDP",
+    "ICMP echo"
+   ],
+   "answer": 1,
+   "explanation": "'established' matches TCP flags, letting return traffic in while blocking inbound session starts.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6 ACLs",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-125",
+   "q": "What does uRPF (unicast Reverse Path Forwarding) check on a router interface?",
+   "choices": [
+    "DNS records",
+    "That the source address of an arriving packet is reachable via the interface it arrived on, blocking spoofed sources",
+    "TTL values",
+    "VLAN tags"
+   ],
+   "answer": 1,
+   "explanation": "uRPF drops packets whose source addresses could not legitimately arrive on that interface, blunting IP spoofing.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 Security Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-126",
+   "q": "How does a zone-based firewall differ from interface ACLs?",
+   "choices": [
+    "It is slower",
+    "Interfaces join security zones, and policy is written between zone pairs instead of per-interface ACLs",
+    "It needs no rules",
+    "It only filters IPv6"
+   ],
+   "answer": 1,
+   "explanation": "Zone-based policy scales: add an interface to a zone and it inherits that zone's traffic policy.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.9 security",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-127",
+   "q": "What makes a firewall 'stateful'?",
+   "choices": [
+    "It has flash memory",
+    "It tracks connection state and only permits packets that belong to a legitimate session",
+    "It stores user files",
+    "It routes OSPF"
+   ],
+   "answer": 1,
+   "explanation": "Stateful inspection keeps a session table, so spoofed standalone packets are dropped automatically.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.9 security",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-128",
+   "q": "How does RADIUS combine AAA functions compared with TACACS+?",
+   "choices": [
+    "It separates all three",
+    "It combines authentication and authorization into one exchange",
+    "It does no accounting",
+    "It is proprietary"
+   ],
+   "answer": 1,
+   "explanation": "RADIUS merges authentication and authorization; TACACS+ separates all three functions for granular control.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.3 AAA",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-129",
+   "q": "What does TACACS+ per-command authorization allow?",
+   "choices": [
+    "Faster logins",
+    "Approving or denying each individual command a network admin attempts",
+    "Longer passwords",
+    "Shared accounts"
+   ],
+   "answer": 1,
+   "explanation": "TACACS+ can authorize every command, enforcing least privilege on device administration.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.3 AAA",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-130",
+   "q": "Why configure 'aaa authentication login default group tacacs+ local'?",
+   "choices": [
+    "For fun",
+    "So admins can still log in with local credentials if all AAA servers are unreachable",
+    "To disable AAA",
+    "To speed logins"
+   ],
+   "answer": 1,
+   "explanation": "The method list falls back to the local database when TACACS+ servers fail, preventing lockout.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.3 AAA",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-131",
+   "q": "What happens the moment 'aaa new-model' is entered?",
+   "choices": [
+    "Nothing changes",
+    "AAA is enabled and existing line logins immediately use local authentication by default",
+    "The config is erased",
+    "SSH is disabled"
+   ],
+   "answer": 1,
+   "explanation": "aaa new-model activates AAA and applies local login to lines unless method lists say otherwise.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.3 AAA",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-132",
+   "q": "What does the IOS privilege level of a user control?",
+   "choices": [
+    "VLAN access",
+    "Which commands the user may execute (level 15 = full privileged exec)",
+    "Port speed",
+    "DHCP scope"
+   ],
+   "answer": 1,
+   "explanation": "Privilege levels gate command sets; helpdesk staff might get a custom level with read-only show commands.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 Security Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-133",
+   "q": "Before SSH works on a Cisco device, which three items must exist?",
+   "choices": [
+    "Telnet enabled, FTP, SNMP",
+    "Hostname, domain name (ip domain-name) and generated RSA keys",
+    "DHCP, DNS, NTP",
+    "CDP, LLDP, STP"
+   ],
+   "answer": 1,
+   "explanation": "SSH key generation requires a non-default hostname plus a domain name, then crypto key generate rsa.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 Security Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-134",
+   "q": "In IPsec, what do IKE phase 1 and phase 2 establish respectively?",
+   "choices": [
+    "Nothing",
+    "Phase 1 the secure management tunnel (IKE SA); phase 2 the data SAs that carry user traffic",
+    "Phase 2 first",
+    "Both encrypt data"
+   ],
+   "answer": 1,
+   "explanation": "Phase 1 authenticates peers and builds the control channel; phase 2 negotiates the IPsec SAs for data.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 VPN",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-135",
+   "q": "Why run GRE over IPsec instead of IPsec alone for a site-to-site tunnel carrying OSPF?",
+   "choices": [
+    "GRE encrypts better",
+    "GRE tunnels multicast and routing-protocol traffic, which IPsec alone cannot carry",
+    "IPsec is slower",
+    "GRE needs no keys"
+   ],
+   "answer": 1,
+   "explanation": "IPsec protects unicast only; GRE encapsulates multicast so dynamic routing works, then IPsec encrypts the GRE.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 VPN",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-136",
+   "q": "Why do hardening guides require disabling TLS 1.0/1.1 on managed devices and portals?",
+   "choices": [
+    "They are new",
+    "They carry known downgrade and cipher weaknesses; TLS 1.2+ is the baseline",
+    "They are too fast",
+    "Browsers demand it"
+   ],
+   "answer": 1,
+   "explanation": "Legacy TLS versions have broken constructions (BEAST, POODLE, weak ciphers) and are banned by PCI-DSS.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 Security Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-137",
+   "q": "What does WPA3-Enterprise's optional 192-bit mode add?",
+   "choices": [
+    "Faster roaming",
+    "A CNSA-aligned cryptographic suite for high-security environments",
+    "Longer SSIDs",
+    "Open access"
+   ],
+   "answer": 1,
+   "explanation": "WPA3-Enterprise 192-bit mode mandates stronger ciphers (GCMP-256, SHA-384) for regulated networks.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.8 wireless security",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-138",
+   "q": "What problem do Protected Management Frames (802.11w) solve?",
+   "choices": [
+    "Slow roaming",
+    "Forged deauthentication frames that kick clients off the WLAN",
+    "Weak signal",
+    "DHCP failure"
+   ],
+   "answer": 1,
+   "explanation": "PMF authenticates management frames so attackers cannot spoof deauth/disassociate frames.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.8 wireless security",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-139",
+   "q": "Why enable wireless client isolation on a guest WLAN?",
+   "choices": [
+    "Better throughput",
+    "Guest devices cannot reach each other, only the internet gateway",
+    "Stronger signal",
+    "Faster DHCP"
+   ],
+   "answer": 1,
+   "explanation": "Client isolation blocks lateral traffic between guests, containing compromised devices.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.8 wireless security",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-140",
+   "q": "What does a captive portal do on a guest network?",
+   "choices": [
+    "Encrypts traffic",
+    "Intercepts the first web request to present terms or credentials before granting access",
+    "Caches pages",
+    "Assigns VLANs"
+   ],
+   "answer": 1,
+   "explanation": "The portal gates internet access behind acknowledgment or login, a legal and policy control for guest use.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 Security Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-141",
+   "q": "In NAC, what does posture assessment check before granting network access?",
+   "choices": [
+    "Cable quality",
+    "Whether the endpoint meets policy: OS patches, antivirus, disk encryption",
+    "Port speed",
+    "SSID strength"
+   ],
+   "answer": 1,
+   "explanation": "Posture checks verify endpoint health; failing devices are quarantined to a remediation VLAN.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.4 802.1X/NAC",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-142",
+   "q": "For automation, when is a webhook preferable to polling an API?",
+   "choices": [
+    "Never",
+    "When the tool should be notified of events immediately instead of asking repeatedly",
+    "For batch jobs",
+    "When no internet exists"
+   ],
+   "answer": 1,
+   "explanation": "Webhooks push events as they happen, removing poll latency and wasted API calls.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.0 Automation",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-143",
+   "q": "Which YAML is invalid, and why is indentation so important?",
+   "choices": [
+    "Any YAML works with tabs",
+    "Tabs are forbidden; only spaces define hierarchy, and wrong indentation changes meaning",
+    "YAML needs brackets",
+    "Quotes are banned"
+   ],
+   "answer": 1,
+   "explanation": "YAML structure is whitespace-significant; tabs or misaligned keys silently produce different data or parse errors.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.5 data formats",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-144",
+   "q": "What does an Ansible inventory file contain?",
+   "choices": [
+    "Play results",
+    "The managed hosts, their groups and connection variables playbooks run against",
+    "Python code",
+    "Licenses"
+   ],
+   "answer": 1,
+   "explanation": "The inventory lists devices and groups; playbooks target those groups with tasks.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.6 configuration management",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-145",
+   "q": "Why generate device configs with Jinja2 templates instead of hand-editing each one?",
+   "choices": [
+    "It is slower",
+    "One template plus per-device variables renders consistent, reviewable configs for every site",
+    "It needs no testing",
+    "It replaces SSH"
+   ],
+   "answer": 1,
+   "explanation": "Templates separate logic from data, so a hundred site configs differ only in their variable files.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.6 configuration management",
+   "sh": "ok"
   }
  ]
 }

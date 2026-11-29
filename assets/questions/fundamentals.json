@@ -1630,6 +1630,356 @@
    "explanation": "Tunnel headers shrink the usable packet size: lowering the interface MTU (or clamping TCP MSS so segments fit) stops mid-path fragmentation and the silent blackholing of 'don't fragment' traffic.",
    "source": "Cisco CCNA 200-301 exam topics (1.1 MTU and MSS)",
    "sh": "ok"
+  },
+  {
+   "id": "cc-f-121",
+   "q": "What defines a broadcast domain?",
+   "choices": [
+    "All ports on one switch",
+    "The set of devices that receive a broadcast frame sent by any member",
+    "One IP subnet's gateway",
+    "A wireless cell"
+   ],
+   "answer": 1,
+   "explanation": "A broadcast domain is every device that hears a layer-2 broadcast; routers bound it, switches do not.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-122",
+   "q": "A frame arrives with destination MAC starting 01-00-5E. What kind of traffic is it?",
+   "choices": [
+    "Broadcast",
+    "IPv4 multicast",
+    "Anycast",
+    "Errored"
+   ],
+   "answer": 1,
+   "explanation": "IPv4 multicast maps to MAC addresses in 01-00-5E-00-00-00 through 01-00-5E-7F-FF-FF.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-123",
+   "q": "What does IGMP snooping do on a Layer 2 switch?",
+   "choices": [
+    "Blocks all multicast",
+    "Forwards multicast only out ports with interested receivers",
+    "Encrypts multicast",
+    "Replaces IGMP"
+   ],
+   "answer": 1,
+   "explanation": "IGMP snooping watches join messages so multicast is pruned to interested ports instead of flooding everywhere.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-124",
+   "q": "Why enable jumbo frames on a storage network?",
+   "choices": [
+    "Stronger security",
+    "Fewer, larger frames reduce per-packet overhead for bulk transfers",
+    "Longer cables",
+    "Faster routing"
+   ],
+   "answer": 1,
+   "explanation": "Jumbo frames (about 9000-byte MTU) cut header and interrupt overhead; every device on the path must agree.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-125",
+   "q": "What does Ethernet auto-negotiation determine between two ports?",
+   "choices": [
+    "VLAN membership",
+    "Speed and duplex settings",
+    "IP addresses",
+    "STP priority"
+   ],
+   "answer": 1,
+   "explanation": "Auto-negotiation lets ports agree on the highest common speed and duplex; mismatches cause errors.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-126",
+   "q": "Which transceiver form factor supports 40/100 Gigabit Ethernet uplinks?",
+   "choices": [
+    "SFP",
+    "SFP+",
+    "QSFP",
+    "GBIC only"
+   ],
+   "answer": 2,
+   "explanation": "QSFP (quad SFP) carries 40G, and QSFP28 carries 100G uplinks.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-127",
+   "q": "Why do data centers use twinax DAC cables between top-of-rack switches and servers?",
+   "choices": [
+    "They route IP",
+    "They are cheap, low-power, short-reach copper links for in-rack 10/25G connections",
+    "They support Wi-Fi",
+    "They replace fiber at 100 m"
+   ],
+   "answer": 1,
+   "explanation": "Direct-attach copper is the economical choice for short same-rack links where optics would be wasted.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-128",
+   "q": "What distinguishes OM4 multimode fiber from OM3?",
+   "choices": [
+    "Color only",
+    "Higher modal bandwidth, supporting longer 10/40/100G runs",
+    "Smaller core",
+    "It is single-mode"
+   ],
+   "answer": 1,
+   "explanation": "OM4 raises effective modal bandwidth (4700 vs 2000 MHz.km), extending reach at high speeds.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-129",
+   "q": "Which optic do you pick for a 10 km 10-Gigabit single-mode link: 10GBASE-SR or 10GBASE-LR?",
+   "choices": [
+    "10GBASE-SR",
+    "10GBASE-LR",
+    "Either",
+    "Neither"
+   ],
+   "answer": 1,
+   "explanation": "LR (long reach) uses 1310 nm single-mode for up to 10 km; SR multimode tops out around 300-400 m.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-130",
+   "q": "What cable is used to manage a switch through its RJ-45 console port?",
+   "choices": [
+    "Straight-through",
+    "Rollover (console) cable",
+    "Crossover",
+    "Coax"
+   ],
+   "answer": 1,
+   "explanation": "A rollover cable reverses all pins and connects a terminal to the device's console port.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-131",
+   "q": "During password recovery, an engineer sets the configuration register to 0x2142. Why?",
+   "choices": [
+    "To erase NVRAM",
+    "So the router boots while ignoring the startup-config",
+    "To format flash",
+    "To enable SSH"
+   ],
+   "answer": 1,
+   "explanation": "0x2142 skips loading startup-config, letting the engineer bypass the forgotten password, then restore the config.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-132",
+   "q": "A router fails to find a valid IOS image and drops to the 'rommon>' prompt. What is ROMmon?",
+   "choices": [
+    "A virus",
+    "A minimal bootstrap environment for recovering or loading an IOS image",
+    "A routing protocol",
+    "A syslog server"
+   ],
+   "answer": 1,
+   "explanation": "ROM monitor provides bare recovery commands (like TFTP image download) when normal IOS cannot boot.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-133",
+   "q": "What does Cisco Smart Licensing track?",
+   "choices": [
+    "Cable lengths",
+    "Which IOS feature licenses a device is entitled to use",
+    "User logins",
+    "Wireless channels"
+   ],
+   "answer": 1,
+   "explanation": "Smart Licensing registers devices against the Cisco account so feature entitlements are tracked centrally.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-134",
+   "q": "What does 'line vty 0 4' configure?",
+   "choices": [
+    "Five console ports",
+    "The first five simultaneous virtual terminal (SSH/Telnet) sessions",
+    "Five VLANs",
+    "Five routers"
+   ],
+   "answer": 1,
+   "explanation": "VTY lines are virtual remote-access sessions; '0 4' selects lines 0 through 4 for common settings.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.0 IP Services / device management",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-135",
+   "q": "Why configure a 'banner motd' on network devices?",
+   "choices": [
+    "Faster logins",
+    "A legal notice displayed to anyone connecting, which courts require for prosecution in many regions",
+    "DHCP options",
+    "Routing metrics"
+   ],
+   "answer": 1,
+   "explanation": "A login banner provides legal notice that access is restricted and monitored.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0 Security Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-136",
+   "q": "What problem does 'logging synchronous' fix on console and vty lines?",
+   "choices": [
+    "Lost syslog servers",
+    "Log messages interrupting and corrupting the command line you are typing",
+    "Slow NTP",
+    "High CPU"
+   ],
+   "answer": 1,
+   "explanation": "Logging synchronous reprints your input line after each log message so typing stays readable.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.0 IP Services",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-137",
+   "q": "In global configuration mode, how do you run an exec-level command like 'show ip route' without exiting?",
+   "choices": [
+    "You cannot",
+    "Prefix it with 'do'",
+    "Press Tab",
+    "Use 'enable' first"
+   ],
+   "answer": 1,
+   "explanation": "The 'do' prefix runs privileged-exec commands from any configuration mode.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-138",
+   "q": "What does 'show running-config | begin router ospf' do?",
+   "choices": [
+    "Deletes OSPF config",
+    "Prints the configuration starting at the first line containing 'router ospf'",
+    "Restarts OSPF",
+    "Saves the config"
+   ],
+   "answer": 1,
+   "explanation": "The 'begin' pipe modifier skips output until the first match, useful in long configurations.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-139",
+   "q": "A router is sluggish and dropping management sessions. Which command first shows whether CPU is exhausted?",
+   "choices": [
+    "show processes cpu sorted",
+    "show cdp neighbors",
+    "show vlan brief",
+    "show arp"
+   ],
+   "answer": 0,
+   "explanation": "show processes cpu displays five-second/one-minute CPU utilization and the top processes.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.0 IP Services",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-140",
+   "q": "In IPv6, what is a solicited-node multicast address used for?",
+   "choices": [
+    "Default routing",
+    "Neighbor discovery targets it instead of broadcast, so only the addressed node's group hears the query",
+    "DHCPv6 only",
+    "Encryption"
+   ],
+   "answer": 1,
+   "explanation": "Solicited-node multicast (ff02::1:ffXX:XXXX) replaces ARP broadcast for efficient neighbor discovery.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.0 Network Fundamentals",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-141",
+   "q": "In IPv6 SLAAC, which two ICMPv6 messages let a host discover routers and prefixes?",
+   "choices": [
+    "SYN/ACK",
+    "Router Solicitation and Router Advertisement",
+    "Echo/Reply",
+    "DORA"
+   ],
+   "answer": 1,
+   "explanation": "Hosts send Router Solicitations; routers answer with Router Advertisements carrying prefix and flags.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.7 IPv6 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-142",
+   "q": "Which prefix identifies IPv6 global unicast addresses?",
+   "choices": [
+    "FE80::/10",
+    "2000::/3",
+    "FC00::/7",
+    "FF00::/8"
+   ],
+   "answer": 1,
+   "explanation": "Routable global unicast addresses come from 2000::/3; link-local is FE80::/10 and unique local FC00::/7.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.8 IPv6 address types",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-143",
+   "q": "What does the IPv6 multicast address FF02::1 reach?",
+   "choices": [
+    "All routers",
+    "All nodes on the local link",
+    "Only DHCP servers",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explanation": "FF02::1 is the all-nodes link-local multicast, roughly replacing IPv4's subnet broadcast.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.8 IPv6 address types",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-144",
+   "q": "An antenna is rated at 8 dBi. What does that rating describe?",
+   "choices": [
+    "Cable loss",
+    "Gain: how strongly it concentrates energy relative to an isotropic radiator",
+    "Encryption strength",
+    "Channel width"
+   ],
+   "answer": 1,
+   "explanation": "dBi measures directional gain; higher dBi focuses energy in a pattern rather than creating power.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.11 wireless principles",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-145",
+   "q": "A warehouse needs Wi-Fi down a single long aisle. Which antenna type fits best?",
+   "choices": [
+    "Omnidirectional",
+    "Directional (patch/yagi)",
+    "Isotropic",
+    "Dipole on the ceiling center"
+   ],
+   "answer": 1,
+   "explanation": "Directional antennas concentrate energy along the aisle instead of wasting it in all directions.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.11 wireless principles",
+   "sh": "ok"
   }
  ]
 }

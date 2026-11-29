@@ -1822,6 +1822,356 @@
    "explanation": "OSPF cryptographic authentication (MD5 in the classic CLI, SHA in newer) hashes routing updates with a key. Clear-text type 1 exposes the password to anyone sniffing the segment.",
    "source": "Cisco CCNA 200-301 exam topics (3.4 OSPF authentication)",
    "sh": "ok"
+  },
+  {
+   "id": "cc-r-135",
+   "q": "What problem does MSTP (802.1s) solve in a network with 50 VLANs?",
+   "choices": [
+    "It removes STP",
+    "It maps VLAN groups onto a few spanning-tree instances for load balancing",
+    "It encrypts VLANs",
+    "It merges VLANs"
+   ],
+   "answer": 1,
+   "explanation": "MSTP runs one instance per group of VLANs, so different groups can use different uplinks instead of one blocked topology.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-136",
+   "q": "Where should Root Guard be configured and what does it do?",
+   "choices": [
+    "On the root bridge; speeds convergence",
+    "On ports toward access switches; blocks superior BPDUs so a rogue switch cannot become root",
+    "On user PCs; filters frames",
+    "On routers; filters routes"
+   ],
+   "answer": 1,
+   "explanation": "Root Guard err-disables-like (root-inconsistent) a port receiving superior BPDUs, protecting the designed root placement.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-137",
+   "q": "What failure does Loop Guard protect against that PortFast+BPDU Guard do not?",
+   "choices": [
+    "Broadcast storms from loops when a blocked port wrongly stops receiving BPDUs and starts forwarding",
+    "Bad cables",
+    "IP conflicts",
+    "DNS failures"
+   ],
+   "answer": 0,
+   "explanation": "If unidirectional link failure silences BPDUs on a blocking port, Loop Guard keeps it in loop-inconsistent state instead of letting it forward.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-138",
+   "q": "How does BPDU Filter differ from BPDU Guard on a PortFast port?",
+   "choices": [
+    "They are identical",
+    "BPDU Filter suppresses BPDUs (risking loops); BPDU Guard err-disables the port if one arrives",
+    "BPDU Guard sends BPDUs",
+    "Filter needs a license"
+   ],
+   "answer": 1,
+   "explanation": "BPDU Filter stops sending and ignores received BPDUs, which can create loops; BPDU Guard shuts the port down on receipt.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-139",
+   "q": "What does storm control on a switch port do?",
+   "choices": [
+    "Stops STP",
+    "Rate-limits broadcast, multicast or unknown unicast to a threshold, shutting or alerting beyond it",
+    "Blocks DHCP",
+    "Encrypts traffic"
+   ],
+   "answer": 1,
+   "explanation": "Storm control caps flood traffic so a loop or NIC fault cannot saturate the VLAN.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-140",
+   "q": "What is the main benefit of stacking access switches (e.g., StackWise)?",
+   "choices": [
+    "More cables",
+    "Several physical switches act as one logical switch with a single management plane and shared control",
+    "Faster spanning tree",
+    "Cheaper optics"
+   ],
+   "answer": 1,
+   "explanation": "A stack is managed as one device with unified forwarding and redundancy across members.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-141",
+   "q": "What does EtherChannel Misconfig Guard detect?",
+   "choices": [
+    "Wrong VLANs",
+    "Inconsistent port settings between bundle members that would create loops",
+    "Bad optics",
+    "DHCP snooping"
+   ],
+   "answer": 1,
+   "explanation": "Misconfig Guard err-disables ports whose parameters (speed, duplex, VLANs) do not match the bundle.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.4 EtherChannel",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-142",
+   "q": "In PAgP, which mode combination forms an EtherChannel?",
+   "choices": [
+    "auto + auto",
+    "desirable + desirable (or desirable + auto)",
+    "on + auto",
+    "passive + passive"
+   ],
+   "answer": 1,
+   "explanation": "PAgP needs at least one 'desirable' side; two 'auto' sides never negotiate a bundle.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.4 EtherChannel",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-143",
+   "q": "In LACP, which mode combination forms an EtherChannel?",
+   "choices": [
+    "passive + passive",
+    "active + active (or active + passive)",
+    "on + active",
+    "auto + desirable"
+   ],
+   "answer": 1,
+   "explanation": "LACP needs at least one 'active' side; two 'passive' sides both wait and never form a bundle.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.4 EtherChannel",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-144",
+   "q": "Why can one EtherChannel member link carry most of the traffic?",
+   "choices": [
+    "Broken LACP",
+    "Load balancing hashes selected header fields, and one flow always uses exactly one link",
+    "QoS misconfig",
+    "STP blocking"
+   ],
+   "answer": 1,
+   "explanation": "EtherChannel distributes flows by hash, not packets evenly; one large flow pins to a single member.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.4 EtherChannel",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-145",
+   "q": "Why set an OSPF Ethernet link to network type point-to-point?",
+   "choices": [
+    "To encrypt it",
+    "To skip the DR/BDR election and form the adjacency immediately",
+    "To change metrics",
+    "To enable IPv6"
+   ],
+   "answer": 1,
+   "explanation": "Point-to-point type has no DR election and only two neighbors, converging faster on a two-router link.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-146",
+   "q": "What does configuring an OSPF area as a stub accomplish?",
+   "choices": [
+    "Faster hellos",
+    "The area stops receiving external (type 5) LSAs and uses a default route instead, shrinking its LSDB",
+    "It becomes area 0",
+    "It blocks summarization"
+   ],
+   "answer": 1,
+   "explanation": "Stub areas trade external route detail for a smaller LSDB and fewer SPF runs on internal routers.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-147",
+   "q": "In OSPF, which LSA types do an ABR generate or flood to describe inter-area networks?",
+   "choices": [
+    "Type 1 only",
+    "Type 3 summary LSAs describing networks from other areas",
+    "Type 7 only",
+    "Type 2 only"
+   ],
+   "answer": 1,
+   "explanation": "Type 1/2 describe the local area; the ABR originates type 3 summaries for networks in other areas.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-148",
+   "q": "What is the role of an OSPF Area Border Router (ABR)?",
+   "choices": [
+    "It runs BGP",
+    "It has interfaces in multiple areas, keeps a separate LSDB per area and summarizes between them",
+    "It elects the DR",
+    "It assigns IPs"
+   ],
+   "answer": 1,
+   "explanation": "ABRs connect areas to the backbone, maintaining one link-state database per attached area.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-149",
+   "q": "What does 'default-information originate' do under OSPF?",
+   "choices": [
+    "Deletes statics",
+    "Advertises a default route into OSPF when the router itself has one",
+    "Sets the RID",
+    "Summarizes area 0"
+   ],
+   "answer": 1,
+   "explanation": "The command injects 0.0.0.0/0 into the OSPF domain so all routers learn the exit path.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-150",
+   "q": "Setting an OSPF interface priority to 0 has what effect?",
+   "choices": [
+    "The router becomes DR",
+    "The router is ineligible to become DR or BDR on that segment",
+    "Hellos stop",
+    "Cost becomes 0"
+   ],
+   "answer": 1,
+   "explanation": "Priority 0 removes the router from DR/BDR election, useful on segments with weaker routers.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-151",
+   "q": "OSPFv3 on a multiaccess segment forms adjacencies using which source addresses?",
+   "choices": [
+    "Global unicast",
+    "Link-local addresses",
+    "Anycast",
+    "Multicast only"
+   ],
+   "answer": 1,
+   "explanation": "OSPFv3 exchanges hellos from link-local addresses, so adjacencies work without global addressing on the link.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 single-area OSPFv2",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-152",
+   "q": "How does GLBP differ from HSRP in a two-router LAN?",
+   "choices": [
+    "GLBP uses one active router",
+    "GLBP load-balances by handing different virtual MACs to different clients, so both routers forward",
+    "GLBP is standard; HSRP is not",
+    "GLBP needs no priority"
+   ],
+   "answer": 1,
+   "explanation": "GLBP answers ARP with per-client virtual MACs, achieving active/active forwarding within one group.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.5 FHRP",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-153",
+   "q": "An HSRP active router's WAN link fails but it keeps answering ARP. Which feature fixes the black hole?",
+   "choices": [
+    "PortFast",
+    "Interface tracking that lowers HSRP priority when the uplink fails",
+    "DHCP snooping",
+    "Root guard"
+   ],
+   "answer": 1,
+   "explanation": "Tracking decrements priority on uplink failure so the standby with a healthy path preempts.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.5 FHRP",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-154",
+   "q": "How do you build a Layer 3 (routed) EtherChannel on a multilayer switch?",
+   "choices": [
+    "Add 'switchport' to the port-channel",
+    "Set member ports 'no switchport', then give the port-channel interface an IP address",
+    "Use SVIs only",
+    "It is impossible"
+   ],
+   "answer": 1,
+   "explanation": "Routed port-channels bundle L3 links: members are routed ports and the port-channel interface carries the IP.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.4 EtherChannel",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-155",
+   "q": "Why restrict 'switchport trunk allowed vlan' instead of leaving the default?",
+   "choices": [
+    "Faster convergence",
+    "It prunes which VLANs may cross the trunk, limiting broadcast reach and VLAN-hopping exposure",
+    "It enables routing",
+    "It saves RAM"
+   ],
+   "answer": 1,
+   "explanation": "An explicit allowed list keeps unneeded VLANs off the trunk, shrinking the attack and failure domain.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-156",
+   "q": "How does a lightweight AP discover its wireless LAN controller when they sit on different subnets?",
+   "choices": [
+    "Broadcast only",
+    "DHCP option 43 (or DNS) returning the WLC address",
+    "CDP only",
+    "ARP"
+   ],
+   "answer": 1,
+   "explanation": "Off-subnet WLC discovery uses DHCP option 43 or DNS resolution of the controller name.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.6 wireless",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-157",
+   "q": "On a Cisco AP, what is the difference between local mode and monitor mode?",
+   "choices": [
+    "No difference",
+    "Local serves clients; monitor mode serves no clients and scans channels for RF and rogue data",
+    "Monitor is faster",
+    "Local mode is mesh only"
+   ],
+   "answer": 1,
+   "explanation": "Monitor-mode radios dedicate themselves to scanning (rogue detection, interference) instead of client service.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.6 wireless",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-158",
+   "q": "Why do best practices warn against leaving 'debug ip packet' running on a busy production router?",
+   "choices": [
+    "It is unsupported",
+    "Debug output is processed at high priority and can exhaust CPU, worsening the outage",
+    "It deletes logs",
+    "It changes configs"
+   ],
+   "answer": 1,
+   "explanation": "Heavy debugs can consume the control plane; use filters, or prefer show commands and SPAN captures.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.0 IP Services",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-159",
+   "q": "A trunk between switches shows VLAN 99 as 'native mismatch' in CDP logs. What is the risk?",
+   "choices": [
+    "Slower speeds",
+    "VLAN hopping via double tagging, since untagged frames land in different VLANs on each side",
+    "Lost DHCP",
+    "Higher latency"
+   ],
+   "answer": 1,
+   "explanation": "Mismatched native VLANs let crafted double-tagged frames jump VLANs; align the native VLAN or tag it.",
+   "source": "Cisco CCNA 200-301 exam topics, 2.0 Network Access",
+   "sh": "ok"
   }
  ]
 }

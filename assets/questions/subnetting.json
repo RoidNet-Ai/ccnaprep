@@ -1731,6 +1731,356 @@
    "explanation": "The range 16-31 is a /28 block (16 addresses), so the wildcard is 15 in the last octet: 192.168.44.16 0.0.0.15. A 0.0.0.31 wildcard would span 0-31, pulling in extra interfaces.",
    "source": "Cisco CCNA 200-301 exam topics (1.7 wildcard ranges)",
    "sh": "ok"
+  },
+  {
+   "id": "cc-s-128",
+   "q": "What subnet mask does /17 correspond to?",
+   "choices": [
+    "255.255.128.0",
+    "255.255.192.0",
+    "255.255.0.128",
+    "255.255.224.0"
+   ],
+   "answer": 0,
+   "explanation": "/17 = 16 + 1 bits, setting the top bit of the third octet: 255.255.128.0.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-129",
+   "q": "How many usable host addresses does a /18 network provide?",
+   "choices": [
+    "8190",
+    "16382",
+    "4094",
+    "65534"
+   ],
+   "answer": 1,
+   "explanation": "14 host bits give 2^14 - 2 = 16,382 usable addresses.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-130",
+   "q": "What is the network address of host 192.168.200.77/21?",
+   "choices": [
+    "192.168.192.0",
+    "192.168.200.0",
+    "192.168.204.0",
+    "192.168.0.0"
+   ],
+   "answer": 1,
+   "explanation": "/21 blocks step by 8 in the third octet: ...192, 200, 208. 77 falls in the block starting at 200, so the network is 192.168.200.0.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-131",
+   "q": "What is the broadcast address of 172.20.144.0/20?",
+   "choices": [
+    "172.20.159.255",
+    "172.20.148.255",
+    "172.20.255.255",
+    "172.20.144.255"
+   ],
+   "answer": 0,
+   "explanation": "/20 blocks step by 16 in the third octet: 144-159. Broadcast = 172.20.159.255.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-132",
+   "q": "Which is a valid host address in 192.168.5.0/28?",
+   "choices": [
+    "192.168.5.15",
+    "192.168.5.14",
+    "192.168.5.16",
+    "192.168.5.0"
+   ],
+   "answer": 1,
+   "explanation": "/28 blocks step by 16: 0-15 with .0 network and .15 broadcast. Valid hosts are .1-.14.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-133",
+   "q": "How many /25 subnets fit inside a /22 block?",
+   "choices": [
+    "4",
+    "8",
+    "16",
+    "2"
+   ],
+   "answer": 1,
+   "explanation": "Borrowing 3 bits (25 - 22) creates 2^3 = 8 subnets.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-134",
+   "q": "Expand the compressed IPv6 address 2001:db8:0:1::1 fully.",
+   "choices": [
+    "2001:0db8:0000:0001:0000:0000:0000:0001",
+    "2001:0db8:0000:0001:0001:0001:0001:0001",
+    "2001:db8:0001::0001",
+    "2001:0db8:0000:0000:0000:0000:0000:0001"
+   ],
+   "answer": 0,
+   "explanation": "The '::' fills four missing hextets between '1' and the final '1': 2001:0db8:0000:0001:0000:0000:0000:0001.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.7 IPv6 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-135",
+   "q": "What is the valid compression of fe80:0000:0000:0000:0204:61ff:fe9d:f156?",
+   "choices": [
+    "fe80::204:61ff:fe9d:f156",
+    "fe8::204:61ff:fe9d:f156",
+    "fe80:::204:61ff:fe9d:f156",
+    "fe80:0:204:61ff:fe9d:f156"
+   ],
+   "answer": 0,
+   "explanation": "Leading zeros drop (0204 -> 204) and one run of zero hextets collapses to '::', giving fe80::204:61ff:fe9d:f156.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.7 IPv6 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-136",
+   "q": "What did 'subnet zero' historically refer to?",
+   "choices": [
+    "An invalid mask",
+    "The first subnet, once avoided because its address matched the unsubnetted network address",
+    "A null route",
+    "APIPA"
+   ],
+   "answer": 1,
+   "explanation": "Old practice skipped subnet zero; 'ip subnet-zero' (now default) lets you use it, reclaiming address space.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-137",
+   "q": "What is the difference between classful and classless routing behavior?",
+   "choices": [
+    "None",
+    "Classful assumes masks from the address class; classless carries the mask with every route",
+    "Classless is slower",
+    "Classful supports VLSM"
+   ],
+   "answer": 1,
+   "explanation": "Classless routing (OSPF, EIGRP, static with masks) supports VLSM and summarization; classful cannot.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-138",
+   "q": "Why do discontiguous networks break under automatic summarization?",
+   "choices": [
+    "They use too much RAM",
+    "Two separated pieces of one major network both advertise the whole major network, attracting wrong traffic",
+    "They need IPv6",
+    "Routers crash"
+   ],
+   "answer": 1,
+   "explanation": "Auto-summary at classful boundaries makes both segments claim the same summary; disable it or renumber.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-139",
+   "q": "A /23 network begins at 172.20.4.0. What is its broadcast address?",
+   "choices": [
+    "172.20.4.255",
+    "172.20.5.255",
+    "172.20.7.255",
+    "172.20.6.255"
+   ],
+   "answer": 1,
+   "explanation": "/23 spans two third-octet values: 4 and 5. Broadcast = 172.20.5.255.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-140",
+   "q": "Is 192.168.3.250/25 a valid host address?",
+   "choices": [
+    "No, it is the broadcast",
+    "Yes: the /25 broadcast is 192.168.3.255, so .250 is usable",
+    "No, it is the network",
+    "No, /25 is invalid"
+   ],
+   "answer": 1,
+   "explanation": "The /25 covering .128-.255 has broadcast .255; .250 is a normal host.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-141",
+   "q": "Hosts 10.1.1.1/24 and 10.1.2.1/24 are on the same L2 segment. Can they communicate directly?",
+   "choices": [
+    "Yes",
+    "No: different /24 networks require a gateway between them",
+    "Only with ARP off",
+    "Only over IPv6"
+   ],
+   "answer": 1,
+   "explanation": "Each host sees the other as off-subnet and sends to a gateway that may not exist.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-142",
+   "q": "When allocating VLSM subnets from a block, which order prevents wasted space?",
+   "choices": [
+    "Smallest first",
+    "Largest requirements first, then progressively smaller",
+    "Alphabetical",
+    "Random"
+   ],
+   "answer": 1,
+   "explanation": "Allocating largest first keeps boundaries aligned and leaves contiguous space for smaller subnets.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-143",
+   "q": "What is the wildcard mask matching a /20 subnet?",
+   "choices": [
+    "0.0.15.255",
+    "0.0.255.240",
+    "0.15.255.255",
+    "255.255.240.0"
+   ],
+   "answer": 0,
+   "explanation": "Wildcard = inverse mask: 255.255.240.0 inverts to 0.0.15.255.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 OSPF wildcard masks",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-144",
+   "q": "The wildcard mask 0.0.0.15 corresponds to which prefix length?",
+   "choices": [
+    "/24",
+    "/28",
+    "/27",
+    "/30"
+   ],
+   "answer": 1,
+   "explanation": "0.0.0.15 inverts to 255.255.255.240, which is /28.",
+   "source": "Cisco CCNA 200-301 exam topics, 3.2 OSPF wildcard masks",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-145",
+   "q": "Which single summary covers 172.16.8.0/24 through 172.16.15.0/24?",
+   "choices": [
+    "172.16.8.0/21",
+    "172.16.8.0/22",
+    "172.16.0.0/20",
+    "172.16.8.0/20"
+   ],
+   "answer": 0,
+   "explanation": "Eight consecutive /24s aligned at 8 in the third octet summarize to /21 (block of 8).",
+   "source": "Cisco CCNA 200-301 exam topics, 3.0 route summarization",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-146",
+   "q": "Which single summary covers 192.168.64.0/24 through 192.168.95.0/24?",
+   "choices": [
+    "192.168.64.0/19",
+    "192.168.64.0/20",
+    "192.168.64.0/18",
+    "192.168.0.0/16"
+   ],
+   "answer": 0,
+   "explanation": "32 /24s aligned at 64 (64-95) in the third octet summarize to /19 (block of 32).",
+   "source": "Cisco CCNA 200-301 exam topics, 3.0 route summarization",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-147",
+   "q": "What is the last usable host address of 192.168.1.192/27?",
+   "choices": [
+    "192.168.1.222",
+    "192.168.1.223",
+    "192.168.1.254",
+    "192.168.1.221"
+   ],
+   "answer": 0,
+   "explanation": "/27 block 192-223: network .192, broadcast .223, last usable .222.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-148",
+   "q": "What is the network address of host 10.99.77.55/15?",
+   "choices": [
+    "10.99.0.0",
+    "10.98.0.0",
+    "10.100.0.0",
+    "10.0.0.0"
+   ],
+   "answer": 1,
+   "explanation": "/15 blocks step by 2 in the second octet: 98-99. The network is 10.98.0.0 (broadcast 10.99.255.255).",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-149",
+   "q": "Do 10.1.0.0/20 and 10.1.8.0/24 overlap?",
+   "choices": [
+    "No",
+    "Yes: /20 spans 10.1.0.0-10.1.15.255, which contains 10.1.8.0/24",
+    "Only in IPv6",
+    "Only with VLSM"
+   ],
+   "answer": 1,
+   "explanation": "The /24 sits entirely inside the /20 range; overlapping allocations break summarization and routing.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-150",
+   "q": "What does RFC 6164 recommend for IPv6 point-to-point links?",
+   "choices": [
+    "/64",
+    "/127",
+    "/48",
+    "/96"
+   ],
+   "answer": 1,
+   "explanation": "/127 gives exactly two addresses, avoiding the ping-pong and scanning issues of huge p2p subnets.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.7 IPv6 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-151",
+   "q": "Going from /24 to /29 borrows how many host bits for subnetting, creating how many subnets?",
+   "choices": [
+    "4 bits, 16 subnets",
+    "5 bits, 32 subnets",
+    "6 bits, 64 subnets",
+    "3 bits, 8 subnets"
+   ],
+   "answer": 1,
+   "explanation": "29 - 24 = 5 borrowed bits create 2^5 = 32 subnets of 6 usable hosts each.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-152",
+   "q": "For mask 255.255.248.0, which octet increments between subnet network addresses and by how much?",
+   "choices": [
+    "Fourth by 8",
+    "Third by 8",
+    "Third by 248",
+    "Second by 8"
+   ],
+   "answer": 1,
+   "explanation": "248 = 256 - 8, so the interesting (third) octet steps in blocks of 8.",
+   "source": "Cisco CCNA 200-301 exam topics, 1.6/1.7 IPv4 addressing",
+   "sh": "ok"
   }
  ]
 }
