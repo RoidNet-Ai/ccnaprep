@@ -1,32 +1,425 @@
-{"category": "security_auto", "questions": [
-{"id": "cc-a-001", "q": "What does a standard numbered ACL filter on?", "choices": ["Source and destination IP", "Source IP only", "Destination port only", "MAC address"], "answer": 1, "explanation": "Standard ACLs (1-99, 1300-1999) match source IP only - place them near the destination. Extended ACLs (100-199) match source/dest IP, protocol and ports.", "source": "Cisco CCNA 200-301 exam topics, 5.6 ACLs"},
-{"id": "cc-a-002", "q": "How does ACL evaluation work?", "choices": ["Random order", "Top-down, first match wins, with an implicit deny all at the end", "Longest line wins", "All lines must match"], "answer": 1, "explanation": "Entries are checked in order until one matches; if none match, the invisible 'deny any' drops the packet - always include a permit if you want any traffic.", "source": "Cisco CCNA 200-301 exam topics, 5.6"},
-{"id": "cc-a-003", "q": "Where should an extended ACL generally be applied?", "choices": ["Near the destination", "Near the source, to drop unwanted traffic early and save bandwidth", "On the core only", "On hosts"], "answer": 1, "explanation": "Extended ACLs can match precisely, so filter close to the source; standard ACLs (source-only) go near the destination to avoid over-blocking.", "source": "Cisco CCNA 200-301 exam topics, 5.6"},
-{"id": "cc-a-004", "q": "What does 'permit tcp any host 10.1.1.5 eq 443' do?", "choices": ["Blocks web traffic", "Allows TCP from any source to host 10.1.1.5 on destination port 443 (HTTPS)", "NATs the host", "Opens all ports"], "answer": 1, "explanation": "Extended ACL syntax: protocol, source, destination, operator+port. 'eq 443' matches HTTPS; 'host x' is shorthand for x.x.x.x 0.0.0.0.", "source": "Cisco CCNA 200-301 exam topics, 5.6"},
-{"id": "cc-a-005", "q": "What is AAA and which protocol is Cisco's choice for device administration?", "choices": ["Authentication, Authorization, Accounting; TACACS+", "Access, Auditing, Alerts; SNMP", "Anti-virus, Anti-spam, Anti-spy; SMTP", "Addressing, ARP, ACLs; ICMP"], "answer": 0, "explanation": "AAA controls who logs in, what they may do, and logs it. TACACS+ (Cisco) encrypts the full payload and splits auth/authz; RADIUS is open standard, encrypts only the password, common for network access.", "source": "Cisco CCNA 200-301 exam topics, 5.5"},
-{"id": "cc-a-006", "q": "What does 802.1X provide on a switch port or WLAN?", "choices": ["VLAN tagging", "Port-based network access control: supplicant authenticates (usually via RADIUS) before the port passes traffic", "Faster switching", "DHCP"], "answer": 1, "explanation": "802.1X uses a supplicant (client), authenticator (switch/AP) and authentication server (RADIUS) - the foundation of enterprise NAC and WPA-Enterprise.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-007", "q": "Which DHCP attack does DHCP snooping defend against?", "choices": ["Slow leases", "Rogue DHCP servers handing out poisoned gateways; it also builds the binding table for DAI/IPSG", "DNS hijack", "ARP storms from routers"], "answer": 1, "explanation": "DHCP snooping trusts server-facing ports only and validates client messages; its binding table feeds Dynamic ARP Inspection and IP Source Guard.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-008", "q": "What does Dynamic ARP Inspection (DAI) stop?", "choices": ["MAC flooding", "ARP spoofing/poisoning by validating ARP replies against the DHCP snooping binding table", "DNS amplification", "STP loops"], "answer": 1, "explanation": "An attacker replying 'the gateway is at MY MAC' enables man-in-the-middle; DAI drops ARP messages that contradict known IP/MAC/port bindings.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-009", "q": "What is the difference between local passwords and 'enable secret'?", "choices": ["No difference", "'enable secret' stores the enable password MD5/SHA-hashed; the older 'enable password' is weakly (type 7) obfuscated", "Secret is shorter", "Password is encrypted better"], "answer": 1, "explanation": "Always use 'enable secret'; run 'service password-encryption' for other line passwords (type 7 is trivially reversible) and prefer local users with 'secret'.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-010", "q": "What is a VPN's core promise on untrusted networks?", "choices": ["Free bandwidth", "Confidentiality and integrity over an untrusted path via encrypted tunnels (site-to-site IPsec or remote-access TLS)", "Lower latency", "More IP addresses"], "answer": 1, "explanation": "IPsec site-to-site tunnels link sites over the internet; remote-access VPNs (TLS/IPsec) connect individual users. Encryption protects content in transit.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-011", "q": "Which wireless attacks should WLAN design account for?", "choices": ["Only jamming", "Rogue APs, evil twins, deauth attacks and weak PSKs - countered by WIPS, WPA3/802.1X and strong passphrases", "None; Wi-Fi is safe", "Only phishing"], "answer": 1, "explanation": "Deauth frames force reconnects to capture handshakes; evil twins harvest credentials; management-frame protection (802.11w) and 802.1X mitigate these.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-012", "q": "What does 'control plane' vs 'data plane' vs 'management plane' mean?", "choices": ["Three cables", "Control = routing/STP decisions, data = forwarding packets, management = SSH/SNMP device access - each secured differently", "Three switches", "OSI layers"], "answer": 1, "explanation": "Protect each: routing auth for control, ACLs/QoS for data, and AAA + SSH + out-of-band for management.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-013", "q": "Why prefer SSH over Telnet for device management?", "choices": ["SSH is newer", "SSH encrypts the session; Telnet sends credentials and commands in cleartext", "Telnet is slower only", "SSH needs no passwords"], "answer": 1, "explanation": "Configure 'transport input ssh' on vty lines with local/AAA auth; also disable unused services and use ACLs to restrict management sources.", "source": "Cisco CCNA 200-301 exam topics, 5.0"},
-{"id": "cc-a-014", "q": "What is NAT overload (PAT)?", "choices": ["One public IP per host", "Many inside hosts share one public IP, distinguished by translated source ports", "IPv6 tunneling", "Load balancing"], "answer": 1, "explanation": "Port Address Translation rewrites source IP:port so thousands of flows share one public address - the common home/branch internet pattern.", "source": "Cisco CCNA 200-301 exam topics, 4.1 NAT"},
-{"id": "cc-a-015", "q": "What are NAT's inside local and inside global addresses?", "choices": ["Same thing", "Inside local = the private address on the LAN; inside global = the public address it is translated to", "Two DNS names", "Two MAC addresses"], "answer": 1, "explanation": "Terminology: inside local (private, pre-NAT), inside global (public, post-NAT), outside global (real destination), outside local (destination as seen inside).", "source": "Cisco CCNA 200-301 exam topics, 4.1"},
-{"id": "cc-a-016", "q": "Which IOS commands configure PAT overload on an internet-facing router?", "choices": ["'ip nat inside source list <acl> interface <wan> overload' plus inside/outside interface marks", "'nat enable all'", "'overload pat on'", "'ip pat outside'"], "answer": 0, "explanation": "Mark LAN interfaces 'ip nat inside' and WAN 'ip nat outside'; the ACL selects which inside addresses get translated, and 'overload' multiplexes ports.", "source": "Cisco CCNA 200-301 exam topics, 4.1"},
-{"id": "cc-a-017", "q": "What does NTP provide to network devices and why does it matter for security?", "choices": ["DNS names", "Synchronized clocks so logs, certificates and Kerberos correlate and validate correctly", "More bandwidth", "VLAN sync"], "answer": 1, "explanation": "Accurate time makes log forensics possible and certificate validation work; use authenticated NTP to trusted sources.", "source": "Cisco CCNA 200-301 exam topics, 4.2 NTP"},
-{"id": "cc-a-018", "q": "What does SNMP do and which version should you use?", "choices": ["Routes packets; v1", "Monitors/manages devices via GET/SET/TRAP; use v3 for auth and encryption (v1/v2c send community strings in cleartext)", "Assigns IPs; v2", "Filters web; v4"], "answer": 1, "explanation": "SNMPv3 adds authentication and privacy; v2c communities are cleartext passwords readable by anyone capturing traffic.", "source": "Cisco CCNA 200-301 exam topics, 4.4 SNMP"},
-{"id": "cc-a-019", "q": "What is syslog severity 0 vs 7?", "choices": ["0 debug, 7 emergency", "0 emergency (system unusable), 7 debugging - lower numbers are more severe", "Both informational", "0 errors, 7 alerts"], "answer": 1, "explanation": "Levels: 0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notification, 6 informational, 7 debugging. Set trap levels to control what is logged.", "source": "Cisco CCNA 200-301 exam topics, 4.5 syslog"},
-{"id": "cc-a-020", "q": "What is QoS marking at layer 3 typically done with?", "choices": ["VLAN IDs", "DSCP values in the IP header (e.g., EF for voice)", "MAC addresses", "Port numbers"], "answer": 1, "explanation": "DiffServ Code Point marks classes (EF expedited forwarding for voice, AF classes for assured delivery); queues and policies act on the marks.", "source": "Cisco CCNA 200-301 exam topics, 4.7 QoS"},
-{"id": "cc-a-021", "q": "What characterizes controller-based (SDN) networking like Cisco DNA Center?", "choices": ["Per-device CLI only", "Centralized controllers expose intent via northbound REST APIs and program devices via southbound protocols (NETCONF/RESTCONF)", "No APIs", "Manual VLANs only"], "answer": 1, "explanation": "The control plane centralizes: you declare intent once, the controller computes and pushes device config - faster, consistent, automatable.", "source": "Cisco CCNA 200-301 exam topics, 6.0 Automation & Programmability"},
-{"id": "cc-a-022", "q": "Which JSON is valid?", "choices": ["{key: value}", "{\"vlan\": 100, \"name\": \"users\"}", "[vlan: 100]", "(vlan=100)"], "answer": 1, "explanation": "JSON requires double-quoted keys/strings, colon separators, commas between members, {} objects and [] arrays - no trailing commas, no comments.", "source": "Cisco CCNA 200-301 exam topics, 6.4 JSON"},
-{"id": "cc-a-023", "q": "What does a REST API's GET vs POST vs PUT vs DELETE map to?", "choices": ["Random verbs", "CRUD: read, create, replace/update, delete - over HTTP(S) with status codes like 200/201/404", "Only reads", "Only writes"], "answer": 1, "explanation": "REST uses HTTP verbs on resource URIs, statelessly; responses carry status codes and usually JSON bodies. Auth typically uses tokens.", "source": "Cisco CCNA 200-301 exam topics, 6.3 REST APIs"},
-{"id": "cc-a-024", "q": "NETCONF and RESTCONF both manage device config - what differs?", "choices": ["Nothing", "NETCONF uses SSH with XML; RESTCONF uses HTTPS with XML or JSON - both use YANG data models", "One is for Wi-Fi", "Speed only"], "answer": 1, "explanation": "YANG models define the data; NETCONF (SSH, XML) and RESTCONF (HTTP, JSON/XML) are the transports - the automation-era replacement for screen scraping CLI.", "source": "Cisco CCNA 200-301 exam topics, 6.5"},
-{"id": "cc-a-025", "q": "What is configuration drift and how do tools like Ansible/Puppet/Chef fight it?", "choices": ["Cosmetic naming", "Devices diverging from intended state; IaC tools re-apply declarative config idempotently to converge them back", "Clock skew", "Cable aging"], "answer": 1, "explanation": "Agentless Ansible pushes YAML playbooks over SSH; Puppet/Chef use agents. Idempotent runs make the device match the declared state, repeatably.", "source": "Cisco CCNA 200-301 exam topics, 6.6"},
-{"id": "cc-a-026", "q": "What does 'stateless' mean for a REST API?", "choices": ["It forgets routes", "Each request carries everything needed (auth token, parameters); the server keeps no client session state", "It has no database", "It cannot scale"], "answer": 1, "explanation": "Statelessness makes APIs horizontally scalable - any server can handle any request - and simplifies retries.", "source": "Cisco CCNA 200-301 exam topics, 6.3"},
-{"id": "cc-a-027", "q": "Which response code signals a successful REST create?", "choices": ["200 OK", "201 Created", "404 Not Found", "500 Server Error"], "answer": 1, "explanation": "2xx success (200 read/ok, 201 created, 204 no content), 4xx client errors (400 bad request, 401/403 auth, 404 missing), 5xx server errors.", "source": "Cisco CCNA 200-301 exam topics, 6.3"},
-{"id": "cc-a-028", "q": "What does Ansible need on a managed network device?", "choices": ["An installed agent", "Just SSH reachability plus credentials - it is agentless, pushing modules and reading results", "A GUI", "A license key"], "answer": 1, "explanation": "Agentless operation over SSH (or NETCONF/APIs) makes Ansible attractive for network automation versus agent-based tools.", "source": "Cisco CCNA 200-301 exam topics, 6.6"},
-{"id": "cc-a-029", "q": "What is a CRUD-based northbound API used for on a controller?", "choices": ["Device CLIs", "Letting scripts/apps create, read, update and delete network intent on the controller itself", "Cabling", "NTP sync"], "answer": 1, "explanation": "Northbound APIs face the operator's applications; southbound protocols (NETCONF, RESTCONF, OpenFlow) face the devices.", "source": "Cisco CCNA 200-301 exam topics, 6.1"},
-{"id": "cc-a-030", "q": "Why is TFTP still used on networks, and what is the risk?", "choices": ["It is encrypted", "Quick config/image transfers (no auth, UDP 69, cleartext) - restrict it to management VLANs and prefer SFTP/SCP/HTTPS", "It is a routing protocol", "No risk"], "answer": 1, "explanation": "TFTP has zero authentication and no encryption - anyone on the path can read or spoof transfers. Use secure alternatives for backups and IOS images.", "source": "Cisco CCNA 200-301 exam topics, 4.0/5.0"}
-]}
+{
+ "category": "security_auto",
+ "questions": [
+  {
+   "id": "cc-a-001",
+   "q": "What does a standard numbered ACL filter on?",
+   "choices": [
+    "MAC address",
+    "Source and destination IP",
+    "Source IP only",
+    "Destination port only"
+   ],
+   "answer": 2,
+   "explanation": "Standard ACLs (1-99, 1300-1999) match source IP only - place them near the destination. Extended ACLs (100-199) match source/dest IP, protocol and ports.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6 ACLs",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-002",
+   "q": "How does ACL evaluation work?",
+   "choices": [
+    "All lines must match",
+    "Longest line wins",
+    "Random order",
+    "Top-down, first match wins, with an implicit deny all at the end"
+   ],
+   "answer": 3,
+   "explanation": "Entries are checked in order until one matches; if none match, the invisible 'deny any' drops the packet - always include a permit if you want any traffic.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-003",
+   "q": "Where should an extended ACL generally be applied?",
+   "choices": [
+    "Near the source, to drop unwanted traffic early and save bandwidth",
+    "On the core only",
+    "On hosts",
+    "Near the destination"
+   ],
+   "answer": 0,
+   "explanation": "Extended ACLs can match precisely, so filter close to the source; standard ACLs (source-only) go near the destination to avoid over-blocking.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-004",
+   "q": "What does 'permit tcp any host 10.1.1.5 eq 443' do?",
+   "choices": [
+    "Allows TCP from any source to host 10.1.1.5 on destination port 443 (HTTPS)",
+    "Blocks web traffic",
+    "NATs the host",
+    "Opens all ports"
+   ],
+   "answer": 0,
+   "explanation": "Extended ACL syntax: protocol, source, destination, operator+port. 'eq 443' matches HTTPS; 'host x' is shorthand for x.x.x.x 0.0.0.0.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.6",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-005",
+   "q": "What is AAA and which protocol is Cisco's choice for device administration?",
+   "choices": [
+    "Access, Auditing, Alerts; SNMP",
+    "Authentication, Authorization, Accounting; TACACS+",
+    "Addressing, ARP, ACLs; ICMP",
+    "Anti-virus, Anti-spam, Anti-spy; SMTP"
+   ],
+   "answer": 1,
+   "explanation": "AAA controls who logs in, what they may do, and logs it. TACACS+ (Cisco) encrypts the full payload and splits auth/authz; RADIUS is open standard, encrypts only the password, common for network access.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.5",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-006",
+   "q": "What does 802.1X provide on a switch port or WLAN?",
+   "choices": [
+    "Faster switching",
+    "Port-based network access control: supplicant authenticates (usually via RADIUS) before the port passes traffic",
+    "DHCP",
+    "VLAN tagging"
+   ],
+   "answer": 1,
+   "explanation": "802.1X uses a supplicant (client), authenticator (switch/AP) and authentication server (RADIUS) - the foundation of enterprise NAC and WPA-Enterprise.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-007",
+   "q": "Which DHCP attack does DHCP snooping defend against?",
+   "choices": [
+    "ARP storms from routers",
+    "Rogue DHCP servers handing out poisoned gateways; it also builds the binding table for DAI/IPSG",
+    "Slow leases",
+    "DNS hijack"
+   ],
+   "answer": 1,
+   "explanation": "DHCP snooping trusts server-facing ports only and validates client messages; its binding table feeds Dynamic ARP Inspection and IP Source Guard.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-008",
+   "q": "What does Dynamic ARP Inspection (DAI) stop?",
+   "choices": [
+    "MAC flooding",
+    "STP loops",
+    "DNS amplification",
+    "ARP spoofing/poisoning by validating ARP replies against the DHCP snooping binding table"
+   ],
+   "answer": 3,
+   "explanation": "An attacker replying 'the gateway is at MY MAC' enables man-in-the-middle; DAI drops ARP messages that contradict known IP/MAC/port bindings.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-009",
+   "q": "What is the difference between local passwords and 'enable secret'?",
+   "choices": [
+    "No difference",
+    "'enable secret' stores the enable password MD5/SHA-hashed; the older 'enable password' is weakly (type 7) obfuscated",
+    "Secret is shorter",
+    "Password is encrypted better"
+   ],
+   "answer": 1,
+   "explanation": "Always use 'enable secret'; run 'service password-encryption' for other line passwords (type 7 is trivially reversible) and prefer local users with 'secret'.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-010",
+   "q": "What is a VPN's core promise on untrusted networks?",
+   "choices": [
+    "Lower latency",
+    "Free bandwidth",
+    "More IP addresses",
+    "Confidentiality and integrity over an untrusted path via encrypted tunnels (site-to-site IPsec or remote-access TLS)"
+   ],
+   "answer": 3,
+   "explanation": "IPsec site-to-site tunnels link sites over the internet; remote-access VPNs (TLS/IPsec) connect individual users. Encryption protects content in transit.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-011",
+   "q": "Which wireless attacks should WLAN design account for?",
+   "choices": [
+    "Only phishing",
+    "None; Wi-Fi is safe",
+    "Rogue APs, evil twins, deauth attacks and weak PSKs - countered by WIPS, WPA3/802.1X and strong passphrases",
+    "Only jamming"
+   ],
+   "answer": 2,
+   "explanation": "Deauth frames force reconnects to capture handshakes; evil twins harvest credentials; management-frame protection (802.11w) and 802.1X mitigate these.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-012",
+   "q": "What does 'control plane' vs 'data plane' vs 'management plane' mean?",
+   "choices": [
+    "Three cables",
+    "OSI layers",
+    "Control = routing/STP decisions, data = forwarding packets, management = SSH/SNMP device access - each secured differently",
+    "Three switches"
+   ],
+   "answer": 2,
+   "explanation": "Protect each: routing auth for control, ACLs/QoS for data, and AAA + SSH + out-of-band for management.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-013",
+   "q": "Why prefer SSH over Telnet for device management?",
+   "choices": [
+    "SSH needs no passwords",
+    "SSH encrypts the session; Telnet sends credentials and commands in cleartext",
+    "Telnet is slower only",
+    "SSH is newer"
+   ],
+   "answer": 1,
+   "explanation": "Configure 'transport input ssh' on vty lines with local/AAA auth; also disable unused services and use ACLs to restrict management sources.",
+   "source": "Cisco CCNA 200-301 exam topics, 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-014",
+   "q": "What is NAT overload (PAT)?",
+   "choices": [
+    "Many inside hosts share one public IP, distinguished by translated source ports",
+    "Load balancing",
+    "One public IP per host",
+    "IPv6 tunneling"
+   ],
+   "answer": 0,
+   "explanation": "Port Address Translation rewrites source IP:port so thousands of flows share one public address - the common home/branch internet pattern.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.1 NAT",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-015",
+   "q": "What are NAT's inside local and inside global addresses?",
+   "choices": [
+    "Two MAC addresses",
+    "Inside local = the private address on the LAN; inside global = the public address it is translated to",
+    "Two DNS names",
+    "Same thing"
+   ],
+   "answer": 1,
+   "explanation": "Terminology: inside local (private, pre-NAT), inside global (public, post-NAT), outside global (real destination), outside local (destination as seen inside).",
+   "source": "Cisco CCNA 200-301 exam topics, 4.1",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-016",
+   "q": "Which IOS commands configure PAT overload on an internet-facing router?",
+   "choices": [
+    "'overload pat on'",
+    "'nat enable all'",
+    "'ip pat outside'",
+    "'ip nat inside source list <acl> interface <wan> overload' plus inside/outside interface marks"
+   ],
+   "answer": 3,
+   "explanation": "Mark LAN interfaces 'ip nat inside' and WAN 'ip nat outside'; the ACL selects which inside addresses get translated, and 'overload' multiplexes ports.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.1",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-017",
+   "q": "What does NTP provide to network devices and why does it matter for security?",
+   "choices": [
+    "More bandwidth",
+    "VLAN sync",
+    "Synchronized clocks so logs, certificates and Kerberos correlate and validate correctly",
+    "DNS names"
+   ],
+   "answer": 2,
+   "explanation": "Accurate time makes log forensics possible and certificate validation work; use authenticated NTP to trusted sources.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.2 NTP",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-018",
+   "q": "What does SNMP do and which version should you use?",
+   "choices": [
+    "Filters web; v4",
+    "Monitors/manages devices via GET/SET/TRAP; use v3 for auth and encryption (v1/v2c send community strings in cleartext)",
+    "Routes packets; v1",
+    "Assigns IPs; v2"
+   ],
+   "answer": 1,
+   "explanation": "SNMPv3 adds authentication and privacy; v2c communities are cleartext passwords readable by anyone capturing traffic.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.4 SNMP",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-019",
+   "q": "What is syslog severity 0 vs 7?",
+   "choices": [
+    "0 emergency (system unusable), 7 debugging - lower numbers are more severe",
+    "0 debug, 7 emergency",
+    "0 errors, 7 alerts",
+    "Both informational"
+   ],
+   "answer": 0,
+   "explanation": "Levels: 0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notification, 6 informational, 7 debugging. Set trap levels to control what is logged.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.5 syslog",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-020",
+   "q": "What is QoS marking at layer 3 typically done with?",
+   "choices": [
+    "VLAN IDs",
+    "MAC addresses",
+    "Port numbers",
+    "DSCP values in the IP header (e.g., EF for voice)"
+   ],
+   "answer": 3,
+   "explanation": "DiffServ Code Point marks classes (EF expedited forwarding for voice, AF classes for assured delivery); queues and policies act on the marks.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.7 QoS",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-021",
+   "q": "What characterizes controller-based (SDN) networking like Cisco DNA Center?",
+   "choices": [
+    "No APIs",
+    "Manual VLANs only",
+    "Per-device CLI only",
+    "Centralized controllers expose intent via northbound REST APIs and program devices via southbound protocols (NETCONF/RESTCONF)"
+   ],
+   "answer": 3,
+   "explanation": "The control plane centralizes: you declare intent once, the controller computes and pushes device config - faster, consistent, automatable.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.0 Automation & Programmability",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-022",
+   "q": "Which JSON is valid?",
+   "choices": [
+    "[vlan: 100]",
+    "{\"vlan\": 100, \"name\": \"users\"}",
+    "{key: value}",
+    "(vlan=100)"
+   ],
+   "answer": 1,
+   "explanation": "JSON requires double-quoted keys/strings, colon separators, commas between members, {} objects and [] arrays - no trailing commas, no comments.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.4 JSON",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-023",
+   "q": "What does a REST API's GET vs POST vs PUT vs DELETE map to?",
+   "choices": [
+    "Only writes",
+    "Random verbs",
+    "CRUD: read, create, replace/update, delete - over HTTP(S) with status codes like 200/201/404",
+    "Only reads"
+   ],
+   "answer": 2,
+   "explanation": "REST uses HTTP verbs on resource URIs, statelessly; responses carry status codes and usually JSON bodies. Auth typically uses tokens.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.3 REST APIs",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-024",
+   "q": "NETCONF and RESTCONF both manage device config - what differs?",
+   "choices": [
+    "One is for Wi-Fi",
+    "Nothing",
+    "Speed only",
+    "NETCONF uses SSH with XML; RESTCONF uses HTTPS with XML or JSON - both use YANG data models"
+   ],
+   "answer": 3,
+   "explanation": "YANG models define the data; NETCONF (SSH, XML) and RESTCONF (HTTP, JSON/XML) are the transports - the automation-era replacement for screen scraping CLI.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.5",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-025",
+   "q": "What is configuration drift and how do tools like Ansible/Puppet/Chef fight it?",
+   "choices": [
+    "Cosmetic naming",
+    "Clock skew",
+    "Cable aging",
+    "Devices diverging from intended state; IaC tools re-apply declarative config idempotently to converge them back"
+   ],
+   "answer": 3,
+   "explanation": "Agentless Ansible pushes YAML playbooks over SSH; Puppet/Chef use agents. Idempotent runs make the device match the declared state, repeatably.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.6",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-026",
+   "q": "What does 'stateless' mean for a REST API?",
+   "choices": [
+    "It forgets routes",
+    "It cannot scale",
+    "It has no database",
+    "Each request carries everything needed (auth token, parameters); the server keeps no client session state"
+   ],
+   "answer": 3,
+   "explanation": "Statelessness makes APIs horizontally scalable - any server can handle any request - and simplifies retries.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.3",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-027",
+   "q": "Which response code signals a successful REST create?",
+   "choices": [
+    "404 Not Found",
+    "200 OK",
+    "201 Created",
+    "500 Server Error"
+   ],
+   "answer": 2,
+   "explanation": "2xx success (200 read/ok, 201 created, 204 no content), 4xx client errors (400 bad request, 401/403 auth, 404 missing), 5xx server errors.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.3",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-028",
+   "q": "What does Ansible need on a managed network device?",
+   "choices": [
+    "A GUI",
+    "A license key",
+    "Just SSH reachability plus credentials - it is agentless, pushing modules and reading results",
+    "An installed agent"
+   ],
+   "answer": 2,
+   "explanation": "Agentless operation over SSH (or NETCONF/APIs) makes Ansible attractive for network automation versus agent-based tools.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.6",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-029",
+   "q": "What is a CRUD-based northbound API used for on a controller?",
+   "choices": [
+    "Cabling",
+    "Device CLIs",
+    "Letting scripts/apps create, read, update and delete network intent on the controller itself",
+    "NTP sync"
+   ],
+   "answer": 2,
+   "explanation": "Northbound APIs face the operator's applications; southbound protocols (NETCONF, RESTCONF, OpenFlow) face the devices.",
+   "source": "Cisco CCNA 200-301 exam topics, 6.1",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-030",
+   "q": "Why is TFTP still used on networks, and what is the risk?",
+   "choices": [
+    "It is encrypted",
+    "It is a routing protocol",
+    "No risk",
+    "Quick config/image transfers (no auth, UDP 69, cleartext) - restrict it to management VLANs and prefer SFTP/SCP/HTTPS"
+   ],
+   "answer": 3,
+   "explanation": "TFTP has zero authentication and no encryption - anyone on the path can read or spoof transfers. Use secure alternatives for backups and IOS images.",
+   "source": "Cisco CCNA 200-301 exam topics, 4.0/5.0",
+   "sh": "ok"
+  }
+ ]
+}
