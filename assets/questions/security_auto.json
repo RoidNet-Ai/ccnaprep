@@ -630,6 +630,162 @@
    "explanation": "enable secret hashes with MD5 (or stronger types on new IOS), while enable password uses weak Type 7 that is easily reversed.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 5.0",
    "sh": "ok"
+  },
+  {
+   "id": "cc-a-046",
+   "q": "What does 'switchport port-security mac-address sticky' do?",
+   "choices": [
+    "Deletes MAC entries",
+    "Learns the currently connected MACs dynamically and saves them into the running config as static entries",
+    "Encrypts the port",
+    "Disables the port"
+   ],
+   "answer": 0,
+   "explanation": "Sticky learning converts dynamically learned secure MACs into persistent entries, surviving reboots when the config is saved.",
+   "source": "Cisco port security documentation; CCNA 200-301 topic 5.6"
+  },
+  {
+   "id": "cc-a-047",
+   "q": "Which mitigation stops VLAN hopping by double-tagging?",
+   "choices": [
+    "PortFast",
+    "Moving the native VLAN off VLAN 1 to an unused VLAN and disabling DTP",
+    "Enabling CDP",
+    "Longer cables"
+   ],
+   "answer": 1,
+   "explanation": "Double-tagging abuses the untagged native VLAN; using a dead native VLAN and disabling trunk negotiation removes the attack path.",
+   "source": "Cisco switching security guidance; CCNA 200-301 topic 5.6"
+  },
+  {
+   "id": "cc-a-048",
+   "q": "What is the high-level difference between IPsec and TLS VPNs?",
+   "choices": [
+    "IPsec works at the network layer, TLS at the transport/application layer",
+    "TLS is faster always",
+    "IPsec only encrypts email",
+    "There is no difference"
+   ],
+   "answer": 2,
+   "explanation": "IPsec tunnels IP packets (site-to-site, clients with software); TLS secures application sessions and powers clientless/browser VPNs.",
+   "source": "RFC 4301; RFC 8446; CCNA 200-301 topic 5.9"
+  },
+  {
+   "id": "cc-a-049",
+   "q": "SNMPv3's 'authPriv' security level provides what?",
+   "choices": [
+    "No security",
+    "Authentication plus encryption of SNMP traffic",
+    "Only community strings",
+    "Only encryption"
+   ],
+   "answer": 3,
+   "explanation": "authPriv authenticates the user and encrypts the payload; authNoPriv authenticates only, noAuthNoPriv neither - hence SNMPv3 authPriv is the mandate.",
+   "source": "RFC 3414; CCNA 200-301 topic 4.5"
+  },
+  {
+   "id": "cc-a-050",
+   "q": "What does 'login block-for 120 attempts 3 within 60' on IOS do?",
+   "choices": [
+    "Blocks all logins forever",
+    "Locks out login attempts for 120 seconds after 3 failures within 60 seconds",
+    "Sets the MOTD banner",
+    "Enables SSH"
+   ],
+   "answer": 0,
+   "explanation": "Login enhancements slow brute-force attacks by imposing a quiet period after repeated failed attempts.",
+   "source": "Cisco IOS security documentation; CCNA 200-301 topic 5.3"
+  },
+  {
+   "id": "cc-a-051",
+   "q": "What does YANG provide in model-driven programmability?",
+   "choices": [
+    "A transport protocol",
+    "Standardized data models describing device configuration and state for NETCONF/RESTCONF",
+    "A scripting language",
+    "A syslog format"
+   ],
+   "answer": 1,
+   "explanation": "YANG is the modeling language; NETCONF/RESTCONF are the protocols that carry YANG-modeled data.",
+   "source": "RFC 6020; CCNA 200-301 topic 6.6"
+  },
+  {
+   "id": "cc-a-052",
+   "q": "In REST APIs, what do 404 and 500 status codes indicate?",
+   "choices": [
+    "404 created, 500 OK",
+    "404 resource not found, 500 server-side error",
+    "404 redirect, 500 not found",
+    "Both success"
+   ],
+   "answer": 2,
+   "explanation": "4xx codes are client errors (404 not found); 5xx codes are server errors (500 internal error).",
+   "source": "RFC 9110; CCNA 200-301 topic 6.5"
+  },
+  {
+   "id": "cc-a-053",
+   "q": "Why is Ansible described as idempotent, and why does that matter for network config?",
+   "choices": [
+    "It never connects",
+    "Running the same playbook repeatedly converges devices to the declared state without duplicating changes",
+    "It requires agents",
+    "It only works once"
+   ],
+   "answer": 3,
+   "explanation": "Idempotence means replaying the same declarations leaves the device in the desired state, which is how drift is corrected safely.",
+   "source": "Ansible documentation; CCNA 200-301 topic 6.4"
+  },
+  {
+   "id": "cc-a-054",
+   "q": "In an ARP spoofing (poisoning) attack, what does the attacker do?",
+   "choices": [
+    "Floods DHCP requests",
+    "Sends forged ARP replies to bind their MAC to another host's IP, intercepting traffic",
+    "Changes the STP root",
+    "Exhausts NAT"
+   ],
+   "answer": 0,
+   "explanation": "Forged gratuitous ARP replies corrupt host caches so traffic for the gateway flows to the attacker (man-in-the-middle); DAI is the countermeasure.",
+   "source": "CCNA 200-301 topic 5.6; RFC 826"
+  },
+  {
+   "id": "cc-a-055",
+   "q": "What does WPA3's SAE (Dragonfly handshake) improve over WPA2-PSK?",
+   "choices": [
+    "Nothing",
+    "Resistance to offline dictionary attacks plus forward secrecy for personal networks",
+    "Larger channels",
+    "WEP compatibility"
+   ],
+   "answer": 1,
+   "explanation": "SAE replaces the PSK 4-way handshake: captured handshakes can no longer be cracked offline, and each session gets fresh keys.",
+   "source": "IEEE 802.11-2016 SAE; Wi-Fi Alliance WPA3 specification"
+  },
+  {
+   "id": "cc-a-056",
+   "q": "In an extended ACL, what does the wildcard mask 0.0.15.255 match?",
+   "choices": [
+    "Exactly one host",
+    "192.168.16.0 through 192.168.31.255-style blocks of 16 /24s (e.g. 10.1.16.0 - 10.1.31.255 for source 10.1.16.0)",
+    "A /16 exactly",
+    "All addresses"
+   ],
+   "answer": 2,
+   "explanation": "Wildcard bits of 1 mean 'ignore': 0.0.15.255 ignores the last 20 bits, matching 16 contiguous /24 networks.",
+   "source": "Cisco ACL documentation; CCNA 200-301 topic 5.1"
+  },
+  {
+   "id": "cc-a-057",
+   "q": "What does 'service password-encryption' do on IOS, and what is its limitation?",
+   "choices": [
+    "Strong encryption of all passwords",
+    "Obfuscates plaintext passwords in the config with weak type-7 encoding - not real protection",
+    "Disables passwords",
+    "Encrypts traffic"
+   ],
+   "answer": 3,
+   "explanation": "It hides passwords from casual viewing, but type-7 is trivially reversible; 'enable secret' (MD5/scrypt) is the real control.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.3"
   }
  ]
 }

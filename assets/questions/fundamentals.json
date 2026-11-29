@@ -630,6 +630,175 @@
    "explanation": "Syslog severities run 0 (emergency) to 7 (debug); 3 is error, 5 notification.",
    "source": "RFC 5424; CCNA 200-301 topic 4.0 (IP services)",
    "sh": "ok"
+  },
+  {
+   "id": "cc-f-046",
+   "q": "As data moves down the OSI layers, what is the PDU called at layers 4, 3 and 2 respectively?",
+   "choices": [
+    "Packet, frame, segment",
+    "Segment, packet, frame",
+    "Frame, packet, segment",
+    "Bit, frame, packet"
+   ],
+   "answer": 0,
+   "explanation": "Layer 4 works with segments, layer 3 with packets, layer 2 with frames; each layer encapsulates the one above.",
+   "source": "Cisco CCNA 200-301 topic 1.1; OSI model"
+  },
+  {
+   "id": "cc-f-047",
+   "q": "What does the first half (first 24 bits) of an Ethernet MAC address identify?",
+   "choices": [
+    "The host",
+    "The manufacturer (OUI)",
+    "The subnet",
+    "The VLAN"
+   ],
+   "answer": 1,
+   "explanation": "The first 24 bits are the Organizationally Unique Identifier assigned to the vendor; the last 24 identify the device.",
+   "source": "IEEE 802 OUI assignment; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-048",
+   "q": "What happens when a packet larger than a link's MTU must be forwarded over IPv4?",
+   "choices": [
+    "It is always dropped",
+    "It may be fragmented unless the Don't Fragment bit is set, in which case it is dropped with an ICMP message",
+    "It is compressed",
+    "The MTU is ignored"
+   ],
+   "answer": 2,
+   "explanation": "IPv4 routers fragment oversized packets unless DF is set; with DF, the packet is dropped and ICMP Fragmentation Needed is returned (key to PMTUD).",
+   "source": "RFC 791; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-049",
+   "q": "Which twisted-pair category is commonly specified for 10GBASE-T up to 55-100 metres?",
+   "choices": [
+    "Cat3",
+    "Cat5e",
+    "Cat6a",
+    "Cat1"
+   ],
+   "answer": 3,
+   "explanation": "Cat6a supports 10 Gbps to the full 100 m; Cat6 reaches 10G only to about 55 m; Cat5e tops out at 1 Gbps.",
+   "source": "TIA/EIA-568; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-050",
+   "q": "In 2.4 GHz Wi-Fi, why are channels 1, 6 and 11 preferred together?",
+   "choices": [
+    "They are faster",
+    "They do not overlap, allowing adjacent APs without interference",
+    "They are encrypted",
+    "They use 5 GHz"
+   ],
+   "answer": 0,
+   "explanation": "2.4 GHz channels overlap heavily; 1, 6 and 11 are the standard non-overlapping set for channel reuse planning.",
+   "source": "IEEE 802.11; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-051",
+   "q": "Which exchange establishes a TCP connection?",
+   "choices": [
+    "SYN, SYN-ACK, ACK",
+    "ARP request and reply",
+    "DHCP discover and offer",
+    "GET and 200 OK"
+   ],
+   "answer": 1,
+   "explanation": "TCP's three-way handshake (SYN, SYN-ACK, ACK) synchronizes sequence numbers before data flows.",
+   "source": "RFC 9293; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-052",
+   "q": "How does TCP's sliding window control flow?",
+   "choices": [
+    "It encrypts segments",
+    "The receiver advertises how much data it can buffer, throttling the sender",
+    "It reorders UDP datagrams",
+    "It sets the MTU"
+   ],
+   "answer": 2,
+   "explanation": "The advertised receive window tells the sender how many unacknowledged bytes may be in flight, providing flow control.",
+   "source": "RFC 9293; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-053",
+   "q": "Which protocols use UDP rather than TCP?",
+   "choices": [
+    "DHCP, DNS queries and SNMP",
+    "HTTP, SSH and FTP",
+    "SMTP and BGP",
+    "Telnet and HTTPS"
+   ],
+   "answer": 3,
+   "explanation": "DHCP, typical DNS queries and SNMP favor UDP's low overhead; web, SSH, FTP, SMTP and BGP run over TCP.",
+   "source": "IANA service registry; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-054",
+   "q": "Which three IPv4 ranges does RFC 1918 reserve for private use?",
+   "choices": [
+    "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16",
+    "11.0.0.0/8, 172.32.0.0/12, 192.169.0.0/16",
+    "10.0.0.0/7, 172.16.0.0/11, 192.168.0.0/15",
+    "127.0.0.0/8, 169.254.0.0/16, 224.0.0.0/4"
+   ],
+   "answer": 0,
+   "explanation": "RFC 1918 private space is 10/8, 172.16-31 (/12) and 192.168/16; these are not routable on the public internet.",
+   "source": "RFC 1918; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-055",
+   "q": "How does an IPv6 host typically form its address with SLAAC?",
+   "choices": [
+    "From a DHCPv4 server",
+    "Combining the router-advertised /64 prefix with an interface identifier (EUI-64 or random)",
+    "Manually only",
+    "Via ARP"
+   ],
+   "answer": 1,
+   "explanation": "Stateless address autoconfiguration uses router advertisements for the prefix; the host generates the interface ID itself.",
+   "source": "RFC 4862; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-056",
+   "q": "What symptoms does a duplex mismatch between a switch port and host typically cause?",
+   "choices": [
+    "Nothing",
+    "Late collisions, FCS errors and severe slowness despite the link staying up",
+    "Immediate link down",
+    "Higher throughput"
+   ],
+   "answer": 2,
+   "explanation": "One side in half duplex detects collisions the full-duplex side ignores, producing errors and crippled throughput on a live link.",
+   "source": "Cisco troubleshooting guidance; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-057",
+   "q": "What problem does Auto-MDIX remove on modern Ethernet ports?",
+   "choices": [
+    "Need for crossover vs straight-through cable selection",
+    "Need for IP addresses",
+    "Need for VLANs",
+    "Need for fiber"
+   ],
+   "answer": 3,
+   "explanation": "Auto-MDIX detects and adapts the transmit/receive pairs, so either cable type works between any devices.",
+   "source": "IEEE 802.3; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-058",
+   "q": "What is a loopback interface on a router commonly used for?",
+   "choices": [
+    "Looping traffic back to senders",
+    "A stable always-up address for router ID, management and testing",
+    "Physical loop testing of cables",
+    "Assigning DHCP"
+   ],
+   "answer": 0,
+   "explanation": "Loopbacks are logical, never go down while the router is up, and anchor OSPF router IDs, management and reachability tests.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.1"
   }
  ]
 }

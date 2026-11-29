@@ -770,6 +770,136 @@
    "explanation": "Link-local IPv4 autoconfiguration uses 169.254.0.0/16 when no DHCP server answers.",
    "source": "RFC 3927; CCNA 200-301 topic 1.0",
    "sh": "ok"
+  },
+  {
+   "id": "cc-s-056",
+   "q": "What subnet mask does /25 correspond to?",
+   "choices": [
+    "255.255.255.0",
+    "255.255.255.128",
+    "255.255.255.192",
+    "255.255.255.64"
+   ],
+   "answer": 0,
+   "explanation": "/25 borrows 1 host bit: 128 in the last octet, so 255.255.255.128.",
+   "source": "Cisco CCNA 200-301 topic 1.6; RFC 4632"
+  },
+  {
+   "id": "cc-s-057",
+   "q": "How many usable host addresses does a /28 network provide?",
+   "choices": [
+    "16",
+    "14",
+    "30",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "4 host bits give 16 addresses; minus network and broadcast leaves 14 usable.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-058",
+   "q": "What is the network address of host 192.168.7.77/26?",
+   "choices": [
+    "192.168.7.0",
+    "192.168.7.32",
+    "192.168.7.64",
+    "192.168.7.128"
+   ],
+   "answer": 2,
+   "explanation": "/26 blocks are 64 addresses; 77 falls in the 64-127 block, so the network is 192.168.7.64.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-059",
+   "q": "What is the broadcast address of the subnet containing 10.10.44.77/26?",
+   "choices": [
+    "10.10.44.63",
+    "10.10.44.127",
+    "10.10.44.191",
+    "10.10.44.255"
+   ],
+   "answer": 3,
+   "explanation": "77 sits in the 64-127 block of a /26; the last address of that block, .127, is the broadcast.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-060",
+   "q": "Which address is a valid host in 172.18.64.0/22?",
+   "choices": [
+    "172.18.63.255",
+    "172.18.66.200",
+    "172.18.67.255",
+    "172.18.68.1"
+   ],
+   "answer": 0,
+   "explanation": "A /22 spans 172.18.64.0-172.18.67.255; .63.255 is below it, .67.255 is the broadcast, .68.1 is above. 172.18.66.200 is a usable host.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-061",
+   "q": "How many /26 subnets fit inside a /22 block?",
+   "choices": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 1,
+   "explanation": "The difference is 4 bits (26-22), so 2^4 = 16 subnets.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-062",
+   "q": "Which single summary route covers 10.0.0.0/24 through 10.0.7.0/24?",
+   "choices": [
+    "10.0.0.0/20",
+    "10.0.0.0/21",
+    "10.0.0.0/22",
+    "10.0.0.0/23"
+   ],
+   "answer": 2,
+   "explanation": "Eight contiguous, aligned /24s (2^3) collapse into one /21.",
+   "source": "Cisco CCNA 200-301 topic 3.2; RFC 4632"
+  },
+  {
+   "id": "cc-s-063",
+   "q": "Compress the IPv6 address 2001:0db8:0000:0000:0000:0000:0000:0001 correctly.",
+   "choices": [
+    "2001:db8::1",
+    "2001:db8:0:0:0:0:0:1 only",
+    "2001:db8:::1",
+    "21:db8::1"
+   ],
+   "answer": 3,
+   "explanation": "Leading zeros drop and the longest run of all-zero groups collapses to a double colon: 2001:db8::1. Only one :: may appear.",
+   "source": "RFC 4291; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-064",
+   "q": "What is the first usable host address in 192.168.100.64/26?",
+   "choices": [
+    "192.168.100.64",
+    "192.168.100.65",
+    "192.168.100.1",
+    "192.168.100.127"
+   ],
+   "answer": 0,
+   "explanation": "The network address .64 is reserved, so the first usable host is .65; the broadcast is .127.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-065",
+   "q": "What is the network address of the subnet containing host 10.1.2.130/26?",
+   "choices": [
+    "10.1.2.0",
+    "10.1.2.64",
+    "10.1.2.128",
+    "10.1.2.192"
+   ],
+   "answer": 1,
+   "explanation": "/26 blocks are 64 wide; 130 falls in the 128-191 block, making 10.1.2.128 the network address.",
+   "source": "Cisco CCNA 200-301 topic 1.6"
   }
  ]
 }

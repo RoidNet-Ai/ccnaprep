@@ -770,6 +770,201 @@
    "explanation": "Link-state routers flood LSAs, build an identical LSDB per area and run Dijkstra locally; periodic full-table floods describe distance-vector.",
    "source": "RFC 2328; CCNA 200-301 topic 3.0",
    "sh": "ok"
+  },
+  {
+   "id": "cc-r-056",
+   "q": "A router has routes 10.1.0.0/16, 10.1.1.0/24 and 10.1.1.128/25. Which is used for a packet to 10.1.1.200?",
+   "choices": [
+    "10.1.0.0/16",
+    "10.1.1.0/24",
+    "10.1.1.128/25",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Longest prefix match wins: /25 is the most specific route containing the destination.",
+   "source": "Cisco routing fundamentals; CCNA 200-301 topic 3.1"
+  },
+  {
+   "id": "cc-r-057",
+   "q": "OSPF on Cisco routers calculates interface cost from what?",
+   "choices": [
+    "Hop count",
+    "Reference bandwidth divided by interface bandwidth",
+    "Delay only",
+    "MTU size"
+   ],
+   "answer": 1,
+   "explanation": "Cost = reference bandwidth (default 100 Mbps) / interface bandwidth; on modern networks the reference is raised to keep fast links distinct.",
+   "source": "RFC 2328; Cisco OSPF documentation"
+  },
+  {
+   "id": "cc-r-058",
+   "q": "Why does multi-area OSPF require area 0?",
+   "choices": [
+    "It is the fastest area",
+    "All inter-area traffic must pass through the backbone area to prevent routing loops",
+    "It stores the MAC table",
+    "It is optional"
+   ],
+   "answer": 2,
+   "explanation": "OSPF is a two-level hierarchy: every non-backbone area connects to area 0, which carries inter-area summary routes.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.4"
+  },
+  {
+   "id": "cc-r-059",
+   "q": "In 802.1D STP, which sequence of port states does a port pass through before forwarding?",
+   "choices": [
+    "Blocking, listening, learning, forwarding",
+    "Forwarding, learning, blocking",
+    "Listening, forwarding, blocking",
+    "Learning, blocking, listening"
+   ],
+   "answer": 3,
+   "explanation": "Legacy STP moves ports from blocking through listening and learning (populating the MAC table) before forwarding.",
+   "source": "IEEE 802.1D; CCNA 200-301 topic 2.4"
+  },
+  {
+   "id": "cc-r-060",
+   "q": "In STP, what are the root port and designated port roles?",
+   "choices": [
+    "Both block loops",
+    "The root port is a switch's best path toward the root bridge; the designated port is the best port forwarding onto each segment",
+    "They are elected only on routers",
+    "They carry VLAN 1 only"
+   ],
+   "answer": 0,
+   "explanation": "Each non-root switch picks one root port toward the root; each segment has one designated port that forwards for it.",
+   "source": "IEEE 802.1D; CCNA 200-301 topic 2.4"
+  },
+  {
+   "id": "cc-r-061",
+   "q": "Why configure 'switchport nonegotiate' on trunks and access ports?",
+   "choices": [
+    "To speed up the port",
+    "To disable DTP so ports cannot be tricked into forming a trunk (VLAN hopping)",
+    "To enable PortFast",
+    "To allow LLDP"
+   ],
+   "answer": 1,
+   "explanation": "Dynamic Trunking Protocol can let an attacker negotiate a trunk and reach all VLANs; disabling DTP is baseline hardening.",
+   "source": "Cisco switching security guidance; CCNA 200-301 topic 5.6"
+  },
+  {
+   "id": "cc-r-062",
+   "q": "With HSRP, what do hosts use as their default gateway?",
+   "choices": [
+    "The active router's physical IP",
+    "A shared virtual IP (and virtual MAC) that moves to the standby on failure",
+    "The switch's SVI",
+    "The DNS server"
+   ],
+   "answer": 2,
+   "explanation": "HSRP presents one virtual gateway; the active router answers for it and the standby takes over on failure, transparently to hosts.",
+   "source": "RFC 2281; CCNA 200-301 topic 3.5"
+  },
+  {
+   "id": "cc-r-063",
+   "q": "What does an SVI ('interface vlan 10') provide on a Layer 2 switch?",
+   "choices": [
+    "A routing table",
+    "A logical IP interface for management and gateway functions associated with that VLAN",
+    "A trunk port",
+    "A console port"
+   ],
+   "answer": 3,
+   "explanation": "A switched virtual interface gives the VLAN a Layer 3 presence: management IP on L2 switches, gateway routing on L3 switches.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 2.1"
+  },
+  {
+   "id": "cc-r-064",
+   "q": "What does 'show ip interface brief' display?",
+   "choices": [
+    "Full routing table",
+    "Per-interface IP address, status and protocol state in a compact table",
+    "MAC addresses",
+    "STP topology"
+   ],
+   "answer": 0,
+   "explanation": "It is the go-to quick check of which interfaces exist, their IPs and whether they are up/up.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.3"
+  },
+  {
+   "id": "cc-r-065",
+   "q": "What is the correct order of a Cisco router's boot process?",
+   "choices": [
+    "IOS load, POST, config load",
+    "POST, bootstrap, locate and load IOS, load startup-config",
+    "Config load, POST, IOS load",
+    "Bootstrap, POST, config load"
+   ],
+   "answer": 1,
+   "explanation": "Power-on self-test first, then the bootstrap locates and loads IOS, which then applies the startup configuration.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-r-066",
+   "q": "Which administrative distance would a static route need to act as backup to an OSPF route?",
+   "choices": [
+    "Below 110",
+    "Above 110",
+    "Exactly 110",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": "A floating static route must have a higher (less preferred) AD than the dynamic route (OSPF 110) so it only appears when OSPF's route is lost.",
+   "source": "Cisco routing fundamentals; CCNA 200-301 topic 3.2"
+  },
+  {
+   "id": "cc-r-067",
+   "q": "How is OSPFv3 enabled on an interface for IPv6?",
+   "choices": [
+    "network statement under router ospf",
+    "'ipv6 ospf <process> area <id>' directly on the interface",
+    "It needs no configuration",
+    "via 'ip ospf' in global config"
+   ],
+   "answer": 3,
+   "explanation": "OSPFv3 is configured per-interface with the ipv6 ospf command, unlike OSPFv2's network statements.",
+   "source": "RFC 5340; Cisco OSPFv3 documentation"
+  },
+  {
+   "id": "cc-r-068",
+   "q": "What does CAPWAP do between access points and a wireless LAN controller?",
+   "choices": [
+    "Encrypts user passwords only",
+    "Carries control and data traffic between lightweight APs and the WLC over tunnels",
+    "Assigns VLANs",
+    "Replaces 802.11"
+   ],
+   "answer": 0,
+   "explanation": "CAPWAP tunnels AP-to-controller management/control and client data, centralizing WLAN functions on the WLC.",
+   "source": "RFC 5415; CCNA 200-301 topic 2.7"
+  },
+  {
+   "id": "cc-r-069",
+   "q": "In 802.11, what must a client do before it can pass traffic through an AP?",
+   "choices": [
+    "Authenticate and associate",
+    "Only authenticate",
+    "Only associate",
+    "Send an ARP"
+   ],
+   "answer": 1,
+   "explanation": "A client first authenticates (open/802.1X) and then associates with the BSS; only then can frames be relayed.",
+   "source": "IEEE 802.11; CCNA 200-301 topic 2.7"
+  },
+  {
+   "id": "cc-r-070",
+   "q": "When is a static route with only an exit interface (no next-hop IP) risky?",
+   "choices": [
+    "On point-to-point links",
+    "On multiaccess Ethernet, where the router must ARP for every destination via that interface",
+    "Never",
+    "On serial links"
+   ],
+   "answer": 2,
+   "explanation": "With an exit interface on Ethernet, the router ARPs for each destination, relying on proxy ARP - slow and fragile. Always give a next-hop on multiaccess links.",
+   "source": "Cisco static routing guidance; CCNA 200-301 topic 3.2"
   }
  ]
 }
