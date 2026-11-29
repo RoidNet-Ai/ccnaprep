@@ -420,6 +420,216 @@
    "explanation": "TFTP has zero authentication and no encryption - anyone on the path can read or spoof transfers. Use secure alternatives for backups and IOS images.",
    "source": "Cisco CCNA 200-301 exam topics, 4.0/5.0",
    "sh": "ok"
+  },
+  {
+   "id": "cc-a-031",
+   "q": "Which AAA protocol is Cisco-proprietary and encrypts the entire authentication payload?",
+   "choices": [
+    "TACACS+",
+    "Kerberos",
+    "Diameter",
+    "RADIUS"
+   ],
+   "answer": 0,
+   "explanation": "TACACS+ is Cisco-originated and encrypts the full payload; RADIUS encrypts only the password field.",
+   "source": "CCNA 200-301 topic 5.0 (security fundamentals); RFC 8907",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-032",
+   "q": "What does port security on a switch protect against?",
+   "choices": [
+    "Unauthorized devices connecting by limiting/locking MAC addresses per port",
+    "IP spoofing on routed links",
+    "Wireless deauth attacks",
+    "DNS cache poisoning"
+   ],
+   "answer": 0,
+   "explanation": "Port security restricts which MAC addresses may use a switch port and can shut it down on violation.",
+   "source": "CCNA 200-301 topic 5.0 (Layer 2 security)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-033",
+   "q": "An ACL ends with no explicit match for a packet. What happens?",
+   "choices": [
+    "The router reboots the ACL",
+    "It is denied by the implicit deny any",
+    "It is permitted",
+    "It is logged then permitted"
+   ],
+   "answer": 1,
+   "explanation": "Every Cisco ACL ends in an implicit deny; unmatched packets are dropped.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.0 (ACLs)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-034",
+   "q": "Where should a standard IP ACL generally be placed?",
+   "choices": [
+    "On the core switch only",
+    "As close to the source as possible",
+    "On the DHCP server",
+    "As close to the destination as possible"
+   ],
+   "answer": 3,
+   "explanation": "Standard ACLs match only source address, so placing them near the destination avoids blocking legitimate traffic elsewhere.",
+   "source": "CCNA 200-301 topic 5.0 (ACL placement)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-035",
+   "q": "Which feature mitigates DHCP starvation and rogue DHCP servers?",
+   "choices": [
+    "DHCP snooping",
+    "UDLD",
+    "VTP pruning",
+    "PortFast"
+   ],
+   "answer": 0,
+   "explanation": "DHCP snooping trusts only designated ports for server replies and rate-limits client requests, defeating rogue servers and starvation.",
+   "source": "CCNA 200-301 topic 5.0 (Layer 2 security)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-036",
+   "q": "What does 802.1X provide on a switch port?",
+   "choices": [
+    "QoS marking",
+    "Port-based network access control authenticating the supplicant before granting connectivity",
+    "VLAN tagging",
+    "Link aggregation"
+   ],
+   "answer": 1,
+   "explanation": "802.1X blocks traffic until the supplicant authenticates via the authenticator to the RADIUS server.",
+   "source": "IEEE 802.1X; CCNA 200-301 topic 5.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-037",
+   "q": "Which WPA3 improvement protects open networks by encrypting each client's traffic uniquely?",
+   "choices": [
+    "WEP fallback",
+    "Enhanced Open (OWE)",
+    "PSK sharing",
+    "MAC filtering"
+   ],
+   "answer": 1,
+   "explanation": "OWE (Enhanced Open) gives unauthenticated but encrypted sessions on open SSIDs; WEP is broken and MAC filtering is trivially bypassed.",
+   "source": "Wi-Fi Alliance WPA3; CCNA 200-301 topic 5.0 (wireless security)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-038",
+   "q": "In a REST API call to a controller, which HTTP method typically retrieves data without changing state?",
+   "choices": [
+    "POST",
+    "DELETE",
+    "GET",
+    "PUT"
+   ],
+   "answer": 2,
+   "explanation": "GET is the safe read verb; POST/PUT/DELETE create or modify resources.",
+   "source": "RFC 9110; CCNA 200-301 topic 6.0 (automation, REST)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-039",
+   "q": "What data format uses key-value pairs with curly braces and is common in REST APIs?",
+   "choices": [
+    "CSV",
+    "YAML",
+    "JSON",
+    "XML only"
+   ],
+   "answer": 2,
+   "explanation": "JSON is the prevalent REST payload format ({\"key\": value}); YAML is indentation-based, XML tag-based.",
+   "source": "CCNA 200-301 topic 6.0 (data formats)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-040",
+   "q": "Which tool is an agentless automation platform using SSH and YAML playbooks?",
+   "choices": [
+    "Salt minion",
+    "Puppet agent",
+    "Ansible",
+    "Chef Infra client"
+   ],
+   "answer": 2,
+   "explanation": "Ansible is agentless over SSH with YAML playbooks; Puppet/Chef/Salt typically use agents (Salt has agentless SSH mode, but agentless-by-default is Ansible's hallmark).",
+   "source": "CCNA 200-301 topic 6.0 (automation tools); Ansible documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-041",
+   "q": "In controller-based networking, what does the southbound interface connect?",
+   "choices": [
+    "The controller to business apps",
+    "Switches to each other",
+    "Users to the portal",
+    "The controller to network devices (e.g. via NETCONF/OpenFlow)"
+   ],
+   "answer": 3,
+   "explanation": "Southbound APIs program devices; northbound APIs expose intent to applications.",
+   "source": "CCNA 200-301 topic 6.0 (SDN)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-042",
+   "q": "What is a key benefit of configuration management tools for network devices?",
+   "choices": [
+    "They eliminate the need for backups",
+    "They replace routing protocols",
+    "They encrypt all traffic",
+    "Consistent, version-controlled device configs deployed repeatably with drift detection"
+   ],
+   "answer": 3,
+   "explanation": "Idempotent templates plus version control give consistent configs and detect drift; they complement, not replace, routing or backups.",
+   "source": "CCNA 200-301 topic 6.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-043",
+   "q": "Which attack floods a switch's CAM table so it starts flooding frames?",
+   "choices": [
+    "DNS tunneling",
+    "MAC flooding",
+    "Teardrop",
+    "ARP inspection"
+   ],
+   "answer": 1,
+   "explanation": "MAC flooding exhausts the CAM table, forcing hub-like flooding so the attacker can sniff; port security counters it.",
+   "source": "CCNA 200-301 topic 5.0 (Layer 2 attacks)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-044",
+   "q": "Dynamic ARP inspection validates ARP replies against what?",
+   "choices": [
+    "The routing table",
+    "The MAC address table only",
+    "The DHCP snooping binding table",
+    "The DNS cache"
+   ],
+   "answer": 2,
+   "explanation": "DAI checks ARP packets against IP-MAC bindings learned by DHCP snooping (or static entries), blocking ARP spoofing.",
+   "source": "CCNA 200-301 topic 5.0 (DAI)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-045",
+   "q": "What does the 'enable secret' command improve over 'enable password'?",
+   "choices": [
+    "It logs all commands",
+    "It stores the password as an MD5 hash instead of reversible Type 7 encoding",
+    "It encrypts traffic",
+    "It requires two passwords"
+   ],
+   "answer": 1,
+   "explanation": "enable secret hashes with MD5 (or stronger types on new IOS), while enable password uses weak Type 7 that is easily reversed.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.0",
+   "sh": "ok"
   }
  ]
 }

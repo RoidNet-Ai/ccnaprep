@@ -420,6 +420,216 @@
    "explanation": "RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private use; NAT translates them for internet access.",
    "source": "Cisco CCNA 200-301 exam topics, 1.7",
    "sh": "ok"
+  },
+  {
+   "id": "cc-f-031",
+   "q": "Which OSI layer is responsible for logical addressing and path selection between networks?",
+   "choices": [
+    "Layer 2 (Data Link)",
+    "Layer 1 (Physical)",
+    "Layer 3 (Network)",
+    "Layer 4 (Transport)"
+   ],
+   "answer": 2,
+   "explanation": "The network layer handles logical (IP) addressing and routing between networks. Layer 2 uses MAC addresses within a segment.",
+   "source": "CCNA 200-301 exam topics 1.0 (network fundamentals); OSI model",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-032",
+   "q": "A switch receives a frame with an unknown destination MAC. What does it do?",
+   "choices": [
+    "Buffers it until the MAC is learned",
+    "Drops it immediately",
+    "Floods the frame out all ports in the VLAN except the receiving port",
+    "Sends it to the default gateway"
+   ],
+   "answer": 2,
+   "explanation": "Unknown unicast frames are flooded within the VLAN; dropping would break first-time communication, and gateways are for other subnets.",
+   "source": "CCNA 200-301 topics 1.0/2.0 (switching concepts)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-033",
+   "q": "What is the primary difference between TCP and UDP?",
+   "choices": [
+    "TCP is only for IPv6",
+    "UDP is faster because it is encrypted",
+    "TCP provides reliable ordered delivery with connection setup; UDP is connectionless with no delivery guarantee",
+    "UDP guarantees delivery but not order"
+   ],
+   "answer": 2,
+   "explanation": "TCP's handshake, sequencing and retransmission give reliability; UDP trades that for low overhead, suiting real-time traffic.",
+   "source": "CCNA 200-301 topic 1.0 (TCP vs UDP); RFC 9293/768",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-034",
+   "q": "Which cable type connects a PC directly to a router's Ethernet port without auto-MDIX?",
+   "choices": [
+    "Rollover console cable",
+    "Straight-through cable",
+    "Crossover cable",
+    "Coaxial cable"
+   ],
+   "answer": 2,
+   "explanation": "Unlike devices (PC and router here) traditionally need a crossover to match TX/RX pairs; auto-MDIX on modern ports removes the need.",
+   "source": "CCNA 200-301 topic 1.0 (cabling)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-035",
+   "q": "Which IPv6 address type delivers a packet to the nearest of several nodes sharing the address?",
+   "choices": [
+    "Link-local unicast",
+    "Broadcast",
+    "Multicast",
+    "Anycast"
+   ],
+   "answer": 3,
+   "explanation": "Anycast routes to the topologically nearest member. IPv6 has no broadcast; multicast targets a group.",
+   "source": "RFC 4291; CCNA 200-301 topic 1.0 (IPv6)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-036",
+   "q": "What does CSMA/CD govern, and where is it still relevant?",
+   "choices": [
+    "Fiber negotiation",
+    "Wi-Fi channel bonding",
+    "Full-duplex switch forwarding",
+    "Collision handling on half-duplex Ethernet, mostly legacy hubs today"
+   ],
+   "answer": 3,
+   "explanation": "CSMA/CD managed collisions on shared half-duplex media; full-duplex switched Ethernet disables it. (Wi-Fi uses CSMA/CA.)",
+   "source": "IEEE 802.3; CCNA 200-301 topic 1.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-037",
+   "q": "Which wireless standard introduced OFDMA and targets high-density environments?",
+   "choices": [
+    "802.11g",
+    "802.11n",
+    "802.11ax (Wi-Fi 6)",
+    "802.11a"
+   ],
+   "answer": 2,
+   "explanation": "802.11ax adds OFDMA for efficient multi-client scheduling in dense areas; n/g/a predate it.",
+   "source": "IEEE 802.11ax; CCNA 200-301 topic 1.0 (wireless)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-038",
+   "q": "A host has IP 192.168.10.55/28. Which address is its subnet's network address?",
+   "choices": [
+    "192.168.10.32",
+    "192.168.10.64",
+    "192.168.10.48",
+    "192.168.10.0"
+   ],
+   "answer": 2,
+   "explanation": "/28 blocks are 16 addresses; 55 falls in the 48-63 block, whose network address is .48.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-039",
+   "q": "What is the function of the DHCP DORA process?",
+   "choices": [
+    "Discover, Offer, Request, Acknowledge - leasing an address to a client",
+    "DNS resolution of hostnames",
+    "Routing table exchange",
+    "Wireless association"
+   ],
+   "answer": 0,
+   "explanation": "DHCP clients broadcast Discover, get an Offer, Request the lease and receive an Acknowledgement (DORA).",
+   "source": "RFC 2131; CCNA 200-301 topic 1.0 (IP services)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-040",
+   "q": "Which device operates primarily at OSI Layer 2 using MAC addresses?",
+   "choices": [
+    "Switch",
+    "Firewall doing NAT",
+    "Router",
+    "Load balancer at L7"
+   ],
+   "answer": 0,
+   "explanation": "Switches forward frames by MAC table at Layer 2; routers and NAT firewalls work at Layer 3+.",
+   "source": "CCNA 200-301 topic 1.0 (network devices)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-041",
+   "q": "What is the default administrative distance of OSPF on Cisco routers?",
+   "choices": [
+    "1",
+    "90",
+    "110",
+    "120"
+   ],
+   "answer": 2,
+   "explanation": "OSPF AD is 110; EIGRP internal is 90, RIP 120, static 1.",
+   "source": "Cisco documentation; CCNA 200-301 topic 3.0 (IP connectivity)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-042",
+   "q": "Which command saves the running configuration to NVRAM on Cisco IOS?",
+   "choices": [
+    "copy running-config startup-config",
+    "write flash: all",
+    "backup running",
+    "save config nvram"
+   ],
+   "answer": 0,
+   "explanation": "copy run start (or the legacy 'write memory') persists config to NVRAM.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.0 (device management)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-043",
+   "q": "In a three-tier campus design, which layer aggregates access switches and applies policy?",
+   "choices": [
+    "Edge layer",
+    "Core layer",
+    "Access layer",
+    "Distribution layer"
+   ],
+   "answer": 3,
+   "explanation": "The distribution layer aggregates access switches, routes between VLANs and applies policy; the core is high-speed transit.",
+   "source": "CCNA 200-301 topic 1.0 (campus architectures)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-044",
+   "q": "Which field in an IPv4 header prevents packets from looping forever?",
+   "choices": [
+    "Identification",
+    "Checksum",
+    "Protocol",
+    "Time To Live (TTL)"
+   ],
+   "answer": 3,
+   "explanation": "TTL decrements per hop; at zero the packet is discarded, killing loops. (IPv6 uses Hop Limit.)",
+   "source": "RFC 791; CCNA 200-301 topic 1.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-045",
+   "q": "A syslog message with severity 3 means what?",
+   "choices": [
+    "Notification only",
+    "Emergency - system unusable",
+    "Debugging detail",
+    "Error condition"
+   ],
+   "answer": 3,
+   "explanation": "Syslog severities run 0 (emergency) to 7 (debug); 3 is error, 5 notification.",
+   "source": "RFC 5424; CCNA 200-301 topic 4.0 (IP services)",
+   "sh": "ok"
   }
  ]
 }

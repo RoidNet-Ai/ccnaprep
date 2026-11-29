@@ -560,6 +560,216 @@
    "explanation": "Err-disable is a protective shutdown; find the cause with 'show interfaces status err-disabled' and fix it before re-enabling.",
    "source": "Cisco CCNA 200-301 exam topics, 5.4",
    "sh": "ok"
+  },
+  {
+   "id": "cc-r-041",
+   "q": "A router learns the same prefix via OSPF (AD 110) and RIP (AD 120). Which route enters the routing table?",
+   "choices": [
+    "Both routes load-balance",
+    "The RIP route, it was learned first",
+    "Neither; it is a conflict",
+    "The OSPF route, because lower administrative distance wins"
+   ],
+   "answer": 3,
+   "explanation": "When protocols tie on prefix length, lowest AD wins: OSPF 110 beats RIP 120.",
+   "source": "CCNA 200-301 topic 3.0 (routing table decision)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-042",
+   "q": "What does the OSPF router ID represent?",
+   "choices": [
+    "The DR's priority",
+    "The area number",
+    "The loopback MAC address",
+    "A 32-bit identifier for the router in the OSPF domain, not necessarily a working interface IP"
+   ],
+   "answer": 3,
+   "explanation": "The RID is a dotted-quad identifier (highest loopback or manual), used for neighbor identity and elections; it need not be reachable.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0 (OSPF)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-043",
+   "q": "Two routers on a segment elect a DR in OSPF. What determines the winner first?",
+   "choices": [
+    "Fastest interface",
+    "Shortest uptime",
+    "Lowest IP address",
+    "Highest OSPF interface priority"
+   ],
+   "answer": 3,
+   "explanation": "DR election compares priority first (higher wins), then highest router ID as tiebreak.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0 (OSPF DR/BDR)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-044",
+   "q": "Which static route command creates a default route to next hop 10.0.0.1?",
+   "choices": [
+    "ip route 10.0.0.1 255.255.255.255 null0",
+    "ip default-gateway 0.0.0.0",
+    "route add default eth0 only",
+    "ip route 0.0.0.0 0.0.0.0 10.0.0.1"
+   ],
+   "answer": 3,
+   "explanation": "A quad-zero network and mask match everything not otherwise routed, pointing at the next hop.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.0 (static routing)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-045",
+   "q": "What is the purpose of the OSPF hello interval?",
+   "choices": [
+    "Detect neighbors and maintain adjacencies",
+    "Encrypt LSAs",
+    "Summarize routes",
+    "Assign router IDs"
+   ],
+   "answer": 0,
+   "explanation": "Hello packets discover neighbors and act as keepalives; missed hellos past the dead interval tear down adjacency.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0 (OSPF)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-046",
+   "q": "A packet matches no specific route, but a default route exists. What happens?",
+   "choices": [
+    "It loops until TTL expires",
+    "It is forwarded using the default route",
+    "It is dropped with no message",
+    "It is broadcast to all neighbors"
+   ],
+   "answer": 1,
+   "explanation": "The default route is the longest-match fallback; only with no default is the packet dropped (with ICMP unreachable).",
+   "source": "CCNA 200-301 topic 3.0 (route lookup)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-047",
+   "q": "Which OSPF network type does NOT elect a DR/BDR?",
+   "choices": [
+    "Broadcast multi-access",
+    "Ethernet segment",
+    "Point-to-point",
+    "NBMA"
+   ],
+   "answer": 2,
+   "explanation": "Point-to-point links have exactly two routers, so DR election is skipped; broadcast and NBMA types elect one.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0 (OSPF network types)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-048",
+   "q": "Router A's table shows 'O 10.2.0.0/24 [110/30] via 192.168.1.2'. What is 30?",
+   "choices": [
+    "The administrative distance",
+    "The OSPF metric (cost) to reach the destination",
+    "The hop count",
+    "The route's age in seconds"
+   ],
+   "answer": 1,
+   "explanation": "The bracketed pair is [AD/metric]: 110 is OSPF's AD, 30 the cumulative cost.",
+   "source": "CCNA 200-301 topic 3.0 (routing table reading)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-049",
+   "q": "Inter-VLAN routing with one physical router interface per VLAN replaced by subinterfaces is called what?",
+   "choices": [
+    "VLAN stacking",
+    "Port mirroring",
+    "Router on a stick",
+    "Layer 2 tunneling"
+   ],
+   "answer": 2,
+   "explanation": "Router-on-a-stick carries multiple VLANs over one trunk to router subinterfaces, each the gateway for its VLAN.",
+   "source": "CCNA 200-301 topics 2.0/3.0 (VLAN routing)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-050",
+   "q": "Which condition must hold for two routers to become OSPF neighbors?",
+   "choices": [
+    "Same DR priority",
+    "Matching hello/dead timers, area ID, subnet and authentication",
+    "Equal bandwidth on all interfaces",
+    "Identical router IDs"
+   ],
+   "answer": 1,
+   "explanation": "Neighbor formation requires matching hello/dead intervals, area, subnet/mask, MTU behavior and auth. Duplicate RIDs break it.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0 (OSPF neighbors)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-051",
+   "q": "What does route summarization primarily achieve?",
+   "choices": [
+    "Longer TTLs",
+    "Fewer advertised prefixes, smaller routing tables and contained topology churn",
+    "Automatic encryption",
+    "Higher bandwidth"
+   ],
+   "answer": 1,
+   "explanation": "Summarization aggregates prefixes, shrinking tables and hiding flap of component routes.",
+   "source": "CCNA 200-301 topic 3.0 (route aggregation)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-052",
+   "q": "A floating static route is created by configuring it with what?",
+   "choices": [
+    "A lower metric than all routes",
+    "A higher administrative distance than the dynamic route",
+    "The 'floating' keyword",
+    "A /32 mask only"
+   ],
+   "answer": 1,
+   "explanation": "Raising the static route's AD above the learned route's keeps it in reserve until the primary disappears.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-053",
+   "q": "Which multicast address do OSPFv2 routers use to send hellos to all OSPF routers?",
+   "choices": [
+    "224.0.0.6",
+    "224.0.0.5",
+    "239.1.1.1",
+    "224.0.0.9"
+   ],
+   "answer": 1,
+   "explanation": "AllSPFRouters is 224.0.0.5; 224.0.0.6 reaches DR/BDR, 224.0.0.9 is RIPv2.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-054",
+   "q": "An interface is shut down. What happens to its connected route?",
+   "choices": [
+    "It becomes a default route",
+    "It stays with metric 999",
+    "It is redistributed into OSPF",
+    "It is removed from the routing table until the interface is up/up"
+   ],
+   "answer": 3,
+   "explanation": "Connected routes exist only while the interface is up/up; line or protocol down withdraws them.",
+   "source": "CCNA 200-301 topic 3.0 (routing fundamentals)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-055",
+   "q": "Which statement about link-state protocols like OSPF is true?",
+   "choices": [
+    "They use hop count as the only metric",
+    "Every router in an area shares the same topology database and computes its own shortest path tree",
+    "They send full tables every 30 seconds",
+    "Routers only know what neighbors tell them"
+   ],
+   "answer": 1,
+   "explanation": "Link-state routers flood LSAs, build an identical LSDB per area and run Dijkstra locally; periodic full-table floods describe distance-vector.",
+   "source": "RFC 2328; CCNA 200-301 topic 3.0",
+   "sh": "ok"
   }
  ]
 }

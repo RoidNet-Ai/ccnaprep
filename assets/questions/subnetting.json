@@ -560,6 +560,216 @@
    "explanation": "Without VLSM a single mask sized for the biggest LAN wastes addresses on every small LAN and WAN link; VLSM right-sizes each.",
    "source": "Cisco CCNA 200-301 exam topics, 1.7",
    "sh": "ok"
+  },
+  {
+   "id": "cc-s-041",
+   "q": "How many usable host addresses does a /26 network provide?",
+   "choices": [
+    "62",
+    "126",
+    "30",
+    "64"
+   ],
+   "answer": 0,
+   "explanation": "/26 gives 6 host bits: 2^6 - 2 = 62 usable addresses.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-042",
+   "q": "What is the broadcast address of 172.16.35.128/25?",
+   "choices": [
+    "172.16.35.255",
+    "172.16.35.192",
+    "172.16.35.254",
+    "172.16.36.0"
+   ],
+   "answer": 0,
+   "explanation": "/25 splits the last octet at 128; the block is .128-.255, so broadcast is .255.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-043",
+   "q": "You need 14 subnets from 192.168.1.0/24 with the largest possible hosts each. Which mask fits?",
+   "choices": [
+    "/29",
+    "/26",
+    "/28",
+    "/27"
+   ],
+   "answer": 2,
+   "explanation": "4 subnet bits give 16 subnets ≥14; /28 leaves 4 host bits (14 hosts). /27 yields only 8 subnets.",
+   "source": "CCNA 200-301 topic 1.0 (VLSM)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-044",
+   "q": "Which address is a valid host in 10.4.8.0/21?",
+   "choices": [
+    "10.4.15.254",
+    "10.4.0.0 is invalid as a host always",
+    "10.4.7.255",
+    "10.4.16.1"
+   ],
+   "answer": 0,
+   "explanation": "/21 covers 10.4.8.0-10.4.15.255; 15.254 is a valid host. 16.1 is the next subnet.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-045",
+   "q": "What is the wildcard mask for OSPF matching subnet 192.168.4.0/27?",
+   "choices": [
+    "255.255.255.224",
+    "0.0.0.27",
+    "0.0.0.31",
+    "0.0.0.32"
+   ],
+   "answer": 2,
+   "explanation": "Wildcard = inverse mask: 255.255.255.224 inverts to 0.0.0.31 (32 addresses).",
+   "source": "Cisco IOS documentation; CCNA 200-301 topics 1.0/3.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-046",
+   "q": "Which IPv6 prefix length is standard for a LAN segment?",
+   "choices": [
+    "/128",
+    "/48",
+    "/64",
+    "/32"
+   ],
+   "answer": 2,
+   "explanation": "SLAAC and most LANs use /64; /48 is a typical site allocation and /128 a single host.",
+   "source": "RFC 4291/7136; CCNA 200-301 topic 1.0 (IPv6)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-047",
+   "q": "Compress the IPv6 address 2001:0db8:0000:0000:0000:ff00:0042:8329 correctly.",
+   "choices": [
+    "2001:db8::ff00:42:832",
+    "2001:db8::ff00:42:8329",
+    "21:db8::ff:42:8329",
+    "2001:db8:0:0:0:ff00:42:8329::"
+   ],
+   "answer": 1,
+   "explanation": "Leading zeros drop per group and one contiguous run of zero groups becomes '::'. Option B drops a needed digit; C uses '::' twice.",
+   "source": "RFC 5952; CCNA 200-301 topic 1.0 (IPv6 notation)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-048",
+   "q": "A /30 point-to-point link has how many usable addresses and is largely replaced by which modern choice?",
+   "choices": [
+    "4 usable; /29",
+    "2 usable; /32 everywhere",
+    "2 usable; /31 (RFC 3021) on point-to-point links",
+    "6 usable; /28"
+   ],
+   "answer": 2,
+   "explanation": "/30 leaves 2 usable addresses; RFC 3021 allows /31 with no broadcast waste on P2P links.",
+   "source": "RFC 3021; CCNA 200-301 topic 1.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-049",
+   "q": "Host A is 192.168.10.77/29. Which gateway IP on the same subnet is valid?",
+   "choices": [
+    "192.168.10.80",
+    "192.168.10.79",
+    "192.168.10.78",
+    "192.168.10.72"
+   ],
+   "answer": 2,
+   "explanation": "/29 block .72-.79: network .72, hosts .73-.78, broadcast .79. 77 and 78 are valid hosts; .80 is the next block.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-050",
+   "q": "Summarize 192.168.16.0/24 through 192.168.31.0/24 into one prefix.",
+   "choices": [
+    "192.168.24.0/20",
+    "192.168.0.0/19",
+    "192.168.16.0/20",
+    "192.168.16.0/21"
+   ],
+   "answer": 2,
+   "explanation": "16 networks (16-31) align on a /20 boundary at 16.0; /20 covers 16-31 exactly.",
+   "source": "CCNA 200-301 topic 1.0 (summarization)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-051",
+   "q": "What does the link-local IPv6 prefix FE80::/10 do?",
+   "choices": [
+    "Multicast group membership",
+    "Routable global addressing",
+    "IPv4 tunnel endpoints",
+    "Provides automatic interface addressing valid only on the local link"
+   ],
+   "answer": 3,
+   "explanation": "Every IPv6 interface auto-configures a link-local address from FE80::/10 used for neighbor discovery and next hops; it never routes.",
+   "source": "RFC 4291; CCNA 200-301 topic 1.0 (IPv6)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-052",
+   "q": "How many /27 subnets fit inside 172.20.0.0/16?",
+   "choices": [
+    "256",
+    "512",
+    "8192",
+    "2048"
+   ],
+   "answer": 3,
+   "explanation": "/27 borrows 11 bits from /16: 2^11 = 2048 subnets of 30 hosts.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-053",
+   "q": "Which private range includes 172.30.4.9?",
+   "choices": [
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16",
+    "172.16.0.0/16 only"
+   ],
+   "answer": 1,
+   "explanation": "RFC 1918 allocates 172.16.0.0-172.31.255.255 as /12; 172.30 falls inside.",
+   "source": "RFC 1918; CCNA 200-301 topic 1.0",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-054",
+   "q": "What is the network address of host 10.9.100.200/23?",
+   "choices": [
+    "10.9.0.0",
+    "10.9.99.0",
+    "10.9.100.0",
+    "10.9.100.128"
+   ],
+   "answer": 2,
+   "explanation": "/23 blocks span 2 in the third octet: 100-101; network is 10.9.100.0.",
+   "source": "CCNA 200-301 topic 1.0 (subnetting)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-s-055",
+   "q": "APIPA assigns which address when DHCP fails on IPv4?",
+   "choices": [
+    "192.168.0.x",
+    "127.0.0.1",
+    "10.255.255.1",
+    "169.254.x.x/16"
+   ],
+   "answer": 3,
+   "explanation": "Link-local IPv4 autoconfiguration uses 169.254.0.0/16 when no DHCP server answers.",
+   "source": "RFC 3927; CCNA 200-301 topic 1.0",
+   "sh": "ok"
   }
  ]
 }
