@@ -7,7 +7,7 @@
    "choices": [
     "Doubles bandwidth",
     "Logically splits one switch into separate broadcast domains",
-    "Assigns IP addresses",
+    "Encrypts traffic between switch ports so VLANs stay confidential on shared uplinks",
     "Encrypts traffic"
    ],
    "answer": 1,
@@ -22,7 +22,7 @@
     "Trunk port tagging frames with a VLAN ID",
     "PortFast",
     "Access port",
-    "EtherChannel"
+    "Access port assigning one VLAN per link end to end"
    ],
    "answer": 0,
    "explanation": "A trunk inserts a 4-byte 802.1Q tag identifying the VLAN; the native VLAN travels untagged by default and should match on both ends.",
@@ -33,7 +33,7 @@
    "id": "cc-r-003",
    "q": "What problem does Spanning Tree Protocol (STP) prevent?",
    "choices": [
-    "DHCP exhaustion",
+    "IP routing loops and duplicate packets between redundant routers at layer 3 of the network",
     "IP conflicts",
     "Slow DNS",
     "Layer-2 loops and broadcast storms on redundant switched paths"
@@ -49,7 +49,7 @@
    "choices": [
     "Random draw",
     "Most ports",
-    "Highest MAC address",
+    "Highest MAC address wins the election outright",
     "Lowest bridge ID (priority, then MAC address)"
    ],
    "answer": 3,
@@ -61,7 +61,7 @@
    "id": "cc-r-005",
    "q": "Which Cisco IOS command shows VLAN assignments and trunk status overview?",
    "choices": [
-    "show ip route",
+    "show running-config interfaces switchport only",
     "show vlan brief (and show interfaces trunk)",
     "show version",
     "show arp"
@@ -75,7 +75,7 @@
    "id": "cc-r-006",
    "q": "What does EtherChannel (LACP/PAgP) bundle?",
    "choices": [
-    "Multiple switches into one router",
+    "Multiple VLANs onto one access port for a combined voice and data device setup",
     "Multiple physical links into one logical link for bandwidth and redundancy",
     "VLANs into subnets",
     "Routers into clusters"
@@ -90,7 +90,7 @@
    "q": "What does OSPF use as its metric?",
    "choices": [
     "Cost based on interface bandwidth",
-    "Delay only",
+    "Hop count, capped at 15 for reachability",
     "Random",
     "Hop count"
    ],
@@ -106,7 +106,7 @@
     "Area 1",
     "Area 100",
     "Area 0 (the backbone)",
-    "Any area except 0"
+    "Area 1 (the standard area)"
    ],
    "answer": 2,
    "explanation": "All OSPF areas connect to backbone area 0; single-area deployments therefore use area 0.",
@@ -119,7 +119,7 @@
    "choices": [
     "The gateway IP",
     "Its MAC address",
-    "The lowest IP on the router",
+    "The lowest IP on any physical interface, otherwise the chassis MAC address",
     "The highest IP on any loopback, else highest IP on any active interface"
    ],
    "answer": 3,
@@ -131,7 +131,7 @@
    "id": "cc-r-010",
    "q": "What does the OSPF 'network' statement do?",
    "choices": [
-    "Advertises that exact prefix only",
+    "Advertises a summary of that network to all neighbors without enabling OSPF on any interface itself",
     "Enables OSPF on interfaces whose IP falls in the network/wildcard range, assigning them to an area",
     "Creates VLANs",
     "Sets the router ID"
@@ -161,7 +161,7 @@
    "choices": [
     "show ip ospf neighbor",
     "show cdp",
-    "show spanning-tree",
+    "show ip ospf database brief",
     "show ospf database"
    ],
    "answer": 0,
@@ -174,7 +174,7 @@
    "q": "What do first-hop redundancy protocols (HSRP, VRRP, GLBP) provide?",
    "choices": [
     "Encrypted tunnels",
-    "Faster routing tables",
+    "A shared management IP so that both routers can accept SSH sessions simultaneously always",
     "A virtual default gateway shared by two+ routers so hosts survive a gateway failure",
     "More VLANs"
    ],
@@ -201,7 +201,7 @@
    "id": "cc-r-015",
    "q": "What does 'show ip route' display, and what does the 'O' code mean?",
    "choices": [
-    "Interface stats; O = operational",
+    "The MAC address table; O = an OUI-registered vendor entry",
     "ARP entries; O = OSPF external",
     "NAT table; O = outside",
     "The routing table; O = a route learned via OSPF"
@@ -218,7 +218,7 @@
     "Routing between VLANs via a router-on-a-stick subinterface per VLAN, or a layer-3 switch SVI",
     "NAT",
     "Trunking to a hub",
-    "Bridging VLANs together"
+    "Bridging VLANs together on the switch so that they share one broadcast domain without any router"
    ],
    "answer": 0,
    "explanation": "Hosts in different VLANs need a layer-3 hop: router subinterfaces with 802.1Q tags, or SVIs ('interface vlan X') on a multilayer switch.",
@@ -231,7 +231,7 @@
    "choices": [
     "NAT",
     "DHCP leases",
-    "Cable testing",
+    "Power over Ethernet budgeting and reporting for all connected access points on site",
     "Management of lightweight APs: RF, channels, power, security policy, roaming"
    ],
    "answer": 3,
@@ -246,7 +246,7 @@
     "WPA2/WPA3-Enterprise with 802.1X",
     "WEP",
     "WPA-TKIP",
-    "Open with a hidden SSID"
+    "WEP with 128-bit keys for compatibility"
    ],
    "answer": 0,
    "explanation": "WEP and TKIP are broken/deprecated; Enterprise mode authenticates each user via RADIUS (802.1X). Personal (PSK/SAE) suits small sites.",
@@ -258,7 +258,7 @@
    "q": "What is the difference between 2.4 GHz and 5/6 GHz Wi-Fi bands?",
    "choices": [
     "No difference",
-    "5 GHz cannot pass walls at all",
+    "2.4 GHz offers more channels and higher capacity at short range; 5/6 GHz travel farther but are crowded with only three non-overlapping channels between them",
     "2.4 GHz travels farther but is crowded with 3 non-overlapping channels; 5/6 GHz offer more channels and capacity at shorter range",
     "2.4 GHz is always faster"
    ],
@@ -274,7 +274,7 @@
     "export config",
     "copy running-config startup-config (or 'write memory')",
     "save config",
-    "copy flash nvram"
+    "archive download-sw /reload to the NVRAM storage device"
    ],
    "answer": 1,
    "explanation": "Running-config is live in RAM; without copying to NVRAM startup-config it is lost at reload.",
@@ -287,7 +287,7 @@
    "choices": [
     "Disables DHCP",
     "Creates a pool",
-    "Makes the router a DHCP server",
+    "Turns the interface into a DHCP server for that subnet",
     "Makes that interface obtain its IP via DHCP"
    ],
    "answer": 3,
@@ -302,7 +302,7 @@
     "Native VLAN mismatch: untagged frames leak into the wrong VLAN; CDP warns about it",
     "The link shuts down",
     "Nothing",
-    "Speed drops to 10 Mbps"
+    "Nothing at all; the native VLAN is cosmetic and mismatches are silently ignored by both sides"
    ],
    "answer": 0,
    "explanation": "Untagged frames are assumed to be in each side's native VLAN, so a mismatch merges two VLANs - a security and connectivity problem.",
@@ -313,7 +313,7 @@
    "id": "cc-r-023",
    "q": "Which switching mode waits to receive the entire frame and check the FCS before forwarding?",
    "choices": [
-    "Fragment-free",
+    "Cut-through fragment-free mode",
     "Store-and-forward",
     "Fast-forward",
     "Cut-through"
@@ -328,7 +328,7 @@
    "q": "What is CDP and what caution comes with it?",
    "choices": [
     "Cisco Discovery Protocol revealing neighbors' platform/IP/version; disable on untrusted ports since it leaks info",
-    "A routing protocol; none",
+    "A routing protocol for small sites; safe to leave enabled everywhere because it only ever shares the switch hostname",
     "A DHCP relay",
     "A VPN; weak keys"
    ],
@@ -342,7 +342,7 @@
    "q": "A switch floods a unicast frame. Why?",
    "choices": [
     "STP is broken",
-    "The port is half-duplex",
+    "The frame's TTL expired while crossing the switch backplane, so it is broadcast as a recovery measure",
     "The frame is corrupt",
     "The destination MAC is not in the CAM table (unknown unicast flooding), or the table entry aged out"
    ],
@@ -356,7 +356,7 @@
    "q": "What does the OSPF hello/dead timer mismatch between neighbors cause?",
    "choices": [
     "Route leaking",
-    "Faster convergence",
+    "The adjacency forms anyway but routes flap on every dead-interval cycle, flooding LSAs repeatedly",
     "The adjacency never forms - timers must match (also area, subnet, auth, stub flags)",
     "Nothing"
    ],
@@ -369,7 +369,7 @@
    "id": "cc-r-027",
    "q": "What is the OSPF DR/BDR on a multiaccess network for?",
    "choices": [
-    "Extra bandwidth",
+    "Electing the router with the best uplink so that all inter-area traffic takes the fastest possible path to the core",
     "Encryption",
     "Reducing LSA flooding and adjacency count: routers sync with the DR (backup BDR) instead of a full mesh",
     "NAT"
@@ -386,7 +386,7 @@
     "show vlan",
     "show mac address-table",
     "show arp",
-    "show ip interface"
+    "show vlan mac-binding entries"
    ],
    "answer": 1,
    "explanation": "'show mac address-table' maps MACs to ports and VLANs; ARP maps IP to MAC and lives on layer-3 devices/hosts.",
@@ -397,7 +397,7 @@
    "id": "cc-r-029",
    "q": "What does 'switchport port-security' with a maximum of 2 and violation mode shutdown do?",
    "choices": [
-    "Encrypts frames",
+    "Locks the port to exactly 2 static MAC addresses configured in advance by the administrator",
     "Limits speed",
     "Allows at most 2 learned MACs on the port; a third puts the port into err-disabled state",
     "Blocks VLANs"
@@ -411,7 +411,7 @@
    "id": "cc-r-030",
    "q": "What does 'switchport mode access' plus 'switchport access vlan 20' configure?",
    "choices": [
-    "A trunk for VLAN 20",
+    "The port as a tagged trunk member of VLAN 20 for transit switches",
     "The port as an untagged member of VLAN 20 for one end device",
     "Port shutdown",
     "Voice VLAN only"
@@ -428,7 +428,7 @@
     "Faster calls",
     "Tagging IP-phone traffic into a separate VLAN for QoS and security while the PC stays untagged",
     "Blocking phones",
-    "Extra DHCP scopes"
+    "Giving the phone priority on the data VLAN through automatic QoS marking and hardware queuing alone"
    ],
    "answer": 1,
    "explanation": "The phone tags voice frames (802.1Q) into the voice VLAN and passes the PC's untagged data frames in the access VLAN.",
@@ -441,7 +441,7 @@
    "choices": [
     "Security",
     "MTU",
-    "VLAN count",
+    "VLAN capacity: 4096 instances per switch instead of 64, with no other change to convergence behavior at all",
     "Convergence time: seconds instead of 30-50s, thanks to new port roles and direct handshakes"
    ],
    "answer": 3,
@@ -454,7 +454,7 @@
    "q": "Which static route command sends traffic for 10.2.0.0/16 out via next-hop 192.168.1.2?",
    "choices": [
     "set route 10.2.0.0",
-    "route add 10.2.0.0/16 via 192.168.1.2",
+    "ip route 192.168.1.2 255.255.0.0 10.2.0.254",
     "ip route 10.2.0.0 255.255.0.0 192.168.1.2",
     "ip static 10.2.0.0 192.168.1.2"
    ],
@@ -469,7 +469,7 @@
    "choices": [
     "A default route",
     "A static route with an administrative distance higher than the primary route, installed only when the primary fails",
-    "A route that moves interfaces",
+    "A static route that rotates between several next hops in a fixed sequence to spread load evenly across all available links",
     "A DHCP-learned route"
    ],
    "answer": 1,
@@ -484,7 +484,7 @@
     "show flash",
     "show interfaces status / show interfaces gi0/1",
     "show ip route",
-    "show processes"
+    "show cdp neighbors detail command output alone here"
    ],
    "answer": 1,
    "explanation": "Interface output reveals up/up vs err-disabled, duplex mismatches, CRC errors and collisions - the first stop for link issues.",
@@ -498,7 +498,7 @@
     "Forwards broadcast DHCP (and other UDP) requests as unicast to the specified server",
     "Enables NAT",
     "Blocks DHCP",
-    "Sets the gateway"
+    "Translates the helper address into a static NAT mapping for the entire VLAN interface"
    ],
    "answer": 0,
    "explanation": "DHCP Discover is broadcast and routers do not forward broadcasts; the helper relays it to a server on another subnet.",
@@ -510,7 +510,7 @@
    "q": "What is the difference between OSPFv2 and OSPFv3?",
    "choices": [
     "v3 carries IPv6 prefixes (runs per-link with link-local addresses); v2 is for IPv4",
-    "v3 is RIP-based",
+    "v3 adds stronger encryption of LSAs between routers; v2 carries both IPv4 and IPv6 prefixes",
     "No difference",
     "v3 is encrypted"
    ],
@@ -524,7 +524,7 @@
    "q": "Which WLAN component connects wireless clients at the edge in a controller-based design?",
    "choices": [
     "Firewalls",
-    "The WLC itself",
+    "Autonomous access points configured one by one by hand locally",
     "Lightweight access points joined to the WLC over CAPWAP",
     "Switches only"
    ],
@@ -539,7 +539,7 @@
    "choices": [
     "DHCP leases",
     "The root bridge, this switch's root port and each port's STP role/state in VLAN 10",
-    "IP routes for VLAN 10",
+    "The port channels and their LACP partner states for that particular VLAN only, nothing else",
     "MAC vendors"
    ],
    "answer": 1,
@@ -553,7 +553,7 @@
    "choices": [
     "Full duplex on",
     "A violation or error condition (port security, BPDU Guard, link flap) shut it down; it needs 'shutdown/no shutdown' or errdisable recovery",
-    "Normal idle state",
+    "The cable is simply unplugged or the optics are dirty; the port recovers completely by itself as soon as the link returns, with no administrator action needed",
     "Trunking enabled"
    ],
    "answer": 1,
@@ -566,7 +566,7 @@
    "q": "A router learns the same prefix via OSPF (AD 110) and RIP (AD 120). Which route enters the routing table?",
    "choices": [
     "Both routes load-balance",
-    "The RIP route, it was learned first",
+    "The RIP route, because hop count is a more honest metric here",
     "Neither; it is a conflict",
     "The OSPF route, because lower administrative distance wins"
    ],
@@ -581,7 +581,7 @@
    "choices": [
     "The DR's priority",
     "The area number",
-    "The loopback MAC address",
+    "The highest loopback IP address used for source NAT on all outbound packets leaving the router",
     "A 32-bit identifier for the router in the OSPF domain, not necessarily a working interface IP"
    ],
    "answer": 3,
@@ -593,7 +593,7 @@
    "id": "cc-r-043",
    "q": "Two routers on a segment elect a DR in OSPF. What determines the winner first?",
    "choices": [
-    "Fastest interface",
+    "Lowest OSPF interface priority value",
     "Shortest uptime",
     "Lowest IP address",
     "Highest OSPF interface priority"
@@ -624,7 +624,7 @@
     "Detect neighbors and maintain adjacencies",
     "Encrypt LSAs",
     "Summarize routes",
-    "Assign router IDs"
+    "Authenticate LSAs between neighbors before flooding"
    ],
    "answer": 0,
    "explanation": "Hello packets discover neighbors and act as keepalives; missed hellos past the dead interval tear down adjacency.",
@@ -638,7 +638,7 @@
     "It loops until TTL expires",
     "It is forwarded using the default route",
     "It is dropped with no message",
-    "It is broadcast to all neighbors"
+    "It is dropped with an ICMP unreachable reply"
    ],
    "answer": 1,
    "explanation": "The default route is the longest-match fallback; only with no default is the packet dropped (with ICMP unreachable).",
@@ -663,7 +663,7 @@
    "id": "cc-r-048",
    "q": "Router A's table shows 'O 10.2.0.0/24 [110/30] via 192.168.1.2'. What is 30?",
    "choices": [
-    "The administrative distance",
+    "The route's age in seconds since installation in the table",
     "The OSPF metric (cost) to reach the destination",
     "The hop count",
     "The route's age in seconds"
@@ -693,7 +693,7 @@
    "choices": [
     "Same DR priority",
     "Matching hello/dead timers, area ID, subnet and authentication",
-    "Equal bandwidth on all interfaces",
+    "Identical router IDs and priorities configured on both sides of the link",
     "Identical router IDs"
    ],
    "answer": 1,
@@ -707,7 +707,7 @@
    "choices": [
     "Longer TTLs",
     "Fewer advertised prefixes, smaller routing tables and contained topology churn",
-    "Automatic encryption",
+    "More specific paths everywhere, so traffic engineering becomes granular and routing tables grow",
     "Higher bandwidth"
    ],
    "answer": 1,
@@ -719,7 +719,7 @@
    "id": "cc-r-052",
    "q": "A floating static route is created by configuring it with what?",
    "choices": [
-    "A lower metric than all routes",
+    "A lower administrative distance than the dynamic route has",
     "A higher administrative distance than the dynamic route",
     "The 'floating' keyword",
     "A /32 mask only"
@@ -749,7 +749,7 @@
    "choices": [
     "It becomes a default route",
     "It stays with metric 999",
-    "It is redistributed into OSPF",
+    "It stays in the routing table with an infinite metric for 240 seconds",
     "It is removed from the routing table until the interface is up/up"
    ],
    "answer": 3,
@@ -764,7 +764,7 @@
     "They use hop count as the only metric",
     "Every router in an area shares the same topology database and computes its own shortest path tree",
     "They send full tables every 30 seconds",
-    "Routers only know what neighbors tell them"
+    "Each router knows only its neighbors' summaries and trusts them completely for all reachability information"
    ],
    "answer": 1,
    "explanation": "Link-state routers flood LSAs, build an identical LSDB per area and run Dijkstra locally; periodic full-table floods describe distance-vector.",
@@ -790,7 +790,7 @@
    "choices": [
     "Hop count",
     "Reference bandwidth divided by interface bandwidth",
-    "Delay only",
+    "Interface delay multiplied by the hop count overall",
     "MTU size"
    ],
    "answer": 1,
@@ -840,7 +840,7 @@
    "id": "cc-r-061",
    "q": "Why configure 'switchport nonegotiate' on trunks and access ports?",
    "choices": [
-    "To speed up the port",
+    "To speed up link negotiation on gigabit ports by skipping the DTP exchange entirely",
     "To disable DTP so ports cannot be tricked into forming a trunk (VLAN hopping)",
     "To enable PortFast",
     "To allow LLDP"
@@ -895,7 +895,7 @@
     "IOS load, POST, config load",
     "POST, bootstrap, locate and load IOS, load startup-config",
     "Config load, POST, IOS load",
-    "Bootstrap, POST, config load"
+    "Load startup-config, run POST, bootstrap, then locate the IOS"
    ],
    "answer": 1,
    "explanation": "Power-on self-test first, then the bootstrap locates and loads IOS, which then applies the startup configuration.",
@@ -905,7 +905,7 @@
    "id": "cc-r-066",
    "q": "Which administrative distance would a static route need to act as backup to an OSPF route?",
    "choices": [
-    "Below 110",
+    "Exactly 255 configured",
     "Above 110",
     "Exactly 110",
     "0"

@@ -19,7 +19,7 @@
    "id": "cc-f-002",
    "q": "Which TCP/IP model layer maps most closely to OSI layers 1 and 2 combined?",
    "choices": [
-    "Application",
+    "Internet layer of the model",
     "Internet",
     "Link (network access)",
     "Transport"
@@ -36,7 +36,7 @@
     "UDP encrypts traffic",
     "TCP is faster",
     "TCP provides reliable, ordered delivery with connection setup; UDP is connectionless with no delivery guarantee",
-    "TCP only works on LANs"
+    "UDP provides reliable, ordered delivery with flow control and connection setup; TCP is connectionless and sends datagrams without any setup or guarantee"
    ],
    "answer": 2,
    "explanation": "TCP uses a three-way handshake, sequencing and retransmission for reliability; UDP trades that for low overhead - good for voice, DNS queries, DHCP.",
@@ -62,7 +62,7 @@
    "q": "What does a switch use to decide which port forwards a frame?",
    "choices": [
     "The ARP cache",
-    "The destination IP address",
+    "The destination IP address and its ARP cache entries only",
     "The destination MAC address and its MAC address table",
     "The routing table"
    ],
@@ -90,7 +90,7 @@
    "q": "What is the purpose of the IPv4 Time To Live (TTL) field?",
    "choices": [
     "Encrypts the packet",
-    "Records the sender's timezone",
+    "Marks packets for priority queuing so that voice traffic skips congestion points",
     "Limits how many router hops a packet can take, preventing infinite loops",
     "Sets the packet's priority"
    ],
@@ -119,7 +119,7 @@
    "choices": [
     "::1, loopback",
     "FE80::/10, only on the local link",
-    "FF00::/8, multicast groups",
+    "2001:db8::/32, globally routable range",
     "2000::/3, globally"
    ],
    "answer": 1,
@@ -134,7 +134,7 @@
     "Edge",
     "Core",
     "Distribution",
-    "Access"
+    "Core layer block"
    ],
    "answer": 2,
    "explanation": "Access connects endpoints, distribution aggregates and enforces policy/routing boundaries, core is fast transport between distribution blocks.",
@@ -146,7 +146,7 @@
    "q": "What problem does PortFast solve on switch ports connected to end hosts?",
    "choices": [
     "Slow DHCP/startup because normal STP states delay forwarding on host ports",
-    "Loops between switches",
+    "Excessive BPDU traffic from user PCs confusing the root bridge election process",
     "IP conflicts",
     "VLAN mismatches"
    ],
@@ -162,7 +162,7 @@
     "A segment where frames can collide; each switch port is its own collision domain",
     "A DNS zone",
     "A Wi-Fi channel; switches ignore it",
-    "A set of routers sharing a table; switches merge them"
+    "A group of VLANs sharing one trunk link; each switch adds another separate broadcast domain"
    ],
    "answer": 0,
    "explanation": "Hubs put all ports in one collision domain; switches give each port its own (full-duplex eliminates collisions). Broadcast domains are separate - routers/VLANs bound them.",
@@ -188,7 +188,7 @@
    "q": "What four values does a DHCP server typically deliver to a client?",
    "choices": [
     "MAC, VLAN, SSID, password",
-    "Hostname, domain, proxy, firewall rules",
+    "IP, lease duration, TFTP server, NTP server list",
     "IP, NAT table, routes, certificates",
     "IP, subnet mask, default gateway, DNS server(s)"
    ],
@@ -202,7 +202,7 @@
    "q": "What is the difference between a hub, a switch and a router?",
    "choices": [
     "Just speed",
-    "Router is wireless only",
+    "Hub forwards between networks by IP address, switch repeats every frame to all ports, and router learns MAC addresses for its ARP table",
     "They are identical",
     "Hub repeats to all ports (layer 1), switch forwards by MAC (layer 2), router forwards between networks by IP (layer 3)"
    ],
@@ -217,7 +217,7 @@
    "choices": [
     "Cheaper LEDs",
     "A tiny core carrying one light path, allowing runs of many kilometers",
-    "Plastic construction",
+    "A much lower price per meter of cable, making long runs affordable for campuses",
     "Wider core"
    ],
    "answer": 1,
@@ -229,7 +229,7 @@
    "id": "cc-f-017",
    "q": "What does '1000BASE-T' tell you?",
    "choices": [
-    "1000 meters over fiber",
+    "1 Gbps over multimode fiber cable",
     "1 GB file transfers",
     "1000 ports per switch",
     "1 Gbps over twisted-pair copper"
@@ -246,7 +246,7 @@
     "Adding a hub",
     "Faster NICs",
     "Configuring VLANs on a switch or routing between subnets",
-    "Longer cables"
+    "Enabling jumbo frames on all switch ports at once in the design"
    ],
    "answer": 2,
    "explanation": "Broadcast domains are bounded by layer-3 boundaries: VLANs segment them logically, and routers never forward broadcasts.",
@@ -258,7 +258,7 @@
    "q": "What is the role of the Transport layer (layer 4)?",
    "choices": [
     "End-to-end delivery between processes using port numbers, with TCP reliability or UDP speed",
-    "Routing packets",
+    "Routing packets between networks using logical addresses and best-path selection algorithms throughout",
     "Cable signaling",
     "MAC learning"
    ],
@@ -271,7 +271,7 @@
    "id": "cc-f-020",
    "q": "A host has IP 192.168.10.37/27. What kind of address is 192.168.10.63 in that subnet?",
    "choices": [
-    "Default gateway",
+    "Network (subnet) address",
     "Network address",
     "Loopback",
     "Broadcast address"
@@ -285,7 +285,7 @@
    "id": "cc-f-021",
    "q": "Why does IPv6 not need NAT the way IPv4 does?",
    "choices": [
-    "It encrypts everything",
+    "IPv6 headers are simpler, so routers translate between public and private addresses far faster than IPv4 routers ever could at scale",
     "It is faster",
     "Its huge address space provides globally unique addresses for every device, removing the address scarcity that drove NAT",
     "ISPs dislike it"
@@ -313,7 +313,7 @@
    "id": "cc-f-023",
    "q": "What is PoE used for?",
    "choices": [
-    "Extending MAC tables",
+    "Carrying digital voice packets over analog phone lines to legacy PBX systems at remote branch offices",
     "Faster Ethernet",
     "Delivering electrical power over Ethernet cabling to devices like phones, cameras and access points",
     "Encrypting frames"
@@ -330,7 +330,7 @@
     "Wi-Fi encryption",
     "Fiber splicing",
     "How half-duplex Ethernet hosts detect and recover from collisions on shared media",
-    "Token passing on rings"
+    "How full-duplex switch ports negotiate their speed and duplex settings automatically"
    ],
    "answer": 2,
    "explanation": "Carrier Sense Multiple Access with Collision Detection managed shared/half-duplex segments; full-duplex switched Ethernet made collisions (and CSMA/CD) obsolete there.",
@@ -344,7 +344,7 @@
     "Which subnet the address belongs to - the part all hosts in the subnet share",
     "The port number",
     "The DNS zone",
-    "The host's serial number"
+    "The host's unique identity within the subnet, different for every attached device"
    ],
    "answer": 0,
    "explanation": "ANDing the address with the mask yields the network prefix; hosts with the same prefix are local, everything else goes to the gateway.",
@@ -370,7 +370,7 @@
    "q": "What is a default route used for?",
    "choices": [
     "Forwarding packets that match no more-specific route, typically toward the internet",
-    "Fastest path selection",
+    "Load-balancing packets across all equal-cost links present in the routing table today",
     "Loop prevention",
     "Name resolution"
    ],
@@ -384,7 +384,7 @@
    "q": "What does encapsulation add as data moves DOWN the OSI layers at the sender?",
    "choices": [
     "A header (and sometimes trailer) per layer: data -> segment -> packet -> frame -> bits",
-    "Encryption only",
+    "Encryption at every layer so the payload is unreadable on the wire to any attackers listening",
     "Extra copies",
     "Nothing"
    ],
@@ -400,7 +400,7 @@
     "ssh and telnet",
     "ping and traceroute",
     "ftp and tftp",
-    "snmp and syslog"
+    "dig, nslookup and host"
    ],
    "answer": 1,
    "explanation": "ping uses ICMP echo request/reply; traceroute uses TTL expiry and ICMP Time Exceeded replies to map each hop.",
@@ -412,7 +412,7 @@
    "q": "What is the well-known private IPv4 range 10.0.0.0/8 an example of?",
    "choices": [
     "Loopback space",
-    "Public address space",
+    "A multicast scope reserved for local routing protocols only on the LAN",
     "RFC 1918 private addressing, not routed on the public internet",
     "Multicast space"
    ],
@@ -439,7 +439,7 @@
    "id": "cc-f-032",
    "q": "A switch receives a frame with an unknown destination MAC. What does it do?",
    "choices": [
-    "Buffers it until the MAC is learned",
+    "Drops the frame and sends a destination-unreachable ICMP message back",
     "Drops it immediately",
     "Floods the frame out all ports in the VLAN except the receiving port",
     "Sends it to the default gateway"
@@ -454,7 +454,7 @@
    "q": "What is the primary difference between TCP and UDP?",
    "choices": [
     "TCP is only for IPv6",
-    "UDP is faster because it is encrypted",
+    "UDP provides reliable, ordered delivery with connection setup; TCP is connectionless and offers no delivery guarantee at all",
     "TCP provides reliable ordered delivery with connection setup; UDP is connectionless with no delivery guarantee",
     "UDP guarantees delivery but not order"
    ],
@@ -497,7 +497,7 @@
    "choices": [
     "Fiber negotiation",
     "Wi-Fi channel bonding",
-    "Full-duplex switch forwarding",
+    "Media access on full-duplex fiber links between modern data-center switches",
     "Collision handling on half-duplex Ethernet, mostly legacy hubs today"
    ],
    "answer": 3,
@@ -509,7 +509,7 @@
    "id": "cc-f-037",
    "q": "Which wireless standard introduced OFDMA and targets high-density environments?",
    "choices": [
-    "802.11g",
+    "802.11ac (Wi-Fi 5) wave 2",
     "802.11n",
     "802.11ax (Wi-Fi 6)",
     "802.11a"
@@ -538,7 +538,7 @@
    "q": "What is the function of the DHCP DORA process?",
    "choices": [
     "Discover, Offer, Request, Acknowledge - leasing an address to a client",
-    "DNS resolution of hostnames",
+    "Detect, Offer, Renew, Archive - recovering client leases after a reboot",
     "Routing table exchange",
     "Wireless association"
    ],
@@ -582,7 +582,7 @@
     "copy running-config startup-config",
     "write flash: all",
     "backup running",
-    "save config nvram"
+    "write memory to flash storage today"
    ],
    "answer": 0,
    "explanation": "copy run start (or the legacy 'write memory') persists config to NVRAM.",
@@ -595,7 +595,7 @@
    "choices": [
     "Edge layer",
     "Core layer",
-    "Access layer",
+    "Core layer switches",
     "Distribution layer"
    ],
    "answer": 3,
@@ -607,7 +607,7 @@
    "id": "cc-f-044",
    "q": "Which field in an IPv4 header prevents packets from looping forever?",
    "choices": [
-    "Identification",
+    "Header Checksum field",
     "Checksum",
     "Protocol",
     "Time To Live (TTL)"
@@ -650,7 +650,7 @@
    "choices": [
     "The host",
     "The manufacturer (OUI)",
-    "The subnet",
+    "The protocol type (EtherType)",
     "The VLAN"
    ],
    "answer": 1,
@@ -752,7 +752,7 @@
    "id": "cc-f-055",
    "q": "How does an IPv6 host typically form its address with SLAAC?",
    "choices": [
-    "From a DHCPv4 server",
+    "Requesting a full /128 lease from a DHCPv6 server using the DORA exchange and keeping it until reboot",
     "Combining the router-advertised /64 prefix with an interface identifier (EUI-64 or random)",
     "Manually only",
     "Via ARP"

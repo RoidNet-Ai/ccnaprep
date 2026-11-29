@@ -119,7 +119,7 @@
    "choices": [
     "It is faster",
     "It is encrypted",
-    "It supports broadcasts",
+    "It gives 4 addresses so gateways and broadcasts both fit comfortably on small links",
     "It gives exactly 2 usable addresses - one for each end - minimizing waste"
    ],
    "answer": 3,
@@ -146,7 +146,7 @@
    "q": "What does VLSM let you do?",
    "choices": [
     "Divide address space into different-sized subnets so each segment gets only what it needs",
-    "Run IPv6 over IPv4",
+    "Merge many small subnets into one large supernet for simpler summarization at borders always",
     "Use two ISPs",
     "Encrypt subnets"
    ],
@@ -258,7 +258,7 @@
    "q": "What is a /31 prefix reserved for (RFC 3021)?",
    "choices": [
     "Point-to-point links, where network/broadcast semantics do not apply",
-    "Multicast",
+    "Loopback addressing on routers and core switches in the campus core layer",
     "Loopbacks",
     "NAT pools"
    ],
@@ -343,7 +343,7 @@
    "choices": [
     "NAT pooling",
     "Advertising one shorter prefix that covers several contiguous subnets, shrinking routing tables",
-    "Encrypting routes",
+    "Advertising every subnet individually so that other routers always learn the exact paths to each one",
     "Load balancing"
    ],
    "answer": 1,
@@ -456,7 +456,7 @@
     "DNS",
     "Rigid class A/B/C boundaries, letting prefixes be any length to slow IPv4 exhaustion and shrink tables",
     "Ethernet",
-    "IPv6 entirely"
+    "Automatic private addressing, since it made public ranges effectively free for everyone to use anywhere"
    ],
    "answer": 1,
    "explanation": "Classless Inter-Domain Routing made allocation flexible (/27, /19...) and enabled aggregation - classful wasting ended.",
@@ -552,7 +552,7 @@
    "q": "How does VLSM conserve address space on a network with mixed segment sizes?",
    "choices": [
     "By matching each segment to a right-sized subnet instead of forcing one mask on all segments",
-    "By disabling broadcast",
+    "By assigning /24 subnets everywhere so that planning stays simple and consistent across all sites",
     "By reusing public IPs",
     "By compressing packets"
    ],
@@ -664,7 +664,7 @@
    "q": "A /30 point-to-point link has how many usable addresses and is largely replaced by which modern choice?",
    "choices": [
     "4 usable; /29",
-    "2 usable; /32 everywhere",
+    "4 usable; /30 on all link types in use today still",
     "2 usable; /31 (RFC 3021) on point-to-point links",
     "6 usable; /28"
    ],
@@ -705,7 +705,7 @@
    "id": "cc-s-051",
    "q": "What does the link-local IPv6 prefix FE80::/10 do?",
    "choices": [
-    "Multicast group membership",
+    "Provides globally routable addressing for internet-facing servers only",
     "Routable global addressing",
     "IPv4 tunnel endpoints",
     "Provides automatic interface addressing valid only on the local link"
@@ -763,7 +763,7 @@
    "choices": [
     "192.168.0.x",
     "127.0.0.1",
-    "10.255.255.1",
+    "192.168.0.x/24 range",
     "169.254.x.x/16"
    ],
    "answer": 3,

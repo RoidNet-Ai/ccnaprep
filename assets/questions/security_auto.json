@@ -19,7 +19,7 @@
    "id": "cc-a-002",
    "q": "How does ACL evaluation work?",
    "choices": [
-    "All lines must match",
+    "Bottom-up, last match wins, with an implicit permit any at the end",
     "Longest line wins",
     "Random order",
     "Top-down, first match wins, with an implicit deny all at the end"
@@ -36,7 +36,7 @@
     "Near the source, to drop unwanted traffic early and save bandwidth",
     "On the core only",
     "On hosts",
-    "Near the destination"
+    "Near the destination, so that only the relevant routers process it fully"
    ],
    "answer": 0,
    "explanation": "Extended ACLs can match precisely, so filter close to the source; standard ACLs (source-only) go near the destination to avoid over-blocking.",
@@ -48,7 +48,7 @@
    "q": "What does 'permit tcp any host 10.1.1.5 eq 443' do?",
    "choices": [
     "Allows TCP from any source to host 10.1.1.5 on destination port 443 (HTTPS)",
-    "Blocks web traffic",
+    "Allows TCP from host 10.1.1.5 to any destination host on port 443 (HTTPS) only",
     "NATs the host",
     "Opens all ports"
    ],
@@ -64,7 +64,7 @@
     "Access, Auditing, Alerts; SNMP",
     "Authentication, Authorization, Accounting; TACACS+",
     "Addressing, ARP, ACLs; ICMP",
-    "Anti-virus, Anti-spam, Anti-spy; SMTP"
+    "Authentication, Accounting, Access control; RADIUS only"
    ],
    "answer": 1,
    "explanation": "AAA controls who logs in, what they may do, and logs it. TACACS+ (Cisco) encrypts the full payload and splits auth/authz; RADIUS is open standard, encrypts only the password, common for network access.",
@@ -75,7 +75,7 @@
    "id": "cc-a-006",
    "q": "What does 802.1X provide on a switch port or WLAN?",
    "choices": [
-    "Faster switching",
+    "Automatic VLAN assignment for guest devices on the port or WLAN without any authentication step, so visitors get network access immediately without credentials",
     "Port-based network access control: supplicant authenticates (usually via RADIUS) before the port passes traffic",
     "DHCP",
     "VLAN tagging"
@@ -89,7 +89,7 @@
    "id": "cc-a-007",
    "q": "Which DHCP attack does DHCP snooping defend against?",
    "choices": [
-    "ARP storms from routers",
+    "Legitimate DHCP servers being overwhelmed by broadcast storms from switching loops on the access layer",
     "Rogue DHCP servers handing out poisoned gateways; it also builds the binding table for DAI/IPSG",
     "Slow leases",
     "DNS hijack"
@@ -105,7 +105,7 @@
    "choices": [
     "MAC flooding",
     "STP loops",
-    "DNS amplification",
+    "Duplicate IP addresses appearing on the same VLAN by accident or through misconfiguration of static hosts",
     "ARP spoofing/poisoning by validating ARP replies against the DHCP snooping binding table"
    ],
    "answer": 3,
@@ -120,7 +120,7 @@
     "No difference",
     "'enable secret' stores the enable password MD5/SHA-hashed; the older 'enable password' is weakly (type 7) obfuscated",
     "Secret is shorter",
-    "Password is encrypted better"
+    "Both commands store the password identically in the configuration; 'enable secret' simply disables the older command for tidiness"
    ],
    "answer": 1,
    "explanation": "Always use 'enable secret'; run 'service password-encryption' for other line passwords (type 7 is trivially reversible) and prefer local users with 'secret'.",
@@ -133,7 +133,7 @@
    "choices": [
     "Lower latency",
     "Free bandwidth",
-    "More IP addresses",
+    "Faster throughput by compressing traffic between sites on dedicated hardware, with security as a minor side benefit only",
     "Confidentiality and integrity over an untrusted path via encrypted tunnels (site-to-site IPsec or remote-access TLS)"
    ],
    "answer": 3,
@@ -146,7 +146,7 @@
    "q": "Which wireless attacks should WLAN design account for?",
    "choices": [
     "Only phishing",
-    "None; Wi-Fi is safe",
+    "Only password guessing matters; all other wireless attacks require physical access to the AP hardware itself",
     "Rogue APs, evil twins, deauth attacks and weak PSKs - countered by WIPS, WPA3/802.1X and strong passphrases",
     "Only jamming"
    ],
@@ -162,7 +162,7 @@
     "Three cables",
     "OSI layers",
     "Control = routing/STP decisions, data = forwarding packets, management = SSH/SNMP device access - each secured differently",
-    "Three switches"
+    "They are simply three names for the same traffic, all secured by one shared policy in practice on every device in the network"
    ],
    "answer": 2,
    "explanation": "Protect each: routing auth for control, ACLs/QoS for data, and AAA + SSH + out-of-band for management.",
@@ -173,7 +173,7 @@
    "id": "cc-a-013",
    "q": "Why prefer SSH over Telnet for device management?",
    "choices": [
-    "SSH needs no passwords",
+    "Telnet is faster to set up and supports more concurrent sessions per device overall",
     "SSH encrypts the session; Telnet sends credentials and commands in cleartext",
     "Telnet is slower only",
     "SSH is newer"
@@ -189,7 +189,7 @@
    "choices": [
     "Many inside hosts share one public IP, distinguished by translated source ports",
     "Load balancing",
-    "One public IP per host",
+    "Each inside host gets its own public IP address from a reserved pool of addresses",
     "IPv6 tunneling"
    ],
    "answer": 0,
@@ -201,7 +201,7 @@
    "id": "cc-a-015",
    "q": "What are NAT's inside local and inside global addresses?",
    "choices": [
-    "Two MAC addresses",
+    "Inside local is the public address on the LAN; inside global is the private one used internally by hosts",
     "Inside local = the private address on the LAN; inside global = the public address it is translated to",
     "Two DNS names",
     "Same thing"
@@ -215,7 +215,7 @@
    "id": "cc-a-016",
    "q": "Which IOS commands configure PAT overload on an internet-facing router?",
    "choices": [
-    "'overload pat on'",
+    "'ip nat pool overload' alone, with no interface role markings or access list needed at all here",
     "'nat enable all'",
     "'ip pat outside'",
     "'ip nat inside source list <acl> interface <wan> overload' plus inside/outside interface marks"
@@ -229,7 +229,7 @@
    "id": "cc-a-017",
    "q": "What does NTP provide to network devices and why does it matter for security?",
    "choices": [
-    "More bandwidth",
+    "Faster convergence of routing protocols across the WAN links by reducing jitter and drift",
     "VLAN sync",
     "Synchronized clocks so logs, certificates and Kerberos correlate and validate correctly",
     "DNS names"
@@ -245,7 +245,7 @@
    "choices": [
     "Filters web; v4",
     "Monitors/manages devices via GET/SET/TRAP; use v3 for auth and encryption (v1/v2c send community strings in cleartext)",
-    "Routes packets; v1",
+    "Pushes configurations to devices; use v2c because v3 adds overhead without any real security benefit in practice at all",
     "Assigns IPs; v2"
    ],
    "answer": 1,
@@ -258,7 +258,7 @@
    "q": "What is syslog severity 0 vs 7?",
    "choices": [
     "0 emergency (system unusable), 7 debugging - lower numbers are more severe",
-    "0 debug, 7 emergency",
+    "0 debugging (most detail), 7 emergency - higher numbers are more severe overall",
     "0 errors, 7 alerts",
     "Both informational"
    ],
@@ -272,7 +272,7 @@
    "q": "What is QoS marking at layer 3 typically done with?",
    "choices": [
     "VLAN IDs",
-    "MAC addresses",
+    "802.1Q VLAN priority bits in the frame tag header only",
     "Port numbers",
     "DSCP values in the IP header (e.g., EF for voice)"
    ],
@@ -287,7 +287,7 @@
    "choices": [
     "No APIs",
     "Manual VLANs only",
-    "Per-device CLI only",
+    "Each device runs its own control plane as before; the controller only collects dashboards and alerts for operators to review later",
     "Centralized controllers expose intent via northbound REST APIs and program devices via southbound protocols (NETCONF/RESTCONF)"
    ],
    "answer": 3,
@@ -301,7 +301,7 @@
    "choices": [
     "[vlan: 100]",
     "{\"vlan\": 100, \"name\": \"users\"}",
-    "{key: value}",
+    "{'vlan': 100, 'name': 'users', }",
     "(vlan=100)"
    ],
    "answer": 1,
@@ -314,7 +314,7 @@
    "q": "What does a REST API's GET vs POST vs PUT vs DELETE map to?",
    "choices": [
     "Only writes",
-    "Random verbs",
+    "SMTP verbs: send, receive, relay, bounce - with reply codes like 250 and 550 returned to the sender",
     "CRUD: read, create, replace/update, delete - over HTTP(S) with status codes like 200/201/404",
     "Only reads"
    ],
@@ -327,7 +327,7 @@
    "id": "cc-a-024",
    "q": "NETCONF and RESTCONF both manage device config - what differs?",
    "choices": [
-    "One is for Wi-Fi",
+    "NETCONF uses HTTPS with JSON payloads; RESTCONF uses SSH with XML only, with no shared data model",
     "Nothing",
     "Speed only",
     "NETCONF uses SSH with XML; RESTCONF uses HTTPS with XML or JSON - both use YANG data models"
@@ -341,7 +341,7 @@
    "id": "cc-a-025",
    "q": "What is configuration drift and how do tools like Ansible/Puppet/Chef fight it?",
    "choices": [
-    "Cosmetic naming",
+    "Devices converging automatically toward one another; IaC tools exist mainly to produce documentation for auditors",
     "Clock skew",
     "Cable aging",
     "Devices diverging from intended state; IaC tools re-apply declarative config idempotently to converge them back"
@@ -357,7 +357,7 @@
    "choices": [
     "It forgets routes",
     "It cannot scale",
-    "It has no database",
+    "The server remembers each client's session between requests for the speed and convenience of the API design overall",
     "Each request carries everything needed (auth token, parameters); the server keeps no client session state"
    ],
    "answer": 3,
@@ -386,7 +386,7 @@
     "A GUI",
     "A license key",
     "Just SSH reachability plus credentials - it is agentless, pushing modules and reading results",
-    "An installed agent"
+    "A small Python agent installed on every managed device before its first use, plus a control channel back to the server for results and scheduling"
    ],
    "answer": 2,
    "explanation": "Agentless operation over SSH (or NETCONF/APIs) makes Ansible attractive for network automation versus agent-based tools.",
@@ -398,7 +398,7 @@
    "q": "What is a CRUD-based northbound API used for on a controller?",
    "choices": [
     "Cabling",
-    "Device CLIs",
+    "Replacing the CLI entirely so that engineers never touch devices directly ever again for any task",
     "Letting scripts/apps create, read, update and delete network intent on the controller itself",
     "NTP sync"
    ],
@@ -412,7 +412,7 @@
    "q": "Why is TFTP still used on networks, and what is the risk?",
    "choices": [
     "It is encrypted",
-    "It is a routing protocol",
+    "Encrypted bulk transfer between data centers; it is the safest available option for moving configs and images between sites",
     "No risk",
     "Quick config/image transfers (no auth, UDP 69, cleartext) - restrict it to management VLANs and prefer SFTP/SCP/HTTPS"
    ],
@@ -440,7 +440,7 @@
    "q": "What does port security on a switch protect against?",
    "choices": [
     "Unauthorized devices connecting by limiting/locking MAC addresses per port",
-    "IP spoofing on routed links",
+    "Broadcast storms by rate-limiting all multicast and unknown unicast traffic",
     "Wireless deauth attacks",
     "DNS cache poisoning"
    ],
@@ -456,7 +456,7 @@
     "The router reboots the ACL",
     "It is denied by the implicit deny any",
     "It is permitted",
-    "It is logged then permitted"
+    "It is permitted and logged by default always"
    ],
    "answer": 1,
    "explanation": "Every Cisco ACL ends in an implicit deny; unmatched packets are dropped.",
@@ -468,7 +468,7 @@
    "q": "Where should a standard IP ACL generally be placed?",
    "choices": [
     "On the core switch only",
-    "As close to the source as possible",
+    "As close to the source as is possible always",
     "On the DHCP server",
     "As close to the destination as possible"
    ],
@@ -483,7 +483,7 @@
    "choices": [
     "DHCP snooping",
     "UDLD",
-    "VTP pruning",
+    "Port security sticky",
     "PortFast"
    ],
    "answer": 0,
@@ -498,7 +498,7 @@
     "QoS marking",
     "Port-based network access control authenticating the supplicant before granting connectivity",
     "VLAN tagging",
-    "Link aggregation"
+    "Link-layer encryption of all frames on the port, so that no authentication of the user or device is ever required before traffic flows"
    ],
    "answer": 1,
    "explanation": "802.1X blocks traffic until the supplicant authenticates via the authenticator to the RADIUS server.",
@@ -512,7 +512,7 @@
     "WEP fallback",
     "Enhanced Open (OWE)",
     "PSK sharing",
-    "MAC filtering"
+    "Simultaneous Authentication of Equals only"
    ],
    "answer": 1,
    "explanation": "OWE (Enhanced Open) gives unauthenticated but encrypted sessions on open SSIDs; WEP is broken and MAC filtering is trivially bypassed.",
@@ -565,7 +565,7 @@
    "id": "cc-a-041",
    "q": "In controller-based networking, what does the southbound interface connect?",
    "choices": [
-    "The controller to business apps",
+    "The applications and scripts talking to the controller itself via APIs",
     "Switches to each other",
     "Users to the portal",
     "The controller to network devices (e.g. via NETCONF/OpenFlow)"
@@ -579,7 +579,7 @@
    "id": "cc-a-042",
    "q": "What is a key benefit of configuration management tools for network devices?",
    "choices": [
-    "They eliminate the need for backups",
+    "Manual changes become impossible, locking engineers out of the devices entirely by design",
     "They replace routing protocols",
     "They encrypt all traffic",
     "Consistent, version-controlled device configs deployed repeatably with drift detection"
@@ -608,7 +608,7 @@
    "q": "Dynamic ARP inspection validates ARP replies against what?",
    "choices": [
     "The routing table",
-    "The MAC address table only",
+    "The static ARP cache of the switch supervisor",
     "The DHCP snooping binding table",
     "The DNS cache"
    ],
@@ -624,7 +624,7 @@
     "It logs all commands",
     "It stores the password as an MD5 hash instead of reversible Type 7 encoding",
     "It encrypts traffic",
-    "It requires two passwords"
+    "It encrypts the password with the reversible Type 7 algorithm instead of plain text"
    ],
    "answer": 1,
    "explanation": "enable secret hashes with MD5 (or stronger types on new IOS), while enable password uses weak Type 7 that is easily reversed.",
@@ -651,7 +651,7 @@
     "PortFast",
     "Moving the native VLAN off VLAN 1 to an unused VLAN and disabling DTP",
     "Enabling CDP",
-    "Longer cables"
+    "Enabling DTP on all ports so that trunks form automatically between switches"
    ],
    "answer": 1,
    "explanation": "Double-tagging abuses the untagged native VLAN; using a dead native VLAN and disabling trunk negotiation removes the attack path.",
@@ -700,7 +700,7 @@
    "id": "cc-a-051",
    "q": "What does YANG provide in model-driven programmability?",
    "choices": [
-    "A transport protocol",
+    "A binary encoding that makes device configs unreadable to humans for security reasons alone",
     "Standardized data models describing device configuration and state for NETCONF/RESTCONF",
     "A scripting language",
     "A syslog format"
@@ -755,7 +755,7 @@
     "Nothing",
     "Resistance to offline dictionary attacks plus forward secrecy for personal networks",
     "Larger channels",
-    "WEP compatibility"
+    "WPA3's requirement for certificates installed on every client device before joining the network"
    ],
    "answer": 1,
    "explanation": "SAE replaces the PSK 4-way handshake: captured handshakes can no longer be cracked offline, and each session gets fresh keys.",
