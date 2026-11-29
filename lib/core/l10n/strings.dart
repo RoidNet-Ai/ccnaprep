@@ -252,6 +252,40 @@ class Strings {
       'cat_routing': 'Routing & Switching',
       'cat_security_auto': 'Security & Automation',
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
+      'settingsWhatsNew': '''What's new''',
+      'whatsNewTitle': '''What's new''',
+      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across the four areas: network fundamentals, subnetting, routing & switching, and security & automation.
+
+Every question carries its own explanation and a source reference to the CCNA 200-301 exam topic it aligns with.
+
+New: a short study guide for each area - find it under Settings > Study guides.''',
+      'settingsGuides': '''Study guides''',
+      'guidesTitle': '''Study guides''',
+      'guidesSub': '''A short orientation for each question area before you start drilling.''',
+      'guide_fundamentals_title': '''Network Fundamentals''',
+      'guide_fundamentals_body': '''Fundamentals cover the OSI and TCP/IP models, cabling, Ethernet switching, IPv4 and IPv6 addressing basics, and wireless principles.
+
+How to study: master the models first - most exam questions name a layer or ask which device works where. Then drill cable types, connector names and Wi-Fi standards, which are pure recall and quick points.
+
+Watch for: the OSI layer each device operates at, TCP vs UDP trade-offs, and the IPv6 address types (link-local FE80, global 2000::/3, multicast FF00::/8).''',
+      'guide_subnetting_title': '''Subnetting''',
+      'guide_subnetting_body': '''Subnetting is the highest-value skill on the CCNA: fast, binary answers with no ambiguity.
+
+How to study: learn the powers of two and the block-size method until network, broadcast and host-range answers take under 30 seconds. Practice one prefix length at a time (/25, /26, /27...) until each is automatic, then mix them.
+
+Watch for: 'usable hosts' means minus two; /30 and /31 point-to-point rules; and wildcard masks, which are inverted subnet masks used by OSPF and ACLs.''',
+      'guide_routing_title': '''Routing & Switching''',
+      'guide_routing_body': '''This area covers VLANs, trunks, spanning tree, EtherChannel, static routes and single-area OSPFv2, plus first-hop redundancy.
+
+How to study: learn OSPF deeply - router ID selection, DR/BDR elections, wildcard network statements and adjacency states appear in many forms. For switching, trace a frame mentally: which VLAN, which trunk, which STP state.
+
+Watch for: administrative distances (connected 0, static 1, OSPF 110), longest-prefix-match route selection, and what breaks an OSPF adjacency (mismatched timers, areas, masks).''',
+      'guide_security_auto_title': '''Security & Automation''',
+      'guide_security_auto_body': '''Security covers ACLs, port security, DHCP snooping, 802.1X, AAA and VPN basics; automation covers REST APIs, JSON, Ansible and controller-based networking.
+
+How to study: ACLs are logic puzzles - practice reading each entry and predicting what passes, remembering the implicit deny at the end. For automation, learn what each tool is for rather than syntax: JSON vs XML shapes, what NETCONF/RESTCONF ride on, and why Ansible is agentless.
+
+Watch for: standard vs extended ACL placement, TACACS+ vs RADIUS differences, and which attacks DHCP snooping, DAI and port security each stop.''',
     },
     'es': {
       'appName': 'CCNA 200-301 Prep',
@@ -456,6 +490,40 @@ class Strings {
       'cat_routing': 'Routing y switching',
       'cat_security_auto': 'Seguridad y automatización',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
+      'settingsWhatsNew': '''Novedades''',
+      'whatsNewTitle': '''Novedades''',
+      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en las cuatro areas: fundamentos de red, subnetting, enrutamiento y conmutacion, y seguridad y automatizacion.
+
+Cada pregunta incluye su explicacion y una referencia al tema del examen CCNA 200-301 con el que se alinea.
+
+Nuevo: una guia de estudio breve por area, en Ajustes > Guias de estudio.''',
+      'settingsGuides': '''Guias de estudio''',
+      'guidesTitle': '''Guias de estudio''',
+      'guidesSub': '''Una orientacion breve para cada area de preguntas antes de empezar a practicar.''',
+      'guide_fundamentals_title': '''Fundamentos de red''',
+      'guide_fundamentals_body': '''Los fundamentos cubren los modelos OSI y TCP/IP, cableado, conmutacion Ethernet, bases de direccionamiento IPv4 e IPv6 y principios inalambricos.
+
+Como estudiar: domina primero los modelos - la mayoria de preguntas nombran una capa o preguntan que dispositivo trabaja donde. Despues practica tipos de cable, conectores y estandares Wi-Fi: son recuerdo puro y puntos rapidos.
+
+Atencion a: en que capa OSI opera cada dispositivo, las diferencias TCP frente a UDP, y los tipos de direccion IPv6 (link-local FE80, global 2000::/3, multicast FF00::/8).''',
+      'guide_subnetting_title': '''Subnetting''',
+      'guide_subnetting_body': '''El subnetting es la habilidad mas valiosa del CCNA: respuestas binarias rapidas sin ambiguedad.
+
+Como estudiar: aprende las potencias de dos y el metodo del tamano de bloque hasta responder red, broadcast y rango de hosts en menos de 30 segundos. Practica una longitud de prefijo cada vez (/25, /26, /27...) hasta que sea automatica, y luego mezclalas.
+
+Atencion a: 'hosts utilizables' significa menos dos; las reglas de /30 y /31 punto a punto; y las mascaras wildcard, que son mascaras de subred invertidas usadas por OSPF y las ACL.''',
+      'guide_routing_title': '''Enrutamiento y conmutacion''',
+      'guide_routing_body': '''Esta area cubre VLAN, trunks, spanning tree, EtherChannel, rutas estaticas y OSPFv2 de area unica, ademas de redundancia de primer salto.
+
+Como estudiar: aprende OSPF a fondo - seleccion del router ID, elecciones DR/BDR, sentencias network con wildcard y estados de adyacencia aparecen de muchas formas. En conmutacion, traza una trama mentalmente: que VLAN, que trunk, que estado STP.
+
+Atencion a: las distancias administrativas (conectada 0, estatica 1, OSPF 110), la seleccion por coincidencia mas larga, y que rompe una adyacencia OSPF (temporizadores, areas o mascaras distintas).''',
+      'guide_security_auto_title': '''Seguridad y automatizacion''',
+      'guide_security_auto_body': '''Seguridad cubre ACL, port security, DHCP snooping, 802.1X, AAA y bases de VPN; automatizacion cubre APIs REST, JSON, Ansible y redes basadas en controlador.
+
+Como estudiar: las ACL son rompecabezas logicos - practica leer cada entrada y predecir que pasa, recordando el deny implicito final. En automatizacion, aprende para que sirve cada herramienta mas que la sintaxis: formas JSON frente a XML, sobre que viajan NETCONF/RESTCONF y por que Ansible no usa agentes.
+
+Atencion a: la colocacion de ACL estandar frente a extendidas, las diferencias entre TACACS+ y RADIUS, y que ataques detienen DHCP snooping, DAI y port security respectivamente.''',
     },
     'ar': {
       'appName': 'CCNA 200-301 Prep',
@@ -660,6 +728,40 @@ class Strings {
       'cat_routing': 'التوجيه والتبديل',
       'cat_security_auto': 'الأمان والأتمتة',
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
+      'settingsWhatsNew': '''ما الجديد''',
+      'whatsNewTitle': '''ما الجديد''',
+      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر المجالات الاربعة: اساسيات الشبكات، والشبكات الفرعية، والتوجيه والتبديل، والامان والاوتمتة.
+
+كل سؤال يحمل شرحه الخاص ومرجعا الى موضوع امتحان CCNA 200-301 الذي يتوافق معه.
+
+جديد: دليل دراسة قصير لكل مجال، تجده في الاعدادات ثم ادلة الدراسة.''',
+      'settingsGuides': '''ادلة الدراسة''',
+      'guidesTitle': '''ادلة الدراسة''',
+      'guidesSub': '''توجيه قصير لكل مجال من مجالات الاسئلة قبل بدء التدريب.''',
+      'guide_fundamentals_title': '''اساسيات الشبكات''',
+      'guide_fundamentals_body': '''تغطي الاساسيات نموذجي OSI و TCP/IP والكابلات والتبديل Ethernet واساسيات عنونة IPv4 و IPv6 ومبادئ الشبكات اللاسلكية.
+
+طريقة الدراسة: اتقن النماذج اولا - فمعظم الاسئلة تذكر طبقة او تسال اي جهاز يعمل اين. ثم تدرب على انواع الكابلات واسماء الموصلات ومعايير Wi-Fi؛ فهي استذكار محض ونقاط سريعة.
+
+انتبه الى: في اي طبقة OSI يعمل كل جهاز، ومفاضلات TCP مقابل UDP، وانواع عناوين IPv6 (link-local FE80 و global 2000::/3 و multicast FF00::/8).''',
+      'guide_subnetting_title': '''الشبكات الفرعية''',
+      'guide_subnetting_body': '''الشبكات الفرعية هي اثمن مهارة في CCNA: اجابات ثنائية سريعة بلا غموض.
+
+طريقة الدراسة: تعلم قوى العدد اثنين وطريقة حجم الكتلة حتى تجيب عن الشبكة والبث ونطاق المضيفين في اقل من 30 ثانية. تدرب على طول بادئة واحد في كل مرة (/25 و /26 و /27...) حتى يصبح تلقائيا ثم اخلطها.
+
+انتبه الى: 'المضيفون القابلون للاستخدام' تعني ناقص اثنين؛ وقواعد /30 و /31 نقطة الى نقطة؛ واقنعة wildcard وهي اقنعة شبكة فرعية معكوسة يستخدمها OSPF و ACL.''',
+      'guide_routing_title': '''التوجيه والتبديل''',
+      'guide_routing_body': '''يغطي هذا المجال VLAN و trunks و spanning tree و EtherChannel والمسارات الثابتة و OSPFv2 احادي المنطقة، اضافة الى تكرار القفزة الاولى.
+
+طريقة الدراسة: تعلم OSPF بعمق - اختيار router ID وانتخابات DR/BDR وعبارات network باقنعة wildcard وحالات الجوار تظهر بصور كثيرة. في التبديل، تتبع الاطار ذهنيا: اي VLAN واي trunk واي حالة STP.
+
+انتبه الى: المسافات الادارية (متصل 0 وثابت 1 و OSPF 110)، واختيار المسار باطول تطابق بادئة، وما يكسر جوار OSPF (مؤقتات او مناطق او اقنعة مختلفة).''',
+      'guide_security_auto_title': '''الامان والاوتمتة''',
+      'guide_security_auto_body': '''يغطي الامان قوائم ACL وامان المنافذ و DHCP snooping و 802.1X و AAA واساسيات VPN؛ وتغطي الاوتمتة واجهات REST و JSON و Ansible والشبكات القائمة على المتحكم.
+
+طريقة الدراسة: قوائم ACL الغاز منطقية - تدرب على قراءة كل مدخل والتنبؤ بما يمر، متذكرا الرفض الضمني في النهاية. في الاوتمتة، تعلم وظيفة كل اداة اكثر من الصياغة: اشكال JSON مقابل XML، وعلى ماذا يعمل NETCONF/RESTCONF، ولماذا Ansible بلا وكلاء.
+
+انتبه الى: موضع ACL القياسية مقابل الموسعة، والفروق بين TACACS+ و RADIUS، واي الهجمات يوقفها DHCP snooping و DAI وامان المنافذ على التوالي.''',
     },
   };
 }
