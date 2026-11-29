@@ -799,6 +799,162 @@
    "answer": 0,
    "explanation": "Loopbacks are logical, never go down while the router is up, and anchor OSPF router IDs, management and reachability tests.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 1.1"
+  },
+  {
+   "id": "cc-f-059",
+   "q": "Which Ethernet cable type is typically used to connect a switch to a router in a modern network?",
+   "choices": [
+    "A rollover console cable with an RJ-45 to DB-9 adapter on the router side",
+    "A straight-through copper UTP cable, with auto-MDIX removing the old crossover concern",
+    "A crossover copper UTP cable is always required on this link even when auto-MDIX is enabled",
+    "A coaxial cable with BNC connectors between the two Ethernet interfaces"
+   ],
+   "answer": 1,
+   "explanation": "Switch-to-router links are unlike devices, so straight-through copper is standard; auto-MDIX on modern ports also makes crossover unnecessary.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-060",
+   "q": "What problem does the Spanning Tree Protocol (STP) solve in a switched LAN?",
+   "choices": [
+    "It load-balances broadcast frames across all trunk links so every redundant path stays fully active",
+    "It encrypts management traffic between switches to protect against session hijacking",
+    "It prevents Layer 2 loops by blocking redundant paths while keeping them available as backups",
+    "It load-balances broadcast traffic across all trunk links in the topology equally"
+   ],
+   "answer": 2,
+   "explanation": "STP elects a root bridge and blocks redundant links, eliminating broadcast storms while preserving backup paths.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-061",
+   "q": "In the OSI model, at which layer does a typical router primarily operate when forwarding packets?",
+   "choices": [
+    "Layer 1 - the physical layer",
+    "Layer 2 - the data link layer",
+    "Layer 3 - the network layer",
+    "Layer 4 - the transport layer"
+   ],
+   "answer": 2,
+   "explanation": "Routers forward packets based on Layer 3 (IP) addressing, reading the destination IP of each packet.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-062",
+   "q": "What is the main purpose of a default gateway on an end host?",
+   "choices": [
+    "It receives all traffic destined outside the local subnet and forwards it toward remote networks",
+    "It resolves domain names to IP addresses for applications running on the host",
+    "It resolves the domain names of remote servers into their IPv4 addresses for the local applications",
+    "It provides the host with its IP address, mask and DNS servers automatically at boot"
+   ],
+   "answer": 0,
+   "explanation": "The default gateway is the router interface a host uses for any destination that is not on its local subnet.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-063",
+   "q": "Which statement about MAC addresses is correct?",
+   "choices": [
+    "They are 32-bit logical addresses that change when a device moves between IP subnets",
+    "They are assigned by the network administrator during the initial switch configuration",
+    "They are used by routers to make forwarding decisions between different autonomous systems",
+    "They are 48-bit addresses burned into the NIC and used for delivery on the local link"
+   ],
+   "answer": 3,
+   "explanation": "MAC addresses are 48-bit hardware addresses used by switches for local frame delivery; they do not change across subnets.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-064",
+   "q": "A host sends a frame to a destination MAC address that is not in the switch's MAC table. What does the switch do?",
+   "choices": [
+    "It drops the frame immediately and sends an ICMP unreachable message to the sender",
+    "It floods the frame out of all ports in the same VLAN except the port it arrived on",
+    "It buffers the frame until the destination device announces its MAC address to the switch",
+    "It forwards the frame only to the port where the default gateway is connected"
+   ],
+   "answer": 1,
+   "explanation": "Unknown unicast frames are flooded within the VLAN so the destination can receive them; the switch learns the source as usual.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-065",
+   "q": "Which protocol automatically assigns IP address, subnet mask, gateway and DNS settings to hosts?",
+   "choices": [
+    "ARP",
+    "ICMP",
+    "DHCP",
+    "NTP"
+   ],
+   "answer": 2,
+   "explanation": "DHCP (Dynamic Host Configuration Protocol) leases IP configuration to hosts automatically.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-066",
+   "q": "What does the TCP three-way handshake consist of?",
+   "choices": [
+    "SYN, SYN-ACK, ACK",
+    "ACK, SYN, FIN",
+    "SYN, ACK, FIN",
+    "HELLO, UPDATE, ACK"
+   ],
+   "answer": 0,
+   "explanation": "TCP sessions open with SYN from the client, SYN-ACK from the server, and a final ACK from the client.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-067",
+   "q": "Which transport protocol would an application choose when speed matters more than reliable delivery, such as live voice or video?",
+   "choices": [
+    "TCP, because its retransmission of lost segments keeps the media stream perfectly intact",
+    "UDP, because its connectionless delivery avoids retransmission delays that hurt real-time media",
+    "TCP, because its retransmission of lost segments keeps a live media stream perfectly intact end to end",
+    "ARP, because address resolution traffic has the lowest overhead of any protocol on the LAN"
+   ],
+   "answer": 1,
+   "explanation": "Real-time traffic tolerates loss but not delay, so UDP's lack of retransmission and handshaking fits better than TCP.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-068",
+   "q": "What is the purpose of ARP on an IPv4 LAN?",
+   "choices": [
+    "It maps a known IPv4 address to the corresponding MAC address on the local network segment",
+    "It translates private IPv4 addresses to public ones as packets cross the network boundary",
+    "It maps a known MAC address back to the IPv4 address of the device that owns the interface",
+    "It announces the host's IPv4 address to the local DHCP server during the initial lease"
+   ],
+   "answer": 0,
+   "explanation": "ARP resolves the Layer 3 address to a Layer 2 address so the sender can build the frame for local delivery.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-069",
+   "q": "Which cable and connector combination is standard for 1000BASE-T gigabit Ethernet over copper?",
+   "choices": [
+    "Multimode fiber with ST connectors and a maximum segment length of 220 meters",
+    "Category 5e or better UTP with RJ-45 connectors, using all four wire pairs for transmission",
+    "Multimode fiber with LC connectors and a maximum segment length of 550 meters between the devices",
+    "Single-mode fiber with SC connectors and a maximum segment length of 10 kilometers"
+   ],
+   "answer": 1,
+   "explanation": "1000BASE-T runs over Cat5e or better copper with RJ-45 and requires all four pairs for bidirectional gigabit signaling.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
+  },
+  {
+   "id": "cc-f-070",
+   "q": "What is the primary function of the ping utility?",
+   "choices": [
+    "It displays the full Layer 2 path a frame takes between two switches on the same VLAN",
+    "It shows the MAC address table entries that a switch has learned for all connected hosts",
+    "It tests IP reachability and round-trip delay using ICMP echo request and echo reply messages",
+    "It verifies that a remote TCP service accepts connections on a specified destination port number"
+   ],
+   "answer": 2,
+   "explanation": "Ping sends ICMP echo requests and reports replies, confirming reachability and measuring round-trip time.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 1.x"
   }
  ]
 }

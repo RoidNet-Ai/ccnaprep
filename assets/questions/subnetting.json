@@ -900,6 +900,162 @@
    "answer": 1,
    "explanation": "/26 blocks are 64 wide; 130 falls in the 128-191 block, making 10.1.2.128 the network address.",
    "source": "Cisco CCNA 200-301 topic 1.6"
+  },
+  {
+   "id": "cc-s-066",
+   "q": "How many usable host addresses does a /26 subnet provide?",
+   "choices": [
+    "62",
+    "64",
+    "126",
+    "30"
+   ],
+   "answer": 0,
+   "explanation": "A /26 leaves 6 host bits: 2^6 - 2 = 62 usable addresses.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-067",
+   "q": "What is the subnet mask that corresponds to the prefix length /27?",
+   "choices": [
+    "255.255.255.192",
+    "255.255.255.224",
+    "255.255.255.240",
+    "255.255.255.248"
+   ],
+   "answer": 1,
+   "explanation": "/27 = 8+8+8+3 bits, so the last octet mask is 128+64+32 = 224.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-068",
+   "q": "What is the network address of the host 192.168.10.77/26?",
+   "choices": [
+    "192.168.10.0",
+    "192.168.10.32",
+    "192.168.10.64",
+    "192.168.10.96"
+   ],
+   "answer": 2,
+   "explanation": "/26 blocks step by 64: 0, 64, 128... 77 falls in the 64 block, so the network is 192.168.10.64.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-069",
+   "q": "What is the broadcast address of the subnet 172.16.32.0/20?",
+   "choices": [
+    "172.16.32.255",
+    "172.16.39.255",
+    "172.16.47.255",
+    "172.16.63.255"
+   ],
+   "answer": 2,
+   "explanation": "/20 gives a third-octet block of 16: subnets 32 and 47 - the broadcast is 172.16.47.255.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-070",
+   "q": "An engineer needs subnets of at least 25 hosts each from 192.168.5.0/24. Which prefix meets this with minimal waste?",
+   "choices": [
+    "/25",
+    "/26",
+    "/27",
+    "/28"
+   ],
+   "answer": 2,
+   "explanation": "/27 gives 30 usable hosts (32-2), enough for 25; /28 gives only 14.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-071",
+   "q": "How many subnets of size /27 can be created from a single /24 network?",
+   "choices": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 1,
+   "explanation": "Borrowing 3 bits (27-24) yields 2^3 = 8 subnets.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-072",
+   "q": "Which address is the first usable host address in the subnet 10.4.8.0/21?",
+   "choices": [
+    "10.4.8.1",
+    "10.4.8.0",
+    "10.4.9.1",
+    "10.4.7.1"
+   ],
+   "answer": 0,
+   "explanation": "The network address is reserved; the first usable host is one higher, 10.4.8.1.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-073",
+   "q": "What is the wildcard mask equivalent of the subnet mask 255.255.255.240?",
+   "choices": [
+    "0.0.0.15",
+    "0.0.0.31",
+    "0.0.15.255",
+    "0.0.0.240"
+   ],
+   "answer": 0,
+   "explanation": "Wildcard = 255 - mask octet: 255-240 = 15, giving 0.0.0.15.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-074",
+   "q": "Which IPv4 address belongs to the private range defined by RFC 1918?",
+   "choices": [
+    "11.0.0.5",
+    "172.15.0.5",
+    "192.168.0.5",
+    "169.254.0.5"
+   ],
+   "answer": 2,
+   "explanation": "RFC 1918 ranges: 10.0.0.0/8, 172.16.0.0/12 (172.16-172.31), 192.168.0.0/16. 169.254.0.0/16 is link-local.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-075",
+   "q": "A /29 subnet is commonly used for which purpose?",
+   "choices": [
+    "A point-to-point WAN link needing only a handful of addresses, or a small public server block",
+    "A large enterprise campus VLAN that must support several hundred desktop computers",
+    "A large enterprise campus VLAN that must support several hundred desktop computers and IP phones",
+    "An entire site's DHCP scope, because its eight addresses scale well as the site grows"
+   ],
+   "answer": 0,
+   "explanation": "/29 offers 6 usable addresses, fitting transit links or small DMZ blocks; /31 is used for pure point-to-point links.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-076",
+   "q": "What does VLSM allow an engineer to do?",
+   "choices": [
+    "Assign different subnet mask lengths within one major network so each segment gets a right-sized block",
+    "It combines several classful networks into a single advertisement so the backbone routing table stays small",
+    "Translate between IPv4 and IPv6 addressing so both protocol families share one addressing plan",
+    "Encrypt the subnet mask in routing updates so attackers cannot map the internal addressing scheme"
+   ],
+   "answer": 0,
+   "explanation": "Variable Length Subnet Masking sizes each subnet to its need instead of using one fixed mask everywhere.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
+  },
+  {
+   "id": "cc-s-077",
+   "q": "Why is summarization (route aggregation) useful in a hierarchical network design?",
+   "choices": [
+    "It increases the number of routes in every router so that path selection becomes more granular",
+    "It guarantees that every individual host route is visible in the backbone routing table at all times",
+    "It allows one router to share its MAC address table with all of the other routers in the area",
+    "It reduces routing table size and update churn by advertising one aggregate instead of many subnets"
+   ],
+   "answer": 3,
+   "explanation": "Summaries hide internal detail, shrinking tables and containing topology changes within a region.",
+   "source": "RFC 791 / Cisco subnetting guides; CCNA 200-301 topic 1.8"
   }
  ]
 }

@@ -965,6 +965,188 @@
    "answer": 2,
    "explanation": "With an exit interface on Ethernet, the router ARPs for each destination, relying on proxy ARP - slow and fragile. Always give a next-hop on multiaccess links.",
    "source": "Cisco static routing guidance; CCNA 200-301 topic 3.2"
+  },
+  {
+   "id": "cc-r-071",
+   "q": "A router receives a packet for 10.1.5.9 and has routes 10.0.0.0/8, 10.1.0.0/16 and 10.1.5.0/24 in its table. Which route is used?",
+   "choices": [
+    "The /8 route, because its administrative distance is the lowest of the three matching entries",
+    "The /16 route, because it offers the best balance between prefix size and route specificity",
+    "The /24 route, because the longest prefix match always wins regardless of route source",
+    "All three routes equally, because the router load-balances across every matching entry"
+   ],
+   "answer": 2,
+   "explanation": "Longest prefix match decides: the most specific matching route (/24) is always selected.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-072",
+   "q": "What does the administrative distance of a route represent?",
+   "choices": [
+    "The number of router hops between the local device and the destination network prefix in the path",
+    "The trustworthiness of the route source, used to choose between routes from different protocols",
+    "The bandwidth in kilobits per second of the slowest link along the path to the prefix",
+    "The time in seconds since the route was last refreshed by the routing protocol"
+   ],
+   "answer": 1,
+   "explanation": "When two protocols offer the same prefix, the route with the lower administrative distance is installed.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-073",
+   "q": "Which administrative distance does a directly connected network have on a Cisco router?",
+   "choices": [
+    "0",
+    "1",
+    "90",
+    "110"
+   ],
+   "answer": 0,
+   "explanation": "Connected routes have AD 0, the most trusted; a static route has AD 1.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-074",
+   "q": "In OSPF, what is the purpose of the router ID?",
+   "choices": [
+    "It identifies the OSPF area number that the router belongs to in the area hierarchy",
+    "It uniquely identifies the router within the OSPF domain for the link-state database",
+    "It determines the metric that the router advertises for all of its connected networks",
+    "It sets the hello and dead intervals the router uses on all of its OSPF interfaces"
+   ],
+   "answer": 1,
+   "explanation": "The router ID is a 32-bit value (highest loopback, else highest interface IP, or manually set) that names the router in the OSPF database.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-075",
+   "q": "What is an OSPF neighbor adjacency in the FULL state?",
+   "choices": [
+    "The two routers have exchanged and synchronized their link-state databases completely",
+    "The two routers have only exchanged hello packets and learned each other's router IDs",
+    "The two routers have agreed on which of them will act as the designated router",
+    "The two routers have finished negotiating the area type between their interfaces"
+   ],
+   "answer": 0,
+   "explanation": "FULL means LSDB synchronization is complete; both routers have identical topology data for the area.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-076",
+   "q": "Why is OSPF area 0 significant in a multi-area design?",
+   "choices": [
+    "It is the only area where OSPF authentication between neighboring routers is permitted",
+    "It is reserved for external routes redistributed into OSPF from other routing protocols or statics",
+    "It is the backbone area, and all other areas must connect to it directly or via a virtual link",
+    "It is the default area assigned automatically to every OSPF interface at startup"
+   ],
+   "answer": 2,
+   "explanation": "OSPF requires a hub-and-spoke area design: inter-area traffic passes through backbone area 0.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-077",
+   "q": "What does the 'O' code at the start of a routing table entry indicate on a Cisco router?",
+   "choices": [
+    "The route was learned through OSPF",
+    "The route was learned through EIGRP",
+    "The route is a local host route",
+    "The route is a static default route"
+   ],
+   "answer": 0,
+   "explanation": "Routing table codes: C connected, L local, S static, O OSPF, D EIGRP, R RIP.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-078",
+   "q": "Which command configures a static default route to next hop 192.168.1.1 on a Cisco router?",
+   "choices": [
+    "ip route 0.0.0.0 0.0.0.0 192.168.1.1",
+    "ip route 192.168.1.1 255.255.255.255 0.0.0.0",
+    "default-network 192.168.1.1 0.0.0.0",
+    "ip default-gateway 192.168.1.1 0.0.0.0"
+   ],
+   "answer": 0,
+   "explanation": "A static default route is 'ip route 0.0.0.0 0.0.0.0 <next-hop>'; ip default-gateway is for switches without routing.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-080",
+   "q": "Which statement about link-state routing protocols is correct?",
+   "choices": [
+    "Each router builds a complete topology map of the area and runs SPF to compute the best paths",
+    "Each router knows only the routing tables of its directly connected neighbors and nothing more",
+    "Each router advertises its entire routing table to its neighbors at fixed 30-second intervals",
+    "Each router selects its paths based solely on the hop count reported by adjacent routers"
+   ],
+   "answer": 0,
+   "explanation": "Link-state routers share link-state advertisements, build identical LSDBs, and run Dijkstra's SPF independently.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-081",
+   "q": "An engineer enters 'network 192.168.10.0 0.0.0.255 area 0' under OSPF. What does the wildcard mask 0.0.0.255 match?",
+   "choices": [
+    "Only the single host address 192.168.10.1 configured on the router's interfaces",
+    "All interface addresses in the range 192.168.10.0 through 192.168.10.255 on the router",
+    "All interface addresses in the entire 192.168.0.0 through 192.168.255.255 address range",
+    "Only addresses whose first two octets equal 192.168 and whose third octet is exactly zero"
+   ],
+   "answer": 1,
+   "explanation": "Wildcard bits of 1 mean 'ignore': 0.0.0.255 matches any last octet, i.e. the whole 192.168.10.0/24 subnet.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-082",
+   "q": "What happens to a packet when no route in the routing table matches its destination and there is no default route?",
+   "choices": [
+    "The router floods the packet out of every interface except the one it arrived on",
+    "The router forwards the packet out of the interface with the highest available bandwidth on the device",
+    "The router forwards the packet to the interface with the highest available bandwidth",
+    "The router drops the packet and sends an ICMP destination unreachable message to the source"
+   ],
+   "answer": 3,
+   "explanation": "Without a match or gateway of last resort, the packet is dropped and the source gets an ICMP unreachable.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-083",
+   "q": "Which OSPF packet type is used to discover neighbors and maintain adjacencies?",
+   "choices": [
+    "Hello",
+    "Database Description",
+    "Link-State Request",
+    "Link-State Update"
+   ],
+   "answer": 0,
+   "explanation": "Hello packets discover neighbors, carry the dead/hello timers, and keep adjacencies alive.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-084",
+   "q": "Two OSPF routers on the same Ethernet segment fail to become adjacent. Which mismatch would cause this?",
+   "choices": [
+    "Different OSPF process IDs configured in the router OSPF configuration mode on each device",
+    "Different interface IP addresses in the same subnet, which is normal on a shared segment",
+    "Different hello and dead intervals configured on the interfaces connecting the two routers",
+    "Different router IDs, which is actually a requirement for OSPF adjacency formation"
+   ],
+   "answer": 2,
+   "explanation": "Hello/dead timers, area ID, authentication and network type must match; process IDs are locally significant.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.x"
+  },
+  {
+   "id": "cc-r-079",
+   "q": "A static route to 10.9.0.0/16 is configured with administrative distance 150, while OSPF (AD 110) learns the same prefix. When does the static route appear in the routing table?",
+   "choices": [
+    "Only when the OSPF route disappears, because the higher AD keeps the static route as a backup",
+    "Immediately alongside OSPF, because equal prefixes from two sources are always installed together",
+    "Never, because a static route with AD above 120 is rejected at configuration time by the parser",
+    "Only after a manual clear ip route command forces the router to reconsider every installed entry"
+   ],
+   "answer": 0,
+   "explanation": "This is a floating static route: its AD 150 is worse than OSPF's 110, so it stays out of the table until the OSPF route is lost.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 3.2"
   }
  ]
 }

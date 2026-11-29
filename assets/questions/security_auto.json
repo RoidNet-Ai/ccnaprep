@@ -786,6 +786,162 @@
    "answer": 3,
    "explanation": "It hides passwords from casual viewing, but type-7 is trivially reversible; 'enable secret' (MD5/scrypt) is the real control.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 5.3"
+  },
+  {
+   "id": "cc-a-058",
+   "q": "What does an access control entry of 'permit ip any any' do when applied to an interface?",
+   "choices": [
+    "It permits only the first packet of each new flow and dynamically denies all subsequent packets of it",
+    "It permits all IPv4 traffic and effectively disables filtering for every packet on that interface",
+    "It permits only the first packet of each flow and dynamically denies any subsequent packets",
+    "It permits all traffic but logs every matching packet to the local syslog buffer by default"
+   ],
+   "answer": 1,
+   "explanation": "'permit ip any any' matches all IP traffic; it is often used at the end of a list to override the implicit deny.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-059",
+   "q": "Where does Cisco best practice recommend placing an extended ACL?",
+   "choices": [
+    "As close to the traffic source as possible, so unwanted packets are dropped before wasting bandwidth",
+    "As close to the traffic destination as possible, so the packets are checked one final time",
+    "As close to the traffic destination as possible, so that the packets are checked one final time there",
+    "On the switch access ports of end hosts, because routers should not perform packet filtering"
+   ],
+   "answer": 0,
+   "explanation": "Extended ACLs match on many fields, so they are placed near the source; standard ACLs go near the destination.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-060",
+   "q": "What is the effect of the implicit rule at the end of every Cisco ACL?",
+   "choices": [
+    "All traffic not matched by an entry is denied, even though this deny is never shown in the list",
+    "All traffic not matched by an entry is permitted and counted in a hidden statistics counter on the box",
+    "All unmatched traffic is forwarded to the CPU for deeper inspection by the control plane",
+    "All unmatched traffic triggers an automatic shutdown of the interface for sixty seconds"
+   ],
+   "answer": 0,
+   "explanation": "Every ACL ends with an implicit deny any; a list with only denies blocks everything.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-061",
+   "q": "Which port security violation mode shuts the interface down and requires manual recovery or errdisable recovery?",
+   "choices": [
+    "protect",
+    "restrict",
+    "shutdown",
+    "recover"
+   ],
+   "answer": 2,
+   "explanation": "Shutdown is the default mode: the port goes err-disabled and the violation counter increments.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-062",
+   "q": "What does 'switchport port-security mac-address sticky' accomplish on an access port?",
+   "choices": [
+    "It dynamically learns the connected device's MAC address and saves it into the running configuration",
+    "It permanently disables MAC address learning on the port to protect against MAC table overflow",
+    "It permanently disables MAC address learning on the port to protect against MAC address table overflow",
+    "It encrypts the MAC address table on the switch so attackers cannot read the learned entries"
+   ],
+   "answer": 0,
+   "explanation": "Sticky learning records currently connected MAC addresses into the running config, surviving a reboot once saved.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-063",
+   "q": "Which protocol provides encrypted remote CLI access to network devices and should replace Telnet?",
+   "choices": [
+    "SSH",
+    "SNMPv1",
+    "HTTP",
+    "TFTP"
+   ],
+   "answer": 0,
+   "explanation": "SSH encrypts the management session; Telnet, HTTP and TFTP send credentials and data in clear text.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-064",
+   "q": "In the 802.1X framework, what is the role of the supplicant?",
+   "choices": [
+    "The end device, such as a PC or phone, that requests access to the network and provides credentials",
+    "The switch or wireless controller that relays authentication messages between the two other parties",
+    "The RADIUS server that validates the credentials against the identity store and returns a verdict",
+    "The DHCP server that assigns the IP address only after the authentication exchange completes"
+   ],
+   "answer": 0,
+   "explanation": "802.1X has three roles: supplicant (client), authenticator (switch/AP), and authentication server (RADIUS).",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-065",
+   "q": "What is the main security benefit of DHCP snooping on a switch?",
+   "choices": [
+    "It blocks DHCP server messages arriving on untrusted ports, preventing rogue DHCP servers from answering",
+    "It guarantees that every client always receives the identical IP address after each and every reboot of the switch",
+    "It guarantees that every client receives the same IP address after every reboot of the access switch",
+    "It replaces the need for DHCP relay agents when the server is located on a different IP subnet"
+   ],
+   "answer": 0,
+   "explanation": "DHCP snooping trusts only designated ports for server responses and builds the binding table used by other features.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-066",
+   "q": "Which feature uses the DHCP snooping binding table to prevent hosts from spoofing another host's IP address?",
+   "choices": [
+    "Dynamic ARP Inspection, which validates ARP replies against the bindings before forwarding them",
+    "IP Source Guard alone, with no dependency on any other security feature being configured first",
+    "PortFast, which moves the port to forwarding immediately so spoofed traffic has no time to start",
+    "Storm control, which rate-limits the broadcast traffic generated by the spoofing attack itself"
+   ],
+   "answer": 0,
+   "explanation": "DAI checks ARP messages against DHCP snooping bindings (and static entries) and drops invalid ones.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-067",
+   "q": "What does TACACS+ encrypt in a AAA session, compared with RADIUS?",
+   "choices": [
+    "Only the username field, while the password and the entire session body remain in clear text",
+    "The entire packet payload, whereas RADIUS encrypts only the password field of access requests",
+    "Nothing at all, because both protocols rely entirely on IPsec tunnels for transport security",
+    "Only the accounting records, while authentication and authorization messages stay unencrypted"
+   ],
+   "answer": 1,
+   "explanation": "TACACS+ encrypts the full body and separates authentication, authorization and accounting; RADIUS encrypts only the password.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-068",
+   "q": "Which wireless security standard should be preferred today, and why?",
+   "choices": [
+    "WEP, because its static keys are simple to distribute to a large number of corporate devices",
+    "WPA2 or WPA3 with AES, because WEP and TKIP have known cryptographic weaknesses",
+    "WPA with TKIP, because its per-packet key mixing makes it stronger than any AES-based option",
+    "Open authentication with MAC filtering, because hiding the SSID is sufficient protection"
+   ],
+   "answer": 1,
+   "explanation": "AES-based WPA2 (and WPA3 with SAE/PMF) are the current recommendations; WEP and TKIP are broken or deprecated.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
+  },
+  {
+   "id": "cc-a-069",
+   "q": "What is the purpose of the 'login local' command on the vty lines of a Cisco device?",
+   "choices": [
+    "It forces remote users to authenticate against a locally configured username and password database",
+    "It disables remote logins entirely and restricts all device management to the console port only ever",
+    "It sends all login attempts to an external syslog server for centralized auditing and review",
+    "It caches successful logins locally so users stay authenticated if the WAN link goes down"
+   ],
+   "answer": 0,
+   "explanation": "'login local' checks the local username database; without it, the line password alone is used.",
+   "source": "Cisco IOS documentation; CCNA 200-301 topic 5.x"
   }
  ]
 }
