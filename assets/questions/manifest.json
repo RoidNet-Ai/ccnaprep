@@ -1,0 +1,32 @@
+{
+  "categories": [
+    {
+      "id": "fundamentals",
+      "title": "Network Fundamentals",
+      "subtitle": "20% of the exam",
+      "icon": "hub",
+      "endorsement": false
+    },
+    {
+      "id": "subnetting",
+      "title": "Subnetting Trainer",
+      "subtitle": "IP addressing drills",
+      "icon": "calculate",
+      "endorsement": false
+    },
+    {
+      "id": "routing",
+      "title": "Routing & Switching",
+      "subtitle": "45% of the exam",
+      "icon": "alt_route",
+      "endorsement": false
+    },
+    {
+      "id": "security_auto",
+      "title": "Security & Automation",
+      "subtitle": "25% of the exam",
+      "icon": "shield",
+      "endorsement": false
+    }
+  ]
+}

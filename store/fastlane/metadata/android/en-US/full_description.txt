@@ -1,0 +1,26 @@
+🌐 CCNA 200-301 Exam Prep 2027 - practice tests plus a subnetting trainer
+
+Preparing for the Cisco CCNA 200-301 exam? This app is an offline practice companion with original questions aligned to the official exam topics: network fundamentals, network access, IP connectivity, IP services, security fundamentals, and automation and programmability - plus a dedicated subnetting trainer that walks you through the steps.
+
+✅ Network fundamentals: OSI/TCP-IP models, cabling, topologies, IPv4/IPv6 addressing
+✅ Subnetting trainer: CIDR, VLSM, host counts and network math with step explanations
+✅ Routing and switching: VLANs, STP, OSPF, first-hop redundancy, wireless basics
+✅ Security and automation: ACLs, port security, AAA, REST APIs, JSON, controller-based networking
+✅ CLI command drills: know which Cisco IOS command shows or configures what
+✅ Timed mock exams with a study passing bar
+
+📚 Study by topic
+
+Practice one topic at a time, drill weak areas, or mix everything into a marathon session. Explanations reference the exam topic areas so you always know why an answer is right.
+
+⏱️ Real exam pacing
+
+Timed mocks hide answers until the end and follow the real exam's pace of 120 minutes for about 100 questions. Exam history shows your readiness trend over time.
+
+🎯 Smarter prep
+
+Missed questions return until you answer them correctly twice. Bookmark hard questions, search any protocol or command, and set a daily goal with reminders. Progress stats show how ready you are for exam day.
+
+🔒 Private by design: your progress stays on your device. No account needed.
+
+This is an independent study app. It is not affiliated with, sponsored by, or endorsed by Cisco Systems, Inc. Cisco and CCNA are trademarks of Cisco Systems, Inc. or its affiliates. Questions are original practice material aligned to the public exam topics, not real exam questions.
