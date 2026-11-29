@@ -1472,6 +1472,356 @@
    "answer": 0,
    "explanation": "Administrative distance ranks the trustworthiness of route sources competing for the same prefix.",
    "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-r-110",
+   "q": "A router learns two OSPF paths to 10.5.0.0/24 with identical cost. What does it do by default?",
+   "choices": [
+    "Picks the lowest next-hop IP and uses only it",
+    "Installs both and load-balances flows across them (ECMP)",
+    "Queues the second path until the first fails",
+    "Chooses the path learned last"
+   ],
+   "answer": 1,
+   "explanation": "Equal-cost multi-path installs all same-cost routes (up to the maximum-paths limit) and balances flows across them. Unequal-cost balancing is not an OSPF feature on Cisco IOS.",
+   "source": "Cisco CCNA 200-301 exam topics (3.3 routing: ECMP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-111",
+   "q": "PortFast is enabled on user ports to skip STP listening/learning. What companion feature shuts the port down if a switch is plugged in and BPDUs arrive?",
+   "choices": [
+    "Root Guard",
+    "BPDU Guard",
+    "Loop Guard",
+    "UDLD"
+   ],
+   "answer": 1,
+   "explanation": "BPDU Guard err-disables a PortFast port the moment a BPDU appears, since user ports should never receive them. Root Guard instead protects port roles on designated ports toward other switches.",
+   "source": "Cisco CCNA 200-301 exam topics (2.1 STP protection: BPDU Guard)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-112",
+   "q": "In Rapid PVST+, what is an alternate port?",
+   "choices": [
+    "A port forwarding on behalf of the root bridge",
+    "A backup path to the root bridge, ready to take over if the root port fails",
+    "A port disabled by an administrator",
+    "The port that forwards BPDUs toward downstream switches"
+   ],
+   "answer": 1,
+   "explanation": "RSTP names the blocked root-port replacement the alternate port; because it already knows the backup path, failover happens in about a second instead of 802.1D's 30-50 seconds.",
+   "source": "Cisco CCNA 200-301 exam topics (2.1 RSTP port roles)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-113",
+   "q": "How much does an 802.1Q tag add to an Ethernet frame, and what 12-bit field does it contain?",
+   "choices": [
+    "2 bytes; the priority code point",
+    "4 bytes; the VLAN ID",
+    "6 bytes; the source MAC",
+    "8 bytes; the EtherType"
+   ],
+   "answer": 1,
+   "explanation": "802.1Q inserts a 4-byte tag between source MAC and EtherType: 16-bit TPID (0x8100), 3-bit priority, 1-bit DEI and the 12-bit VLAN ID supporting 4094 usable VLANs.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3 802.1Q tagging)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-114",
+   "q": "On a Layer 3 switch, how do you make a physical port behave like a router port with its own IP address?",
+   "choices": [
+    "Assign it to VLAN 1",
+    "Enable trunking on it",
+    "Issue 'no switchport', then configure the IP address",
+    "Create an SVI with the same number"
+   ],
+   "answer": 2,
+   "explanation": "no switchport converts the interface from a Layer 2 switchport to a routed port that takes an IP address and participates in routing, useful for point-to-point links between switches.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3/3.0 Layer 3 switching: routed ports)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-115",
+   "q": "A Layer 3 switch has SVIs up but will not route between VLANs until which global command is entered?",
+   "choices": [
+    "routing enable",
+    "ip routing",
+    "switchport mode routed",
+    "ip cef global"
+   ],
+   "answer": 1,
+   "explanation": "Many Catalyst Layer 3 switches route only after 'ip routing' is enabled globally; without it SVIs exist but no inter-VLAN forwarding occurs. This is the classic gotcha on new deployments.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3 Layer 3 switching: ip routing)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-116",
+   "q": "Which command shows which switch ports are trunking, their mode, encapsulation and allowed VLANs?",
+   "choices": [
+    "show vlan brief",
+    "show interfaces trunk",
+    "show spanning-tree active",
+    "show mac address-table dynamic"
+   ],
+   "answer": 1,
+   "explanation": "show interfaces trunk lists trunking ports with mode, encapsulation, status, native VLAN and allowed/active VLANs. show vlan brief shows access assignments but not trunk negotiation state.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3 verification: show interfaces trunk)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-117",
+   "q": "After the root bridge is elected, how does a non-root switch choose its root port when two paths tie on cost?",
+   "choices": [
+    "Highest sender bridge ID, then highest port ID",
+    "Lowest sender bridge ID, then lowest sender port ID",
+    "The port with the most learned MAC addresses",
+    "Random selection per VLAN"
+   ],
+   "answer": 1,
+   "explanation": "STP tiebreakers in order: lowest root path cost, then lowest upstream bridge ID, then lowest upstream port priority, then lowest port ID. Always lowest wins in spanning tree.",
+   "source": "Cisco CCNA 200-301 exam topics (2.1 STP tiebreakers)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-118",
+   "q": "An access port melts down when a misconfigured device floods broadcasts that consume all bandwidth. Which feature caps broadcast/multicast traffic per port?",
+   "choices": [
+    "Port security",
+    "Storm control",
+    "DHCP snooping",
+    "BPDU filtering"
+   ],
+   "answer": 1,
+   "explanation": "Storm control thresholds broadcast, multicast or unknown-unicast traffic per interface and can err-disable or trap when exceeded, containing layer-2 storms at the edge.",
+   "source": "Cisco CCNA 200-301 exam topics (2.2 storm control)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-119",
+   "q": "An IDS needs a copy of all traffic passing through a core switch port for analysis. Which switch feature provides it?",
+   "choices": [
+    "NetFlow only",
+    "SPAN (port mirroring)",
+    "A serial tap only",
+    "SNMP traps"
+   ],
+   "answer": 1,
+   "explanation": "SPAN mirrors selected source port or VLAN traffic to a destination port where the analyzer sits. NetFlow exports flow metadata, useful but not full packets for deep inspection.",
+   "source": "Cisco CCNA 200-301 exam topics (2.2 SPAN)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-120",
+   "q": "How does traffic policing differ from traffic shaping on a WAN edge?",
+   "choices": [
+    "Policing queues excess traffic; shaping drops it",
+    "Policing drops or remarks excess traffic immediately; shaping buffers bursts to smooth the rate",
+    "They are two names for the same mechanism",
+    "Shaping works only on switches"
+   ],
+   "answer": 1,
+   "explanation": "A policer enforces the rate in real time by dropping or remarking out-of-profile packets; a shaper queues excess and releases it at the contracted rate, trading delay for fewer drops.",
+   "source": "Cisco CCNA 200-301 exam topics (4.7 QoS: policing vs shaping)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-121",
+   "q": "An HSRP router with higher priority is added to a group but does not become active. What is missing?",
+   "choices": [
+    "A lower standby timer",
+    "The 'standby preempt' command",
+    "A virtual MAC assignment",
+    "An HSRP password"
+   ],
+   "answer": 1,
+   "explanation": "By default HSRP does not preempt: the current active router keeps the role until it fails. Preemption lets a higher-priority router reclaim active status when it comes online.",
+   "source": "Cisco CCNA 200-301 exam topics (3.5 HSRP preemption)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-122",
+   "q": "In an HSRP group, how many routers hold the active role at one time, and what does the standby do?",
+   "choices": [
+    "Two active, sharing traffic; the rest idle",
+    "One active answering the virtual IP/MAC; the standby listens for hellos and takes over on failure",
+    "All routers active with weighted shares",
+    "One active; standby disabled until reloaded"
+   ],
+   "answer": 1,
+   "explanation": "HSRP elects one active and one standby per group; the standby tracks hello messages and assumes the virtual IP/MAC if the active goes silent. GLBP, by contrast, load-balances across routers.",
+   "source": "Cisco CCNA 200-301 exam topics (3.5 HSRP operation)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-123",
+   "q": "Which command creates an IPv6 static route to 2001:db8:10::/64 via next-hop 2001:db8::1?",
+   "choices": [
+    "ip route 2001:db8:10::/64 2001:db8::1",
+    "ipv6 route 2001:db8:10::/64 2001:db8::1",
+    "route ipv6 2001:db8:10::/64 next-hop 2001:db8::1",
+    "ipv6 static 2001:db8:10::/64 via 2001:db8::1"
+   ],
+   "answer": 1,
+   "explanation": "IPv6 static routes use the global 'ipv6 route <prefix>/<len> <next-hop>' form after 'ipv6 unicast-routing' is enabled. The ip route syntax belongs to IPv4.",
+   "source": "Cisco CCNA 200-301 exam topics (3.2 IPv6 static routing)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-124",
+   "q": "What is the IPv6 equivalent of the 0.0.0.0/0 default route?",
+   "choices": [
+    "ff02::1/128",
+    "::1/128",
+    "fe80::/10",
+    "::/0"
+   ],
+   "answer": 3,
+   "explanation": "::/0 is the all-zero unspecified prefix matching everything, the IPv6 default route. ::1 is the loopback and fe80::/10 the link-local range.",
+   "source": "Cisco CCNA 200-301 exam topics (3.2 IPv6 default route)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-125",
+   "q": "On a router-on-a-stick, which subinterface command binds Gi0/0.20 to VLAN 20?",
+   "choices": [
+    "vlan 20 allowed",
+    "switchport access vlan 20",
+    "encapsulation dot1Q 20",
+    "trunk native 20"
+   ],
+   "answer": 2,
+   "explanation": "Router subinterfaces bind to a VLAN with 'encapsulation dot1Q <vlan-id>' before the IP address is set. Switchport commands apply to switch ports, not routed subinterfaces.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3 router-on-a-stick configuration)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-126",
+   "q": "Two Cisco ports are both set to 'dynamic desirable'. What link do they form?",
+   "choices": [
+    "No link; both wait passively",
+    "An access link in VLAN 1",
+    "A trunk link",
+    "An err-disabled pair"
+   ],
+   "answer": 2,
+   "explanation": "Dynamic desirable actively tries to trunk, so two such ports negotiate a trunk. Dynamic auto is passive: auto+auto stays access, which is why nonegotiate or hard-set modes are preferred for determinism.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3 DTP modes)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-127",
+   "q": "Why do engineers raise OSPF's auto-cost reference bandwidth above the default 100 Mb/s?",
+   "choices": [
+    "To make OSPF converge faster",
+    "So FastEthernet, gigabit and 10-gig links get distinct costs instead of all costing 1",
+    "To increase the hello rate",
+    "To allow more than 50 routers per area"
+   ],
+   "answer": 1,
+   "explanation": "Cost = reference bandwidth / interface bandwidth; with a 100 Mb/s reference, everything 100 Mb/s or faster costs 1 and paths cannot be distinguished. Raising the reference restores granularity.",
+   "source": "Cisco CCNA 200-301 exam topics (3.4 OSPF cost: reference bandwidth)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-128",
+   "q": "OSPF installs multiple equal-cost routes, but can it share traffic across paths whose costs differ?",
+   "choices": [
+    "Yes, with the variance command",
+    "Yes, by lowering the hello interval",
+    "No; OSPF load-balances only across equal-cost paths",
+    "Yes, with redistribution"
+   ],
+   "answer": 2,
+   "explanation": "OSPF's Dijkstra metric admits only equal-cost multi-path. The variance command for unequal-cost balancing exists in EIGRP, not OSPF, and redistribution does not change per-path cost rules.",
+   "source": "Cisco CCNA 200-301 exam topics (3.4 OSPF path selection)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-129",
+   "q": "In 802.11 roaming, which entity decides when to move from one AP to another?",
+   "choices": [
+    "The wireless LAN controller",
+    "The old access point",
+    "The client device, using its own signal thresholds",
+    "The RADIUS server"
+   ],
+   "answer": 2,
+   "explanation": "Roaming is a client decision based on its measurements of signal quality; the infrastructure (and 802.11k/v/r where deployed) can only influence and speed up the handoff.",
+   "source": "Cisco CCNA 200-301 exam topics (2.6 wireless roaming)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-130",
+   "q": "What does WPA3-Personal replace WPA2's PSK exchange with, and why does that matter?",
+   "choices": [
+    "A four-way handshake, for speed",
+    "SAE (Dragonfly), giving offline-guessing resistance and forward secrecy",
+    "WEP RC4, for compatibility",
+    "A captive portal redirect"
+   ],
+   "answer": 1,
+   "explanation": "Simultaneous Authentication of Equals resists offline dictionary attacks against captured handshakes and provides forward secrecy, fixing WPA2-PSK's main weakness with captured four-way handshakes.",
+   "source": "Cisco CCNA 200-301 exam topics (2.6 WPA3: SAE)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-131",
+   "q": "A port-security violation err-disabled an interface. Which pair re-enables it automatically after a timeout?",
+   "choices": [
+    "'errdisable recovery cause psecure-violation' plus 'errdisable recovery interval'",
+    "'spanning-tree portfast auto' plus 'spanning-tree bpdufilter enable'",
+    "'switchport recovery auto' plus 'switchport recovery timer'",
+    "'no shutdown' alone, permanently"
+   ],
+   "answer": 0,
+   "explanation": "errdisable recovery lets the switch bring the port back after the interval without manual shut/no shut; the cause keyword selects which violations qualify. A manual no shutdown alone does not survive the next violation.",
+   "source": "Cisco CCNA 200-301 exam topics (2.2 port security recovery)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-132",
+   "q": "In 'show spanning-tree vlan 10', what is the difference between the Root ID and Bridge ID blocks?",
+   "choices": [
+    "Root ID names the VLAN; Bridge ID names the port",
+    "Root ID identifies the elected root switch; Bridge ID is this switch's own priority/MAC identity",
+    "They are identical on every switch",
+    "Bridge ID applies only to RSTP"
+   ],
+   "answer": 1,
+   "explanation": "The output shows both: Root ID (priority + MAC of the current root) and the local Bridge ID. Comparing them tells you instantly whether this switch IS the root and how the election landed.",
+   "source": "Cisco CCNA 200-301 exam topics (2.1 verifying STP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-133",
+   "q": "Which queuing scheme gives voice an absolute priority lane while other classes share the rest with weighted fairness?",
+   "choices": [
+    "FIFO",
+    "Weighted fair queuing only",
+    "Low-latency queuing (LLQ)",
+    "First-in last-out"
+   ],
+   "answer": 2,
+   "explanation": "LLQ combines a strict-priority queue for delay-sensitive voice with class-based weighted fair queuing for everything else. Plain FIFO cannot distinguish traffic classes at all.",
+   "source": "Cisco CCNA 200-301 exam topics (4.7 QoS: LLQ)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-r-134",
+   "q": "Which OSPF authentication option actually hashes the exchange instead of sending a readable password?",
+   "choices": [
+    "Null authentication",
+    "Clear-text (type 1)",
+    "MD5/SHA cryptographic authentication",
+    "RADIUS authentication"
+   ],
+   "answer": 2,
+   "explanation": "OSPF cryptographic authentication (MD5 in the classic CLI, SHA in newer) hashes routing updates with a key. Clear-text type 1 exposes the password to anyone sniffing the segment.",
+   "source": "Cisco CCNA 200-301 exam topics (3.4 OSPF authentication)",
+   "sh": "ok"
   }
  ]
 }

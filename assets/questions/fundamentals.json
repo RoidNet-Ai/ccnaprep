@@ -571,7 +571,7 @@
     "120"
    ],
    "answer": 2,
-   "explanation": "OSPF AD is 110; EIGRP internal is 90, RIP 120, static 1.",
+   "explanation": "OSPF's administrative distance is 110 on Cisco routers. Remember the ladder: connected 0, static 1, eBGP 20, EIGRP internal 90, OSPF 110, RIP 120; lower wins when two protocols offer the same prefix.",
    "source": "Cisco documentation; CCNA 200-301 topic 3.0 (IP connectivity)",
    "sh": "ok"
   },
@@ -1280,6 +1280,356 @@
    "answer": 0,
    "explanation": "Hierarchical roles make networks scalable, predictable, and fault-contained as they grow.",
    "source": "Cisco CCNA 200-301 exam topics; Cisco documentation"
+  },
+  {
+   "id": "cc-f-096",
+   "q": "How does store-and-forward switching differ from cut-through switching?",
+   "choices": [
+    "It forwards after the first 64 bytes",
+    "It reads the whole frame and checks the FCS before forwarding, adding latency but dropping damaged frames",
+    "It forwards frames without ever learning MAC addresses",
+    "It works only on Layer 3 switches"
+   ],
+   "answer": 1,
+   "explanation": "Store-and-forward buffers the entire frame, verifies the frame check sequence, then forwards. Cut-through starts forwarding after the destination MAC, trading error checking for the lowest latency.",
+   "source": "Cisco CCNA 200-301 exam topics (1.1 switching: forwarding methods)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-097",
+   "q": "How does traceroute discover each hop on a path?",
+   "choices": [
+    "It queries each router's CDP table directly",
+    "It pings the destination with increasing packet sizes",
+    "It sends probes with increasing TTL values and reads the ICMP time-exceeded replies",
+    "It follows the reverse DNS tree from the destination"
+   ],
+   "answer": 2,
+   "explanation": "Each probe round raises the TTL by one; when a hop decrements TTL to zero it returns an ICMP time-exceeded message, revealing that hop's address. The last hop answers normally.",
+   "source": "Cisco CCNA 200-301 exam topics (1.10 ICMP: traceroute)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-098",
+   "q": "A company wants IPv6 on its LAN while keeping its IPv4 servers reachable during a long migration. Which transition approach fits?",
+   "choices": [
+    "Static NAT mapping every host",
+    "Dual stack on hosts and routers",
+    "Replacing DNS with a translation layer",
+    "6to4 tunnels between every pair of hosts"
+   ],
+   "answer": 1,
+   "explanation": "Dual stack runs IPv4 and IPv6 side by side, so each application uses whichever protocol the destination supports. It is the simplest coexistence strategy where infrastructure supports both.",
+   "source": "Cisco CCNA 200-301 exam topics (1.8 IPv6 transition: dual stack)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-099",
+   "q": "Which field did IPv6 REMOVE from the header compared to IPv4, and why?",
+   "choices": [
+    "The hop limit, because loops are impossible in IPv6",
+    "The source address, because NAT handles it",
+    "The payload length, because jumbograms are default",
+    "The header checksum, because link-layer FCS and transport checks already catch errors"
+   ],
+   "answer": 3,
+   "explanation": "IPv6 dropped the per-hop header checksum (and thus the need to recompute it at every router), relying on Ethernet's FCS and UDP/TCP checksums. This speeds forwarding.",
+   "source": "Cisco CCNA 200-301 exam topics (1.8 IPv6 header simplification)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-100",
+   "q": "Which protocol family replaces IPv4's ARP for IPv6 neighbor discovery?",
+   "choices": [
+    "ICMPv6 neighbor solicitation and advertisement",
+    "DHCPv6",
+    "A modified ARP with 128-bit fields",
+    "DNS-SD"
+   ],
+   "answer": 0,
+   "explanation": "ICMPv6 Neighbor Discovery (NS/NA plus router solicitation/advertisement) resolves neighbors' link-layer addresses and finds routers. IPv6 has no broadcast, so these use solicited-node multicast.",
+   "source": "Cisco CCNA 200-301 exam topics (1.8 IPv6: NDP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-101",
+   "q": "Which IPv6 prefix is the rough equivalent of IPv4's RFC 1918 private ranges?",
+   "choices": [
+    "2000::/3",
+    "fe80::/10",
+    "ff00::/8",
+    "fc00::/7"
+   ],
+   "answer": 3,
+   "explanation": "Unique-local addresses (fc00::/7, usually fd00::/8 in practice) are private, non-routable on the internet. fe80::/10 is link-local, 2000::/3 is global unicast and ff00::/8 is multicast.",
+   "source": "Cisco CCNA 200-301 exam topics (1.8 IPv6 unique-local)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-102",
+   "q": "An IPv6 host resolving a neighbor's MAC sends its neighbor solicitation to which kind of address?",
+   "choices": [
+    "The all-nodes multicast address ff02::1",
+    "The link-local broadcast address",
+    "The solicited-node multicast address derived from the target's last 24 bits",
+    "The anycast gateway address"
+   ],
+   "answer": 2,
+   "explanation": "Solicited-node multicast (ff02::1:ffXX:XXXX plus the target's last 24 bits) reaches almost certainly only the target, replacing IPv4's noisy broadcast ARP.",
+   "source": "Cisco CCNA 200-301 exam topics (1.8 IPv6: solicited-node multicast)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-103",
+   "q": "In a Cisco WLAN deployment, a lightweight access point forwards client traffic but gets its configuration from a central WLC. What is this architecture called?",
+   "choices": [
+    "Autonomous AP mode",
+    "Split-MAC architecture",
+    "A mesh backhaul design",
+    "Direct-connect roaming"
+   ],
+   "answer": 1,
+   "explanation": "Split-MAC divides 802.11 duties: the AP handles real-time radio work while the wireless LAN controller handles management, roaming decisions and policy, all tunneled over CAPWAP.",
+   "source": "Cisco CCNA 200-301 exam topics (1.11 wireless: WLC, split-MAC)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-104",
+   "q": "Which protocol carries control and data between lightweight APs and their wireless LAN controller?",
+   "choices": [
+    "CAPWAP",
+    "GRE",
+    "VXLAN",
+    "LACP"
+   ],
+   "answer": 0,
+   "explanation": "CAPWAP (UDP 5246/5247) tunnels AP-to-WLC control and optionally client data. VXLAN is a data-center overlay, GRE a generic tunnel and LACP a link-aggregation protocol.",
+   "source": "Cisco CCNA 200-301 exam topics (1.11 wireless: CAPWAP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-105",
+   "q": "What does MIMO give 802.11n and later wireless?",
+   "choices": [
+    "Multiple spatial streams via several antennas, raising throughput and reliability",
+    "Automatic channel bonding to 160 MHz",
+    "Encryption across multiple SSIDs",
+    "The ability to bridge two wired LANs"
+   ],
+   "answer": 0,
+   "explanation": "Multiple-input multiple-output uses multiple radios and antennas to send parallel spatial streams and exploit multipath instead of suffering from it, boosting both speed and range.",
+   "source": "Cisco CCNA 200-301 exam topics (1.11 wireless: MIMO)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-106",
+   "q": "Why do data centers favor spine-leaf over classic three-tier designs?",
+   "choices": [
+    "It removes the need for IP addressing",
+    "Every leaf is one hop from every other leaf, giving predictable latency and east-west scale-out",
+    "It eliminates all redundant links",
+    "Spine switches are cheaper than hubs"
+   ],
+   "answer": 1,
+   "explanation": "In spine-leaf, each leaf connects to every spine, so server-to-server (east-west) traffic crosses a constant two hops. Three-tier designs optimize north-south traffic and scale poorly sideways.",
+   "source": "Cisco CCNA 200-301 exam topics (1.2 architectures: spine-leaf)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-107",
+   "q": "A multi-vendor network needs a standard way for switches and routers to advertise identity, port and capabilities to neighbors. Which protocol fits?",
+   "choices": [
+    "CDP",
+    "LLDP",
+    "SNMP",
+    "NTP"
+   ],
+   "answer": 1,
+   "explanation": "LLDP is the vendor-neutral IEEE 802.1AB neighbor-discovery standard; CDP is its Cisco-proprietary counterpart. SNMP polls management data but is not an automatic neighbor advertisement protocol.",
+   "source": "Cisco CCNA 200-301 exam topics (2.4 LLDP vs CDP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-108",
+   "q": "Which information does 'show version' on Cisco IOS display that is most useful when opening a TAC case?",
+   "choices": [
+    "The ARP cache contents",
+    "Interface error counters",
+    "The IOS image version, hardware platform, uptime and configuration register",
+    "The full running configuration"
+   ],
+   "answer": 2,
+   "explanation": "show version reports the software image, hardware, memory, uptime, reload reason and the configuration register (which controls boot behavior such as password-recovery mode 0x2142).",
+   "source": "Cisco CCNA 200-301 exam topics (1.9 IOS management: show version)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-109",
+   "q": "Why do IP telephony deployments put phones into a separate voice VLAN on access ports?",
+   "choices": [
+    "Phones cannot share a switch port with PCs",
+    "It lets QoS trust and prioritize voice traffic while keeping data in its own VLAN",
+    "Voice requires a dedicated physical switch",
+    "It halves PoE consumption"
+   ],
+   "answer": 1,
+   "explanation": "An access port can carry a data VLAN plus a voice VLAN; tagging voice separately lets the switch apply QoS and security policy to real-time traffic while the PC stays in the data VLAN.",
+   "source": "Cisco CCNA 200-301 exam topics (2.3 voice VLAN, QoS trust boundary)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-110",
+   "q": "Which negotiation protocol forms an EtherChannel using standards-based IEEE 802.3ad exchanges?",
+   "choices": [
+    "PAgP",
+    "LACP",
+    "DTP",
+    "VTP"
+   ],
+   "answer": 1,
+   "explanation": "LACP is the IEEE 802.3ad standard for negotiating link aggregation between any vendors; PAgP is Cisco-proprietary. DTP negotiates trunks and VTP propagates VLANs, not bundles.",
+   "source": "Cisco CCNA 200-301 exam topics (2.4 EtherChannel: LACP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-111",
+   "q": "Two routers run HSRP for VLAN 10. What do hosts use as their default gateway?",
+   "choices": [
+    "The physical IP of the priority-200 router",
+    "A shared virtual IP (and virtual MAC) that the active router answers for",
+    "The broadcast address of VLAN 10",
+    "Each host picks one router at random"
+   ],
+   "answer": 1,
+   "explanation": "First-hop redundancy protocols give hosts a single virtual gateway address; the active router owns it and a standby takes over after hold timers expire, so hosts never reconfigure.",
+   "source": "Cisco CCNA 200-301 exam topics (3.5 FHRP: HSRP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-112",
+   "q": "An ISP keeps two customers' overlapping 10.0.0.0/8 networks fully separated on one router. Which feature enables this?",
+   "choices": [
+    "VRF (virtual routing and forwarding)",
+    "NAT overload",
+    "Secondary IP addresses",
+    "Route summarization"
+   ],
+   "answer": 0,
+   "explanation": "VRFs give each customer an independent routing and forwarding table on shared hardware, so identical prefixes coexist without leaking. NAT only rewrites addresses; it does not isolate routing tables.",
+   "source": "Cisco CCNA 200-301 exam topics (1.3 virtualization: VRF)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-113",
+   "q": "What is the key architectural difference between a container and a virtual machine?",
+   "choices": [
+    "Containers share the host OS kernel; VMs each run a full guest OS on a hypervisor",
+    "Containers cannot hold state; VMs always can",
+    "VMs boot in milliseconds; containers take minutes",
+    "Containers require a type-1 hypervisor"
+   ],
+   "answer": 0,
+   "explanation": "Containers package an app with its libraries but share the host kernel, making them lighter and faster to start than VMs, which virtualize hardware and boot a complete OS each.",
+   "source": "Cisco CCNA 200-301 exam topics (1.3 virtualization: containers vs VMs)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-114",
+   "q": "What must happen BEFORE QoS queuing can prioritize voice packets on a congested link?",
+   "choices": [
+    "Packets must be classified and marked so the scheduler knows which is voice",
+    "The link must be upgraded to fiber",
+    "All traffic must be encrypted",
+    "RTP must be replaced by SIP"
+   ],
+   "answer": 0,
+   "explanation": "QoS works in stages: identify and mark traffic classes (e.g. DSCP EF for voice), then policing/queuing act on those marks. Without classification the scheduler cannot distinguish flows.",
+   "source": "Cisco CCNA 200-301 exam topics (4.7 QoS: classification and marking)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-115",
+   "q": "On Cisco syslog severity levels, which is correct?",
+   "choices": [
+    "Level 0 emergencies are the most severe; level 7 debugging is the least",
+    "Level 7 emergencies are the most severe; level 0 debugging is the least",
+    "Severity numbers are vendor-random",
+    "Level 3 is always fatal"
+   ],
+   "answer": 0,
+   "explanation": "Syslog severities run 0 (emergency, system unusable) down to 7 (debugging detail). 'Every awesome Cisco engineer will need icecream daily' is the classic 0-7 mnemonic.",
+   "source": "Cisco CCNA 200-301 exam topics (4.5 syslog severity levels)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-116",
+   "q": "Why do administrators point every network device at a reliable NTP source?",
+   "choices": [
+    "NTP speeds up spanning-tree convergence",
+    "Accurate, synchronized clocks make log timestamps and Kerberos-style time checks comparable across devices",
+    "NTP encrypts management sessions",
+    "DNS resolution requires NTP"
+   ],
+   "answer": 1,
+   "explanation": "Correlating events across devices during an incident is impossible if each clock drifts differently. NTP aligns device clocks so SIEM timelines and protocol time windows hold.",
+   "source": "Cisco CCNA 200-301 exam topics (4.5 NTP purpose)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-117",
+   "q": "Which PoE standard delivers up to about 90 W at the source for devices like PTZ cameras and LED lighting?",
+   "choices": [
+    "802.3af",
+    "802.3at",
+    "802.3bt",
+    "802.11ax"
+   ],
+   "answer": 2,
+   "explanation": "802.3bt (PoE++/4PPoE) uses all four pairs to deliver roughly 90 W at the PSE (71 W at the device). af supplies about 15 W and at about 30 W.",
+   "source": "Cisco CCNA 200-301 exam topics (1.1 PoE standards)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-118",
+   "q": "What happens to a learned entry in a switch's MAC address table by default after five minutes of silence from that host?",
+   "choices": [
+    "It is flushed immediately to ARP",
+    "It ages out and the switch floods the next frame for that MAC",
+    "It is promoted to a static entry",
+    "It triggers a topology change notification"
+   ],
+   "answer": 1,
+   "explanation": "Dynamic MAC entries age out (default 300 seconds on Cisco switches); after aging, a frame to that MAC is flooded to relearn the port. Static entries never age.",
+   "source": "Cisco CCNA 200-301 exam topics (1.1 MAC learning and aging)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-119",
+   "q": "What does TCP slow start do when a new connection begins?",
+   "choices": [
+    "It delays the SYN by one RTT to test latency",
+    "It starts with a small congestion window and grows it exponentially as ACKs arrive",
+    "It halves the window every second",
+    "It limits the receiver to one segment per RTT permanently"
+   ],
+   "answer": 1,
+   "explanation": "Slow start probes capacity: the congestion window doubles each round-trip until loss or the ssthresh value, preventing a new flow from instantly swamping the path.",
+   "source": "Cisco CCNA 200-301 exam topics (1.4 TCP congestion control)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-f-120",
+   "q": "Hosts behind a VPN gateway see fragmentation on large packets. Which two values are usually tuned to fix this, and on which layers?",
+   "choices": [
+    "TTL and window size, layers 3 and 4",
+    "MTU at layer 3 and TCP MSS at layer 4",
+    "CRC and preamble, layer 2",
+    "VLAN ID and COS, layer 2"
+   ],
+   "answer": 1,
+   "explanation": "Tunnel headers shrink the usable packet size: lowering the interface MTU (or clamping TCP MSS so segments fit) stops mid-path fragmentation and the silent blackholing of 'don't fragment' traffic.",
+   "source": "Cisco CCNA 200-301 exam topics (1.1 MTU and MSS)",
+   "sh": "ok"
   }
  ]
 }

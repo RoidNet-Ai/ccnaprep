@@ -1267,6 +1267,356 @@
    "answer": 0,
    "explanation": "Intent-based systems take the declared business intent, render it to device state, and keep checking the network still matches.",
    "source": "Cisco CCNA 200-301 exam topics; Cisco DNA documentation"
+  },
+  {
+   "id": "cc-a-096",
+   "q": "Which ACL number ranges identify standard and extended IPv4 ACLs respectively?",
+   "choices": [
+    "1-99 and 100-199",
+    "100-199 and 1-99",
+    "1000-1099 and 1100-1199",
+    "Both share 1-199"
+   ],
+   "answer": 0,
+   "explanation": "Classic numbered ACLs use 1-99 for standard (source-only) and 100-199 for extended (source, destination, protocol, ports). Named ACLs avoid the number-space question entirely.",
+   "source": "Cisco CCNA 200-301 exam topics (5.3 ACL numbering)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-097",
+   "q": "Why might an engineer prefer a named ACL over a numbered one?",
+   "choices": [
+    "Named ACLs process packets faster",
+    "Named ACLs are self-documenting and let you delete individual lines without retyping the list",
+    "Numbered ACLs cannot filter TCP",
+    "Named ACLs bypass the implicit deny"
+   ],
+   "answer": 1,
+   "explanation": "Named ACLs carry a descriptive name and support sequence numbers, so single entries can be removed or inserted. The implicit deny-all still applies at the end.",
+   "source": "Cisco CCNA 200-301 exam topics (5.3 named ACLs)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-098",
+   "q": "An extended ACL is applied 'in' on Gi0/1. When does IOS evaluate packets against it?",
+   "choices": [
+    "As packets leave Gi0/1 toward the destination",
+    "As packets arrive on Gi0/1, before the routing decision",
+    "Only for locally generated pings",
+    "After NAT translation always"
+   ],
+   "answer": 1,
+   "explanation": "The 'in' direction filters packets as they enter the interface, before routing and before they consume the router's forwarding resources; 'out' filters after the routing decision toward egress.",
+   "source": "Cisco CCNA 200-301 exam topics (5.3 ACL direction)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-099",
+   "q": "A basic packet filter permits return traffic only if its ACK bit is set, but a stateful firewall tracks full connections. What more does stateful inspection know?",
+   "choices": [
+    "Only the destination port",
+    "Each flow's state, so unsolicited packets not belonging to an established session are dropped",
+    "The application payload contents",
+    "The physical port each flow entered"
+   ],
+   "answer": 1,
+   "explanation": "Stateful inspection keeps a connection table: return traffic is matched to an initiated session, while spoofed ACK scans and out-of-state packets are dropped. Stateless filters only see per-packet headers.",
+   "source": "Cisco CCNA 200-301 exam topics (5.4 firewall types)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-100",
+   "q": "Which capability set separates a next-generation firewall (NGFW) from a classic stateful firewall?",
+   "choices": [
+    "NAT and DHCP services",
+    "Application visibility, integrated IPS, and user/identity-based policy",
+    "Support for IPv6 routing",
+    "Basic port and protocol filtering"
+   ],
+   "answer": 1,
+   "explanation": "An NGFW identifies applications regardless of port, ties policy to user identity and embeds IPS/URL/malware inspection. Classic stateful firewalls decide on addresses, ports and connection state only.",
+   "source": "Cisco CCNA 200-301 exam topics (5.4 NGFW)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-101",
+   "q": "Why is an IPS placed inline while an IDS often is not?",
+   "choices": [
+    "An IPS must sit in the traffic path to drop attacks in real time; an IDS only alerts and can watch a SPAN feed",
+    "An IDS needs inline placement for accurate logging",
+    "An IPS cannot connect to a SPAN port",
+    "Inline placement is only for load balancers"
+   ],
+   "answer": 0,
+   "explanation": "Prevention requires intercepting the flow, so IPS sits inline and accepts the latency/failure-mode cost. An IDS is passive: it analyzes a mirrored copy and raises alerts without risking the path.",
+   "source": "Cisco CCNA 200-301 exam topics (5.4 IPS vs IDS)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-102",
+   "q": "Within IPsec, why is ESP preferred over AH in almost all deployments?",
+   "choices": [
+    "ESP supports IPv6 while AH does not",
+    "ESP can encrypt the payload and still authenticate; AH authenticates but cannot encrypt and breaks through NAT",
+    "AH is slower on modern hardware",
+    "ESP is required by BGP"
+   ],
+   "answer": 1,
+   "explanation": "ESP provides confidentiality plus optional integrity, and with NAT-T it crosses NAT devices. AH's integrity check covers the outer IP header including addresses, so NAT invalidates it.",
+   "source": "Cisco CCNA 200-301 exam topics (5.9 IPsec: ESP vs AH)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-103",
+   "q": "Employees working from home connect back to headquarters over individual encrypted tunnels, while the branch office tunnel is always on. Which two VPN types are these?",
+   "choices": [
+    "Both are MPLS VPNs",
+    "Remote-access VPN for the employees; site-to-site VPN for the branch",
+    "DMVPN for both",
+    "GRE tunnels for both"
+   ],
+   "answer": 1,
+   "explanation": "Remote-access VPNs terminate per-user clients on demand; site-to-site VPNs permanently join two networks through gateways. The distinction drives licensing, clients and policy.",
+   "source": "Cisco CCNA 200-301 exam topics (5.9 VPN types)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-104",
+   "q": "In 802.1X, what role does the switch play between supplicant and RADIUS server?",
+   "choices": [
+    "The supplicant",
+    "The authenticator",
+    "The authentication server",
+    "The directory"
+   ],
+   "answer": 1,
+   "explanation": "The switch is the authenticator: it holds the port closed except for EAP traffic, relays the supplicant's credentials to the RADIUS server and opens the port on success.",
+   "source": "Cisco CCNA 200-301 exam topics (5.6 802.1X roles)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-105",
+   "q": "A printer without an 802.1X supplicant must still authenticate on a secured port. Which fallback uses its MAC address as the credential?",
+   "choices": [
+    "MAB (MAC authentication bypass)",
+    "Dynamic ARP inspection",
+    "DHCP snooping",
+    "PortFast"
+   ],
+   "answer": 0,
+   "explanation": "MAB lets the switch authenticate devices by MAC address against RADIUS when 802.1X is unavailable. It is weaker than 802.1X, so such devices get tightly scoped VLANs and monitoring.",
+   "source": "Cisco CCNA 200-301 exam topics (5.6 MAB)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-106",
+   "q": "Which layer-2 security protocol encrypts frames hop-by-hop between directly connected devices, for example switch-to-switch over a metro link?",
+   "choices": [
+    "MACsec (802.1AE)",
+    "IPsec transport mode",
+    "TLS",
+    "SSH port forwarding"
+   ],
+   "answer": 0,
+   "explanation": "MACsec provides line-rate encryption and integrity on Ethernet links between adjacent devices. IPsec works at layer 3 end-to-end; it protects across routed hops rather than one Ethernet segment.",
+   "source": "Cisco CCNA 200-301 exam topics (5.0 MACsec)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-107",
+   "q": "An attacker phones the helpdesk posing as a director and pressures an agent into resetting the director's password. What is the BEST technical-adjacent defense?",
+   "choices": [
+    "A stronger firewall rule set",
+    "Verification callbacks and strict reset procedures backed by awareness training",
+    "Longer passwords for all directors",
+    "Disabling the helpdesk phone line"
+   ],
+   "answer": 1,
+   "explanation": "Social engineering defeats technical controls by attacking people and process. Callback verification to known numbers, identity-proofing steps and regular awareness training close the human gap.",
+   "source": "Cisco CCNA 200-301 exam topics (5.1 social engineering defenses)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-108",
+   "q": "Which combination is a strong warning sign of a phishing email?",
+   "choices": [
+    "Personalized greeting and company logo",
+    "Urgent action demanded, mismatched sender domain and an unexpected attachment",
+    "A message sent during business hours",
+    "A short message body"
+   ],
+   "answer": 1,
+   "explanation": "Phishing reliably combines pressure (urgency, fear), identity mismatch (look-alike domains, display-name spoofing) and a payload (link or attachment). Logos and personalization are trivially copied.",
+   "source": "Cisco CCNA 200-301 exam topics (5.1 phishing indicators)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-109",
+   "q": "Why does CCNA-level security policy call for regular user awareness programs alongside technical controls?",
+   "choices": [
+    "Compliance checklists require a signed page",
+    "Users are the last control layer; training cuts click-through rates and speeds incident reporting",
+    "Awareness replaces the need for email filtering",
+    "Insurers refuse coverage without posters"
+   ],
+   "answer": 1,
+   "explanation": "Technical filters miss some attacks, and trained users both resist them and report suspicious activity early, shrinking detection time. Programs work best with simulated phishing and measured improvement.",
+   "source": "Cisco CCNA 200-301 exam topics (5.1 security awareness)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-110",
+   "q": "A network team wants config change history with author, diff and rollback for its router configs. Which tool category provides this?",
+   "choices": [
+    "A syslog server",
+    "Version control such as Git",
+    "A TFTP server",
+    "A terminal emulator"
+   ],
+   "answer": 1,
+   "explanation": "Storing configurations in Git gives immutable history, diffs, blame and branching for review before merge. TFTP only stores opaque file copies with no change metadata.",
+   "source": "Cisco CCNA 200-301 exam topics (6.1 automation: version control)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-111",
+   "q": "How does model-driven telemetry improve on SNMP polling for monitoring?",
+   "choices": [
+    "It requires no configuration anywhere",
+    "Devices stream structured, timestamped data over a persistent session instead of answering periodic polls",
+    "It encrypts all SNMPv2c community strings",
+    "It replaces all CLI access"
+   ],
+   "answer": 1,
+   "explanation": "Telemetry subscriptions push YANG-modeled data continuously at chosen cadences, far more granular than 5-minute polls and cheaper on the device than answering constant SNMP gets.",
+   "source": "Cisco CCNA 200-301 exam topics (6.7 telemetry vs SNMP)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-112",
+   "q": "Which statement about XML as a data format is correct?",
+   "choices": [
+    "XML uses tag-delimited elements with attributes, like <interface name='Gi0/0'>",
+    "XML is lighter-weight than JSON for the same data",
+    "XML forbids nested elements",
+    "XML is the only format NETCONF cannot use"
+   ],
+   "answer": 0,
+   "explanation": "XML marks data up with nested tags and attributes and is NETCONF's encoding. It is more verbose than JSON, which is one reason RESTCONF and REST APIs favor JSON.",
+   "source": "Cisco CCNA 200-301 exam topics (6.3 data formats: XML)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-113",
+   "q": "A script calls a controller's REST API using a time-limited bearer token obtained after login. Why not send the username/password on every call?",
+   "choices": [
+    "Passwords are too long for headers",
+    "Tokens avoid exposing credentials repeatedly, can be scoped and expire, limiting theft impact",
+    "Tokens make HTTPS unnecessary",
+    "The controller refuses basic auth on all endpoints"
+   ],
+   "answer": 1,
+   "explanation": "Token-based auth confines credential use to one exchange; the token that flows afterward expires and can carry limited scope, so a leaked token is less damaging and shorter-lived.",
+   "source": "Cisco CCNA 200-301 exam topics (6.4 REST API authentication)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-114",
+   "q": "In Cisco SD-WAN, which component is the centralized management dashboard used for templates and monitoring?",
+   "choices": [
+    "vSmart",
+    "vManage",
+    "vBond",
+    "The WAN edge router"
+   ],
+   "answer": 1,
+   "explanation": "vManage is the single-pane management plane (configuration templates, monitoring, software images). vSmart runs the control-plane policies and vBond orchestrates initial authentication between components.",
+   "source": "Cisco CCNA 200-301 exam topics (2.5 SD-WAN components)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-115",
+   "q": "What is the headline operational benefit of SD-WAN over classic per-router WAN configuration?",
+   "choices": [
+    "It removes the need for any underlay circuits",
+    "Centralized policy with transport independence (MPLS, broadband, LTE) and application-aware path selection",
+    "It guarantees zero packet loss",
+    "It makes all traffic free"
+   ],
+   "answer": 1,
+   "explanation": "SD-WAN separates control from the underlay, letting one controller push consistent policy and steer applications over whichever transport meets their SLA, cutting cost versus MPLS-only designs.",
+   "source": "Cisco CCNA 200-301 exam topics (2.5 SD-WAN benefits)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-116",
+   "q": "In controller-based networking, what are the underlay and the overlay?",
+   "choices": [
+    "The underlay is the management VLAN; the overlay is the guest VLAN",
+    "The underlay is the physical routed network that carries traffic; the overlay is the virtual topology (e.g. VXLAN tunnels) built on top",
+    "The overlay is the fiber plant; the underlay is the controller VM",
+    "They are the same network at different speeds"
+   ],
+   "answer": 1,
+   "explanation": "The underlay is the simple, stable IP fabric; overlays add virtual networks, segmentation and policy on top. The controller programs the overlay while the underlay just forwards packets.",
+   "source": "Cisco CCNA 200-301 exam topics (2.5 SDN overlay/underlay)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-117",
+   "q": "RESTCONF and NETCONF expose the same YANG-modeled data. What does RESTCONF use as its transport and encoding?",
+   "choices": [
+    "SSH with XML",
+    "HTTP(S) with JSON or XML",
+    "SNMPv3 with MIBs",
+    "Telnet with YAML"
+   ],
+   "answer": 1,
+   "explanation": "RESTCONF is a RESTful, HTTP-based protocol returning JSON (or XML) representations of YANG models, while NETCONF runs over SSH with XML-encoded RPCs. Same models, different stacks.",
+   "source": "Cisco CCNA 200-301 exam topics (6.4 RESTCONF)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-118",
+   "q": "A team wants to describe whole networks as declarative code and provision them across cloud providers. Which tool is built for that infrastructure-as-code model?",
+   "choices": [
+    "Ansible ad-hoc commands",
+    "Terraform",
+    "The ping utility",
+    "Wireshark"
+   ],
+   "answer": 1,
+   "explanation": "Terraform's providers and declarative HCL describe desired infrastructure across clouds and platforms, and its plan/apply cycle shows changes before execution. Ansible configures and orchestrates but tracks desired state differently.",
+   "source": "Cisco CCNA 200-301 exam topics (6.1 IaC: Terraform)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-119",
+   "q": "How does Puppet's architecture differ from Ansible's for network device management?",
+   "choices": [
+    "Puppet is agentless over SSH; Ansible needs an agent",
+    "Puppet typically uses an agent (or agent-proxy) pulling a compiled catalog; Ansible is agentless over SSH/NETCONF",
+    "Puppet uses YAML playbooks; Ansible uses Ruby manifests",
+    "There is no architectural difference"
+   ],
+   "answer": 1,
+   "explanation": "Puppet agents regularly pull and enforce a desired-state catalog from the server; Ansible pushes changes from a control node over existing SSH/NETCONF without persistent agents, which suits network gear.",
+   "source": "Cisco CCNA 200-301 exam topics (6.6 Puppet vs Ansible)",
+   "sh": "ok"
+  },
+  {
+   "id": "cc-a-120",
+   "q": "Why would a router's control plane need protection with CoPP even when interfaces are secured?",
+   "choices": [
+    "CoPP rates only user web traffic",
+    "CoPP filters and rate-limits traffic punted to the route processor so floods cannot starve routing protocols",
+    "CoPP encrypts the routing table",
+    "Control plane traffic never reaches the CPU"
+   ],
+   "answer": 1,
+   "explanation": "Anything addressed to the router itself (SSH, SNMP, BGP, malformed floods) lands on the route processor. Control plane policing caps each class so a flood cannot crash routing and management.",
+   "source": "Cisco CCNA 200-301 exam topics (5.5 control plane protection)",
+   "sh": "ok"
   }
  ]
 }
