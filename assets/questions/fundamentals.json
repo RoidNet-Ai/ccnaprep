@@ -666,7 +666,7 @@
     "It is compressed",
     "The MTU is ignored"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "IPv4 routers fragment oversized packets unless DF is set; with DF, the packet is dropped and ICMP Fragmentation Needed is returned (key to PMTUD).",
    "source": "RFC 791; CCNA 200-301 topic 1.1"
   },
@@ -679,7 +679,7 @@
     "Cat6a",
     "Cat1"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Cat6a supports 10 Gbps to the full 100 m; Cat6 reaches 10G only to about 55 m; Cat5e tops out at 1 Gbps.",
    "source": "TIA/EIA-568; CCNA 200-301 topic 1.1"
   },
@@ -692,7 +692,7 @@
     "They are encrypted",
     "They use 5 GHz"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "2.4 GHz channels overlap heavily; 1, 6 and 11 are the standard non-overlapping set for channel reuse planning.",
    "source": "IEEE 802.11; CCNA 200-301 topic 1.1"
   },
@@ -705,7 +705,7 @@
     "DHCP discover and offer",
     "GET and 200 OK"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "TCP's three-way handshake (SYN, SYN-ACK, ACK) synchronizes sequence numbers before data flows.",
    "source": "RFC 9293; CCNA 200-301 topic 1.1"
   },
@@ -718,7 +718,7 @@
     "It reorders UDP datagrams",
     "It sets the MTU"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The advertised receive window tells the sender how many unacknowledged bytes may be in flight, providing flow control.",
    "source": "RFC 9293; CCNA 200-301 topic 1.1"
   },
@@ -731,7 +731,7 @@
     "SMTP and BGP",
     "Telnet and HTTPS"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "DHCP, typical DNS queries and SNMP favor UDP's low overhead; web, SSH, FTP, SMTP and BGP run over TCP.",
    "source": "IANA service registry; CCNA 200-301 topic 1.1"
   },
@@ -770,7 +770,7 @@
     "Immediate link down",
     "Higher throughput"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "One side in half duplex detects collisions the full-duplex side ignores, producing errors and crippled throughput on a live link.",
    "source": "Cisco troubleshooting guidance; CCNA 200-301 topic 1.1"
   },
@@ -783,7 +783,7 @@
     "Need for VLANs",
     "Need for fiber"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Auto-MDIX detects and adapts the transmit/receive pairs, so either cable type works between any devices.",
    "source": "IEEE 802.3; CCNA 200-301 topic 1.1"
   },
@@ -796,7 +796,7 @@
     "Physical loop testing of cables",
     "Assigning DHCP"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Loopbacks are logical, never go down while the router is up, and anchor OSPF router IDs, management and reachability tests.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 1.1"
   },

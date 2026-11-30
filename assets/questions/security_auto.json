@@ -640,7 +640,7 @@
     "Encrypts the port",
     "Disables the port"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Sticky learning converts dynamically learned secure MACs into persistent entries, surviving reboots when the config is saved.",
    "source": "Cisco port security documentation; CCNA 200-301 topic 5.6"
   },
@@ -666,7 +666,7 @@
     "IPsec only encrypts email",
     "There is no difference"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "IPsec tunnels IP packets (site-to-site, clients with software); TLS secures application sessions and powers clientless/browser VPNs.",
    "source": "RFC 4301; RFC 8446; CCNA 200-301 topic 5.9"
   },
@@ -679,7 +679,7 @@
     "Only community strings",
     "Only encryption"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "authPriv authenticates the user and encrypts the payload; authNoPriv authenticates only, noAuthNoPriv neither - hence SNMPv3 authPriv is the mandate.",
    "source": "RFC 3414; CCNA 200-301 topic 4.5"
   },
@@ -692,7 +692,7 @@
     "Sets the MOTD banner",
     "Enables SSH"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Login enhancements slow brute-force attacks by imposing a quiet period after repeated failed attempts.",
    "source": "Cisco IOS security documentation; CCNA 200-301 topic 5.3"
   },
@@ -718,7 +718,7 @@
     "404 redirect, 500 not found",
     "Both success"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "4xx codes are client errors (404 not found); 5xx codes are server errors (500 internal error).",
    "source": "RFC 9110; CCNA 200-301 topic 6.5"
   },
@@ -731,7 +731,7 @@
     "It requires agents",
     "It only works once"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Idempotence means replaying the same declarations leaves the device in the desired state, which is how drift is corrected safely.",
    "source": "Ansible documentation; CCNA 200-301 topic 6.4"
   },
@@ -744,7 +744,7 @@
     "Changes the STP root",
     "Exhausts NAT"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Forged gratuitous ARP replies corrupt host caches so traffic for the gateway flows to the attacker (man-in-the-middle); DAI is the countermeasure.",
    "source": "CCNA 200-301 topic 5.6; RFC 826"
   },
@@ -770,7 +770,7 @@
     "A /16 exactly",
     "All addresses"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Wildcard bits of 1 mean 'ignore': 0.0.15.255 ignores the last 20 bits, matching 16 contiguous /24 networks.",
    "source": "Cisco ACL documentation; CCNA 200-301 topic 5.1"
   },
@@ -783,7 +783,7 @@
     "Disables passwords",
     "Encrypts traffic"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "It hides passwords from casual viewing, but type-7 is trivially reversible; 'enable secret' (MD5/scrypt) is the real control.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 5.3"
   },

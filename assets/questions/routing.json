@@ -780,7 +780,7 @@
     "10.1.1.128/25",
     "None"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Longest prefix match wins: /25 is the most specific route containing the destination.",
    "source": "Cisco routing fundamentals; CCNA 200-301 topic 3.1"
   },
@@ -806,7 +806,7 @@
     "It stores the MAC table",
     "It is optional"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "OSPF is a two-level hierarchy: every non-backbone area connects to area 0, which carries inter-area summary routes.",
    "source": "RFC 2328; CCNA 200-301 topic 3.4"
   },
@@ -819,7 +819,7 @@
     "Listening, forwarding, blocking",
     "Learning, blocking, listening"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Legacy STP moves ports from blocking through listening and learning (populating the MAC table) before forwarding.",
    "source": "IEEE 802.1D; CCNA 200-301 topic 2.4"
   },
@@ -832,7 +832,7 @@
     "They are elected only on routers",
     "They carry VLAN 1 only"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Each non-root switch picks one root port toward the root; each segment has one designated port that forwards for it.",
    "source": "IEEE 802.1D; CCNA 200-301 topic 2.4"
   },
@@ -858,7 +858,7 @@
     "The switch's SVI",
     "The DNS server"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "HSRP presents one virtual gateway; the active router answers for it and the standby takes over on failure, transparently to hosts.",
    "source": "RFC 2281; CCNA 200-301 topic 3.5"
   },
@@ -871,7 +871,7 @@
     "A trunk port",
     "A console port"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "A switched virtual interface gives the VLAN a Layer 3 presence: management IP on L2 switches, gateway routing on L3 switches.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 2.1"
   },
@@ -884,7 +884,7 @@
     "MAC addresses",
     "STP topology"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "It is the go-to quick check of which interfaces exist, their IPs and whether they are up/up.",
    "source": "Cisco IOS documentation; CCNA 200-301 topic 3.3"
   },
@@ -910,7 +910,7 @@
     "Exactly 110",
     "0"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "A floating static route must have a higher (less preferred) AD than the dynamic route (OSPF 110) so it only appears when OSPF's route is lost.",
    "source": "Cisco routing fundamentals; CCNA 200-301 topic 3.2"
   },
@@ -923,7 +923,7 @@
     "It needs no configuration",
     "via 'ip ospf' in global config"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "OSPFv3 is configured per-interface with the ipv6 ospf command, unlike OSPFv2's network statements.",
    "source": "RFC 5340; Cisco OSPFv3 documentation"
   },
@@ -936,7 +936,7 @@
     "Assigns VLANs",
     "Replaces 802.11"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "CAPWAP tunnels AP-to-controller management/control and client data, centralizing WLAN functions on the WLC.",
    "source": "RFC 5415; CCNA 200-301 topic 2.7"
   },
@@ -949,7 +949,7 @@
     "Only associate",
     "Send an ARP"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A client first authenticates (open/802.1X) and then associates with the BSS; only then can frames be relayed.",
    "source": "IEEE 802.11; CCNA 200-301 topic 2.7"
   },
@@ -962,7 +962,7 @@
     "Never",
     "On serial links"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "With an exit interface on Ethernet, the router ARPs for each destination, relying on proxy ARP - slow and fragile. Always give a next-hop on multiaccess links.",
    "source": "Cisco static routing guidance; CCNA 200-301 topic 3.2"
   },
