@@ -871,7 +871,7 @@
     "2001:db8:::1",
     "21:db8::1"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Leading zeros drop and the longest run of all-zero groups collapses to a double colon: 2001:db8::1. Only one :: may appear.",
    "source": "RFC 4291; CCNA 200-301 topic 1.8"
   },
