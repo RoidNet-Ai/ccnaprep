@@ -640,7 +640,7 @@
     "Frame, packet, segment",
     "Bit, frame, packet"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Layer 4 works with segments, layer 3 with packets, layer 2 with frames; each layer encapsulates the one above.",
    "source": "Cisco CCNA 200-301 topic 1.1; OSI model"
   },
