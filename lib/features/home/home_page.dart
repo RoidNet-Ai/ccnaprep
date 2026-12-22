@@ -26,6 +26,9 @@ class HomePage extends ConsumerWidget {
     'alt_route': Icons.alt_route,
     'airline_seat_recline_normal': Icons.airline_seat_recline_normal,
     'directions_bus': Icons.directions_bus,
+    'calculate': Icons.calculate,
+    'hub': Icons.hub,
+    'shield': Icons.shield,
   };
 
   @override
