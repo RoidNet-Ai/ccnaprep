@@ -357,6 +357,17 @@ class ProgressNotifier extends Notifier<ProgressData> {
     await _save();
   }
 
+  /// Opens [AppConfig.rewardedUnlockPerSection] more questions in
+  /// [categoryId] after the user watched a rewarded ad through.
+  Future<void> addRewardedUnlock(String categoryId) async {
+    final s = state;
+    final map = Map<String, int>.from(s.rewardedUnlocks);
+    map[categoryId] =
+        (map[categoryId] ?? 0) + AppConfig.rewardedUnlockPerSection;
+    state = s.copyWith(rewardedUnlocks: map);
+    await _save();
+  }
+
   Future<void> toggleBookmark(String questionId) async {
     final b = Set<String>.from(state.bookmarks);
     if (!b.remove(questionId)) b.add(questionId);
