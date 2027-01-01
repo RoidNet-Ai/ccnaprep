@@ -1,10 +1,57 @@
-Cisco CCNA 200-301 exam prep: 600 original questions with explanations.
+🎯 CCNA 200-301 Exam Prep - Practice Tests and Subnetting Drills
 
-- Practice by category: fundamentals, routing, security and automation, and subnetting
-- Timed exam mode
-- Missed-question review queue, bookmarks, search and per-category stats
-- English, works offline
+Prepare for the CCNA 200-301 exam with a CCNA practice test that explains every answer. This app gives you a full CCNA practice test for each topic, a timed exam simulator, and a subnetting trainer you can run offline, on the bus or at your desk, without an account.
 
-Study material only.
+✅ 600 original practice questions written for this app, mapped to the CCNA 200-301 exam topics
+✅ A timed CCNA practice test with the same pace as the real exam, 72 seconds per question
+✅ Subnetting drills that show the working, not only the answer
+✅ Every question carries a short explanation and its topic, so a wrong answer teaches you something
+✅ Works offline: no account, no sign in, no waiting for a connection
 
-Not affiliated with or endorsed by Cisco.
+📚 What is inside the CCNA practice test
+
+The bank is split the way the exam is: network fundamentals, subnetting and IP addressing, routing and switching, and security and automation. Each CCNA practice test draws from those topics and shows your score at the end, with the questions you missed listed first and the reason for each answer.
+
+The subnetting trainer is built for the part most people lose marks on. You practise masks, host ranges, broadcast addresses and VLSM in short sets, and each step shows the arithmetic so you can see where your answer went wrong instead of guessing again.
+
+✅ Practice mode explains each answer as you go
+✅ Exam mode hides the feedback until the end and runs a real countdown
+✅ Weak-area drills rebuild the questions you keep missing
+✅ A daily goal keeps a steady rhythm before exam day
+
+📈 Track what you actually know
+
+Every answer feeds your stats: accuracy per topic, questions answered, days in a row, and the ones still open in your review queue. A question leaves the review queue after you answer it correctly twice, so the list stays honest and short.
+
+✅ Accuracy per topic, so you know where to spend the next hour
+✅ A review queue of missed questions, cleared only when you get them right twice
+✅ Bookmarks for the questions you want to come back to
+✅ Read-aloud for explanations when you would rather listen
+
+🧭 How it works
+
+1. Pick a topic or start a mixed CCNA practice test.
+2. Answer with the timer running, or turn the timer off in practice mode.
+3. Read the explanation for every question, right or wrong.
+4. Review the missed list, then take the same topic again.
+5. Watch your accuracy per topic move before exam day.
+
+👩‍💻 Who it is for
+
+Anyone studying for the CCNA 200-301 exam, whether it is your first certification or a renewal, and anyone who wants a subnetting trainer that shows the working.
+
+⭐ Pro
+
+Pro opens the full question bank, the weak-area drills, read-aloud and the full stats. The free version keeps a share of every topic open, and a short ad can open more of the topic you are studying.
+
+ℹ️ About the exam
+
+This app is an independent study aid. It is not affiliated with, endorsed by, or sponsored by Cisco. Questions are original and written for this app; they are not real exam questions. Exam details and objectives change, so check the official CCNA page before you book: https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html
+
+This app does not represent a government entity and is not affiliated with any government agency or exam authority.
+
+Download the app and start a CCNA practice test today.
+
+For support and inquiries: info@roidnet.com
+Terms of Use: https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
