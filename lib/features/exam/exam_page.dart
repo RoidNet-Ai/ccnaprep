@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
+import '../../core/state/app_state.dart';
 import '../quiz/session.dart';
 
 /// Exam simulator: timed sessions with no feedback until the end.
@@ -24,6 +26,8 @@ class ExamPage extends ConsumerWidget {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
     final all = allAsync.value ?? const <Question>[];
+    final gating = ref.watch(billingProvider).gating;
+    final left = AppConfig.freeMocksPerDay - ref.watch(progressProvider).examsToday;
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('examTitle'))),
@@ -35,6 +39,13 @@ class ExamPage extends ConsumerWidget {
                 {'pct': '${(AppConfig.passScore * 100).round()}'}),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
+          if (gating) ...[
+            const SizedBox(height: 6),
+            Text(
+              context.tr('examFreeHint', {'n': '${left < 0 ? 0 : left}'}),
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
+          ],
           const SizedBox(height: 16),
           if (all.isNotEmpty)
             _ExamTile(

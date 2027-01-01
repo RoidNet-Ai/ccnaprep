@@ -11,6 +11,7 @@ class QuizConfig {
     this.categoryId = '',
     this.timeLimitSec,
     this.proOnly = false,
+    this.rewardedUnlock = false,
   });
 
   final String title;
@@ -23,6 +24,10 @@ class QuizConfig {
 
   /// Weak-area drills: free users see the paywall instead.
   final bool proOnly;
+
+  /// Set when a free user earned this session by watching a rewarded ad, so
+  /// the daily exam limit does not block it.
+  final bool rewardedUnlock;
 }
 
 class QuizOutcome {

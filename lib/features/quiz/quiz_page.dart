@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +14,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/billing/billing.dart';
 import '../../core/l10n/explanation_text.dart';
 import '../../core/tts/read_aloud.dart';
+import '../../core/ads/ad_service.dart';
 import '../paywall/paywall_page.dart';
 import 'session.dart';
 
@@ -35,8 +38,13 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _limitHit()) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || !_limitHit()) return;
+      // The free mock is used: offer a rewarded ad for one more session before
+      // the paywall, and never block the flow on the ad.
+      final unlocked = await _offerRewardedExam();
+      if (!mounted) return;
+      if (!unlocked) {
         context.pushReplacement('/paywall',
             extra: const PaywallArgs(source: PaywallSource.limit));
       }
@@ -85,8 +93,44 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   bool _limitHit() {
     if (!ref.read(billingProvider).gating) return false;
     if (config.proOnly) return true;
+    if (config.rewardedUnlock) return false;
     return config.mode == QuizMode.exam &&
         ref.read(progressProvider).examsToday >= AppConfig.freeMocksPerDay;
+  }
+
+  /// Asks before playing a rewarded ad. True only when the user watched one
+  /// through and earned the extra session.
+  Future<bool> _offerRewardedExam() async {
+    if (!AdService.rewardedReady) return false;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(context.tr('rewardedTitle')),
+        content: Text(context.tr('rewardedExamBody')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(context.tr('rewardedNotNow')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(context.tr('rewardedWatch')),
+          ),
+        ],
+      ),
+    );
+    if (go != true) return false;
+    final earned = Completer<bool>();
+    AdService.showRewarded(
+      onReward: () {
+        if (!earned.isCompleted) earned.complete(true);
+      },
+      onFailed: () {
+        if (!earned.isCompleted) earned.complete(false);
+      },
+    );
+    return earned.future
+        .timeout(const Duration(seconds: 90), onTimeout: () => false);
   }
 
   void _next() {
