@@ -10,6 +10,7 @@ import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/config/app_config.dart';
 import '../../core/monetization/free_tier.dart';
+import '../../core/monetization/rewarded_unlock.dart';
 import '../quiz/session.dart';
 
 /// Category list with per-category mode choice (all / unseen / missed).
@@ -97,6 +98,9 @@ class _PracticeTile extends ConsumerWidget {
         .where((q) => progress.missed.contains(q.id))
         .toList();
     final answered = questions.length - unseen.length;
+    final pro = ref.watch(billingProvider).pro;
+    final open = FreeTier.openFor(questions, category.id, progress, pro).length;
+    final locked = questions.length - open;
 
     return Card(
       child: ExpansionTile(
@@ -121,7 +125,27 @@ class _PracticeTile extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.tr('openOfTotal', {
+                    'o': '$open',
+                    't': '${questions.length}',
+                  }),
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+              ),
+              if (locked > 0)
+                TextButton(
+                  onPressed: () => offerRewardedUnlock(context, ref, category.id),
+                  child: Text(context.tr('unlockOpen', {
+                    'n': '${AppConfig.rewardedUnlockPerSection}',
+                  })),
+                ),
+            ],
+          ),
           Wrap(
             spacing: 8,
             runSpacing: 8,
