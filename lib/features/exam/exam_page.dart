@@ -7,6 +7,7 @@ import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
+import '../../core/monetization/free_tier.dart';
 import '../../core/state/app_state.dart';
 import '../quiz/session.dart';
 
@@ -25,8 +26,12 @@ class ExamPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
-    final all = allAsync.value ?? const <Question>[];
+    final allRaw = allAsync.value ?? const <Question>[];
+    // Free tier: a mock exam draws only from the open part of the bank.
+    final all = FreeTier.openFor(allRaw, 'mixed', progress, pro);
     final gating = ref.watch(billingProvider).gating;
+    final pro = ref.watch(billingProvider).pro;
+    final progress = ref.watch(progressProvider);
     final left = AppConfig.freeMocksPerDay - ref.watch(progressProvider).examsToday;
 
     return Scaffold(
@@ -85,7 +90,15 @@ class _CategoryExamTile extends ConsumerWidget {
     final questions =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     if (questions.isEmpty) return const SizedBox.shrink();
-    final n = questions.length < 20 ? questions.length : 20;
+    // Free tier: only the open part of the section can be examined.
+    final open = FreeTier.openFor(
+      questions,
+      category.id,
+      ref.watch(progressProvider),
+      ref.watch(billingProvider).pro,
+    );
+    if (open.isEmpty) return const SizedBox.shrink();
+    final n = open.length < 20 ? open.length : 20;
     return _ExamTile(
       title: context.cat(category.id, category.title),
       count: n,
@@ -94,7 +107,7 @@ class _CategoryExamTile extends ConsumerWidget {
       onTap: () => context.push('/quiz',
           extra: QuizConfig(
             title: '${context.cat(category.id, context.cat(category.id, category.title))} ${context.tr('examSuffix')}',
-            questions: pick(questions, n),
+            questions: pick(open, n),
             mode: QuizMode.exam,
             categoryId: category.id,
             timeLimitSec: timeFor(n),

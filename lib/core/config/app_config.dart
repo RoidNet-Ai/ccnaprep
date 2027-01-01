@@ -16,6 +16,13 @@ class AppConfig {
   /// Free tier: full mock exams per day. Applies only when billing is
   /// configured (RevenueCat keys passed at build time).
   static const int freeMocksPerDay = 1;
+
+  /// Free-tier content rule (owner rule): 35 percent of every section is free,
+  /// capped at 100 open questions per section, whichever comes first. A
+  /// rewarded ad opens ten more in that section, stackable to the section size.
+  static const double freeFractionPerSection = 0.35;
+  static const int freeCapPerSection = 100;
+  static const int rewardedUnlockPerSection = 10;
   static bool get adsEnabled => AdConfig.anyConfigured;
   static const bool iapEnabled = true;
 

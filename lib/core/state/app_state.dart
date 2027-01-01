@@ -105,6 +105,7 @@ class ProgressData {
     this.firstPaywallShown = false,
     this.resultPaywallShown = false,
     this.welcomeShown = false,
+    this.rewardedUnlocks = const {},
   });
 
   /// questionId -> attempts
@@ -139,6 +140,12 @@ class ProgressData {
   final bool firstPaywallShown;
   final bool resultPaywallShown;
   final bool welcomeShown;
+
+  /// categoryId -> extra questions opened by rewarded ads.
+  final Map<String, int> rewardedUnlocks;
+
+  /// Extra questions this user opened in [categoryId] with rewarded ads.
+  int rewardedFor(String categoryId) => rewardedUnlocks[categoryId] ?? 0;
 
   Set<String> get missed => missedStreak.keys.toSet();
 
@@ -217,6 +224,7 @@ class ProgressData {
     bool? firstPaywallShown,
     bool? resultPaywallShown,
     bool? welcomeShown,
+    Map<String, int>? rewardedUnlocks,
   }) {
     return ProgressData(
       attempts: attempts ?? this.attempts,
@@ -237,6 +245,7 @@ class ProgressData {
       firstPaywallShown: firstPaywallShown ?? this.firstPaywallShown,
       resultPaywallShown: resultPaywallShown ?? this.resultPaywallShown,
       welcomeShown: welcomeShown ?? this.welcomeShown,
+      rewardedUnlocks: rewardedUnlocks ?? this.rewardedUnlocks,
     );
   }
 }
@@ -278,6 +287,8 @@ class ProgressNotifier extends Notifier<ProgressData> {
         firstPaywallShown: j['firstPaywallShown'] as bool? ?? false,
         resultPaywallShown: j['resultPaywallShown'] as bool? ?? false,
         welcomeShown: j['welcomeShown'] as bool? ?? false,
+        rewardedUnlocks: ((j['rewardedUnlocks'] as Map<String, dynamic>?) ?? {})
+            .map((key, value) => MapEntry(key, (value as num).toInt())),
       );
     } on Exception {
       return const ProgressData();
@@ -308,6 +319,7 @@ class ProgressNotifier extends Notifier<ProgressData> {
         'firstPaywallShown': s.firstPaywallShown,
         'resultPaywallShown': s.resultPaywallShown,
         'welcomeShown': s.welcomeShown,
+        'rewardedUnlocks': s.rewardedUnlocks,
       }),
     );
   }

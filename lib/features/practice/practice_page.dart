@@ -3,11 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/banner_ad_bar.dart';
+import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/config/app_config.dart';
+import '../../core/monetization/free_tier.dart';
 import '../quiz/session.dart';
 
 /// Category list with per-category mode choice (all / unseen / missed).
@@ -49,12 +51,25 @@ class _PracticeTile extends ConsumerWidget {
       return;
     }
     ref.read(progressProvider.notifier).setLastCategory(category.id);
+    // Free tier: only the open part of the section can be practised.
+    final open = FreeTier.openFor(
+      pool,
+      category.id,
+      ref.read(progressProvider),
+      ref.read(billingProvider).pro,
+    );
+    if (open.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.tr('emptyCategoryBody'))));
+      return;
+    }
     context.push(
       '/quiz',
       extra: QuizConfig(
         title:
             '${context.cat(category.id, context.cat(category.id, category.title))}$suffix',
-        questions: List.of(pool)..shuffle(),
+        questions: List.of(open)..shuffle(),
         mode: QuizMode.practice,
         categoryId: category.id,
       ),
