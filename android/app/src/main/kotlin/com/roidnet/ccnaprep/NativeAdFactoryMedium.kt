@@ -7,14 +7,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
-import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin
+import io.flutter.plugins.googlemobileads.NativeAdFactory
 
 /**
  * Medium native ad used inside app lists. The Dart side labels the card as an
  * ad, so this layout carries no label of its own.
  */
-class NativeAdFactoryMedium(private val context: Context) :
-    GoogleMobileAdsPlugin.NativeAdFactory {
+class NativeAdFactoryMedium(private val context: Context) : NativeAdFactory {
 
     override fun createNativeAd(
         nativeAd: NativeAd,

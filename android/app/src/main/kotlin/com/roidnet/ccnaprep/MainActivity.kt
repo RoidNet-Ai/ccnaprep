@@ -1,17 +1,16 @@
 package com.roidnet.ccnaprep
 
-import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin
 
 class MainActivity : FlutterActivity() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        // Factory id must match AdConfig.nativeFactoryId in the Flutter side.
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        // Factory id must match AdConfig.nativeFactoryId on the Flutter side.
         GoogleMobileAdsPlugin.registerNativeAdFactory(
-            this,
+            flutterEngine,
             "mediumTemplate",
             NativeAdFactoryMedium(this)
         )
