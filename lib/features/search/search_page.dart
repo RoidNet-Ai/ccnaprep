@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
+import '../../core/ads/native_ad_card.dart';
 import '../quiz/session.dart';
 
 class SearchPage extends ConsumerStatefulWidget {
@@ -69,6 +70,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                           )),
                     ),
                     const SizedBox(height: 12),
+                    // Labelled native ad inside the results; collapses on no fill.
+                    const NativeAdCard(),
                     for (final q in _results)
                       Card(
                         child: ListTile(
