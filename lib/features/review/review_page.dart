@@ -6,6 +6,7 @@ import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
+import '../../core/ads/native_ad_card.dart';
 import '../quiz/session.dart';
 
 /// Missed-question queue (spaced repetition lite) and bookmarks.
@@ -79,6 +80,8 @@ class _QuestionList extends ConsumerWidget {
               )),
         ),
         const SizedBox(height: 12),
+        // Labelled native ad inside the list; collapses when it has no ad.
+        const NativeAdCard(),
         for (final q in questions)
           Card(
             child: ListTile(
