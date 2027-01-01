@@ -27,12 +27,13 @@ class ExamPage extends ConsumerWidget {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
     final allRaw = allAsync.value ?? const <Question>[];
+    final billing = ref.watch(billingProvider);
+    final gating = billing.gating;
+    final pro = billing.pro;
+    final progress = ref.watch(progressProvider);
     // Free tier: a mock exam draws only from the open part of the bank.
     final all = FreeTier.openFor(allRaw, 'mixed', progress, pro);
-    final gating = ref.watch(billingProvider).gating;
-    final pro = ref.watch(billingProvider).pro;
-    final progress = ref.watch(progressProvider);
-    final left = AppConfig.freeMocksPerDay - ref.watch(progressProvider).examsToday;
+    final left = AppConfig.freeMocksPerDay - progress.examsToday;
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('examTitle'))),
