@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/ad_service.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/l10n/explanation_text.dart';
@@ -9,14 +10,30 @@ import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
 import 'session.dart';
 
-class ResultsPage extends ConsumerWidget {
+class ResultsPage extends ConsumerStatefulWidget {
   const ResultsPage({super.key, required this.outcome});
   final QuizOutcome outcome;
+
+  @override
+  ConsumerState<ResultsPage> createState() => _ResultsPageState();
+}
+
+class _ResultsPageState extends ConsumerState<ResultsPage> {
+  @override
+  void initState() {
+    super.initState();
+    // A finished session is a natural break: an interstitial may show here,
+    // and the flow never waits for it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AdService.showInterstitial();
+    });
+  }
 
   String _fmt(int sec) => '${sec ~/ 60}m ${sec % 60}s';
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    final outcome = widget.outcome;
     final total = outcome.config.questions.length;
     final correct = outcome.correctCount;
     final pct = total == 0 ? 0 : (correct / total * 100).round();
