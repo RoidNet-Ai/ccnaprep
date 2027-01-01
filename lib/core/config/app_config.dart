@@ -16,7 +16,7 @@ class AppConfig {
   /// Free tier: full mock exams per day. Applies only when billing is
   /// configured (RevenueCat keys passed at build time).
   static const int freeMocksPerDay = 1;
-  static bool get adsEnabled => AdConfig.isConfigured;
+  static bool get adsEnabled => AdConfig.anyConfigured;
   static const bool iapEnabled = true;
 
   // Links (all external links carry UTM tracking).

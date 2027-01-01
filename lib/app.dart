@@ -12,6 +12,7 @@ import 'features/exam/exam_page.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
+import 'core/ads/ad_service.dart';
 import 'core/billing/billing.dart';
 import 'features/practice/practice_page.dart';
 import 'features/quiz/quiz_page.dart';
@@ -91,7 +92,11 @@ class CdlPrepApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    ref.watch(billingProvider); // starts billing; ads and limits follow it
+    // Starts billing; ads and limits follow it.
+    final billing = ref.watch(billingProvider);
+    if (AdService.pro.value != billing.pro) {
+      AdService.setPremium(billing.pro);
+    }
     final mode = switch (progress.themeCode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/ads/ad_config.dart';
+import 'core/ads/ad_service.dart';
 import 'core/config/app_config.dart';
 import 'core/reminders/reminders.dart';
 import 'core/state/app_state.dart';
@@ -46,6 +47,8 @@ Future<void> main() async {
           // If it is not granted, only non-personalized ads are requested.
           await MobileAds.instance.initialize();
           AdConfig.adsReady.value = true;
+          // Consent is settled: load the fullscreen formats.
+          await AdService.init();
         }
       },
       (_) {},
@@ -56,4 +59,9 @@ Future<void> main() async {
     overrides: [prefsProvider.overrideWithValue(prefs)],
     child: const CdlPrepApp(),
   ));
+
+  // Cold start: the app open ad shows once the first screen is drawn.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    AdService.showAppOpenOnResume();
+  });
 }
