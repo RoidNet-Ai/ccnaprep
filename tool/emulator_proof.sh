@@ -34,8 +34,20 @@ set_locale() {
 shoot() { # $1 label, $2 expected script: arabic|latin
   adb shell am force-stop "$PKG" >/dev/null 2>&1
   adb logcat -c >/dev/null 2>&1 || true
-  adb shell am start -W -n "$PKG/.MainActivity" > "$OUT/$1.start.txt" 2>&1
-  sleep 12
+  # A zygote restart leaves the package manager briefly unable to resolve the activity,
+  # so wait until it can see the package before blaming the app for not starting.
+  for _ in $(seq 1 30); do
+    [ -n "$(adb shell pm path "$PKG" 2>/dev/null | tr -d '\r')" ] && break
+    sleep 2
+  done
+  for attempt in 1 2 3; do
+    adb shell am start -W -n "$PKG/.MainActivity" > "$OUT/$1.start.txt" 2>&1
+    sleep 10
+    [ -n "$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')" ] && break
+    echo "$1 launch attempt $attempt did not leave the app running"
+    sleep 5
+  done
+  sleep 3
 
   # The app has to be the app. A launcher screenshot with Arabic text on it is not proof,
   # so the package has to be alive and focused before anything is captured.
@@ -79,13 +91,13 @@ shoot() { # $1 label, $2 expected script: arabic|latin
   fi
 }
 
-adb install -r -t "$APK" || { echo "PROOF FAIL: release APK did not install"; exit 1; }
-
 set_locale ar-SA
+adb install -r -t "$APK" || { echo "PROOF FAIL: release APK did not install"; exit 1; }
 adb shell pm clear "$PKG" >/dev/null 2>&1
 shoot 01-release-arabic arabic
 
 set_locale en-US
+adb install -r -t "$APK" >/dev/null 2>&1 || true
 adb shell pm clear "$PKG" >/dev/null 2>&1
 shoot 02-release-english latin
 
