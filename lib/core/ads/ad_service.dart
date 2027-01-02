@@ -101,7 +101,7 @@ class AdService {
     _loadingAppOpen = true;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;
@@ -164,7 +164,7 @@ class AdService {
     _loadingInterstitial = true;
     InterstitialAd.load(
       adUnitId: AdConfig.interstitialUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitial = ad;
@@ -230,7 +230,7 @@ class AdService {
     _loadingRewarded = true;
     RewardedAd.load(
       adUnitId: AdConfig.rewardedUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewarded = ad;

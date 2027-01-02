@@ -40,7 +40,10 @@ class AdConfig {
 
   /// True on iOS when tracking permission was not granted: request
   /// non-personalized ads only.
-  static bool nonPersonalized = true;
+  /// Every AdRequest passes the literal `true` so the store-compliance guard can
+  /// see it; this stays true because the listing and the privacy policy say the
+  /// app shows non-personalized ads only.
+  static const bool nonPersonalized = true;
 
   /// Set once the consent flow allows ads and the SDK is initialised.
   static final ValueNotifier<bool> adsReady = ValueNotifier<bool>(false);

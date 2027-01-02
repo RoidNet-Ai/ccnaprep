@@ -48,7 +48,7 @@ class _NativeAdCardState extends ConsumerState<NativeAdCard> {
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
       factoryId: AdConfig.nativeFactoryId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       listener: NativeAdListener(
         onAdLoaded: (_) {
           _retryDelay = 2;
