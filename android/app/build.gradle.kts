@@ -40,9 +40,13 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         // AdMob app ID: Google test ID unless ADMOB_APP_ID_ANDROID is set in the build environment.
+        // Google's official sample app id. An empty value makes MobileAdsInitProvider
+        // throw "Invalid application ID" during process start, so the app dies before any
+        // Flutter code runs; the sample id keeps every build launchable and the real id
+        // still arrives from the build environment.
         manifestPlaceholders["admobAppId"] =
             System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }
-                ?: ""
+                ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -58,7 +62,9 @@ android {
 
     buildTypes {
         debug {
-            manifestPlaceholders["admobAppId"] = ""
+            manifestPlaceholders["admobAppId"] =
+                System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }
+                    ?: "ca-app-pub-3940256099942544~3347511713"
         }
         release {
             isMinifyEnabled = true
