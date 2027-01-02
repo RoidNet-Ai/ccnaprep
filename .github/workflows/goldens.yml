@@ -1,0 +1,33 @@
+name: Goldens (regenerate in the Check environment)
+
+# The golden screenshots have to be produced by the same Flutter version the Check job
+# renders with, or the comparison fails on font rasterisation alone. Check pins 3.50.3
+# and downloads no fonts; screenshots.yml pins nothing and fetches Roboto, which is why
+# regenerating there made the diffs bigger instead of smaller. This workflow matches
+# Check exactly: the same SDK, no font download, the same command.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          cache: true
+      - run: flutter pub get
+      - name: Regenerate the goldens
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - name: Show what changed
+        run: git status --short test/screenshots | head -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goldens
+          path: test/screenshots/
+          if-no-files-found: error
