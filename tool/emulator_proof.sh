@@ -33,14 +33,38 @@ set_locale() {
 
 shoot() { # $1 label, $2 expected script: arabic|latin
   adb shell am force-stop "$PKG" >/dev/null 2>&1
-  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-  sleep 10
+  adb logcat -c >/dev/null 2>&1 || true
+  adb shell am start -W -n "$PKG/.MainActivity" > "$OUT/$1.start.txt" 2>&1
+  sleep 12
+
+  # The app has to be the app. A launcher screenshot with Arabic text on it is not proof,
+  # so the package has to be alive and focused before anything is captured.
+  pid=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')
+  focus=$(adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | tr -d '\r')
+  printf '%s\n' "$focus" > "$OUT/$1.focus.txt"
+  echo "$1 pid: ${pid:-none} | focus: $(printf '%s' "$focus" | head -1)"
+  if [ -z "$pid" ]; then
+    echo "PROOF FAIL: $1 — the app process is not running after launch"
+    adb logcat -d -t 500 > "$OUT/$1.logcat.txt" 2>/dev/null || true
+    fail=1
+    return
+  fi
+  case "$focus" in
+    *"$PKG"*) ;;
+    *) echo "PROOF FAIL: $1 — the focused window is not $PKG"
+       adb logcat -d -t 500 > "$OUT/$1.logcat.txt" 2>/dev/null || true
+       fail=1
+       return ;;
+  esac
+
   adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
   adb shell uiautomator dump /sdcard/window_dump.xml >/dev/null 2>&1
   adb pull /sdcard/window_dump.xml "$OUT/$1.ui.xml" >/dev/null 2>&1
   size=$(stat -c%s "$OUT/$1.png" 2>/dev/null || echo 0)
   echo "$1 screenshot: $size bytes"
   [ "$size" -gt 20000 ] || { echo "PROOF FAIL: $1 screenshot is only $size bytes"; fail=1; }
+  grep -q "package=\"$PKG\"" "$OUT/$1.ui.xml" 2>/dev/null \
+    || { echo "PROOF FAIL: $1 UI dump is not the app"; fail=1; }
   if [ "$2" = arabic ]; then
     grep -qP '[\x{0600}-\x{06FF}]' "$OUT/$1.ui.xml" 2>/dev/null \
       || { echo "PROOF FAIL: no Arabic text in the $1 UI dump"; fail=1; }
