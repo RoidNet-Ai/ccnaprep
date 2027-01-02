@@ -45,14 +45,19 @@ shoot() { # $1 label, $2 expected script: arabic|latin
   echo "$1 pid: ${pid:-none} | focus: $(printf '%s' "$focus" | head -1)"
   if [ -z "$pid" ]; then
     echo "PROOF FAIL: $1 — the app process is not running after launch"
-    adb logcat -d -t 500 > "$OUT/$1.logcat.txt" 2>/dev/null || true
+    adb logcat -d > "$OUT/$1.logcat.txt" 2>/dev/null || true
+    adb logcat -d -b crash > "$OUT/$1.crash.txt" 2>/dev/null || true
+    adb shell dumpsys dropbox --print data_app_crash > "$OUT/$1.dropbox.txt" 2>/dev/null || true
+    adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
     fail=1
     return
   fi
   case "$focus" in
     *"$PKG"*) ;;
     *) echo "PROOF FAIL: $1 — the focused window is not $PKG"
-       adb logcat -d -t 500 > "$OUT/$1.logcat.txt" 2>/dev/null || true
+       adb logcat -d > "$OUT/$1.logcat.txt" 2>/dev/null || true
+       adb logcat -d -b crash > "$OUT/$1.crash.txt" 2>/dev/null || true
+       adb shell dumpsys dropbox --print data_app_crash > "$OUT/$1.dropbox.txt" 2>/dev/null || true
        fail=1
        return ;;
   esac
