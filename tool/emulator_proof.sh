@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Emulator proof for issue #100 item 6: a RELEASE build launched in Arabic and in English,
+# with a screenshot and a UI dump for each, before any APK leaves this repo.
+set -uo pipefail
+
+PKG=com.roidnet.ccnaprep
+APK=build/app/outputs/flutter-apk/app-release.apk
+OUT=build/proof
+fail=0
+
+mkdir -p "$OUT"
+[ -f "$APK" ] || { echo "PROOF FAIL: $APK missing — the release build produced no APK"; exit 1; }
+echo "APK size: $(stat -c%s "$APK") bytes"
+
+adb root >/dev/null 2>&1 || echo "note: adb root unavailable, continuing without it"
+adb wait-for-device
+
+wait_boot() {
+  for _ in $(seq 1 80); do
+    [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && return 0
+    sleep 3
+  done
+  return 1
+}
+
+set_locale() {
+  adb shell "setprop persist.sys.locale $1" >/dev/null 2>&1
+  adb shell "setprop ctl.restart zygote" >/dev/null 2>&1
+  adb wait-for-device
+  wait_boot || { echo "PROOF FAIL: emulator did not come back after locale $1"; return 1; }
+  sleep 8
+}
+
+shoot() { # $1 label, $2 expected script: arabic|latin
+  adb shell am force-stop "$PKG" >/dev/null 2>&1
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+  sleep 10
+  adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
+  adb shell uiautomator dump /sdcard/window_dump.xml >/dev/null 2>&1
+  adb pull /sdcard/window_dump.xml "$OUT/$1.ui.xml" >/dev/null 2>&1
+  size=$(stat -c%s "$OUT/$1.png" 2>/dev/null || echo 0)
+  echo "$1 screenshot: $size bytes"
+  [ "$size" -gt 20000 ] || { echo "PROOF FAIL: $1 screenshot is only $size bytes"; fail=1; }
+  if [ "$2" = arabic ]; then
+    grep -qP '[\x{0600}-\x{06FF}]' "$OUT/$1.ui.xml" 2>/dev/null \
+      || { echo "PROOF FAIL: no Arabic text in the $1 UI dump"; fail=1; }
+  else
+    grep -qE '[A-Za-z]{4,}' "$OUT/$1.ui.xml" 2>/dev/null \
+      || { echo "PROOF FAIL: no Latin text in the $1 UI dump"; fail=1; }
+  fi
+}
+
+adb install -r -t "$APK" || { echo "PROOF FAIL: release APK did not install"; exit 1; }
+
+set_locale ar-SA
+adb shell pm clear "$PKG" >/dev/null 2>&1
+shoot 01-release-arabic arabic
+
+set_locale en-US
+adb shell pm clear "$PKG" >/dev/null 2>&1
+shoot 02-release-english latin
+
+[ "$fail" -eq 0 ] && echo "PROOF OK: release build launched in Arabic and English; screenshots and UI dumps in $OUT"
+exit "$fail"
